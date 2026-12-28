@@ -1,193 +1,42 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>不規則動詞49</title>
-<meta name="claude:search" content="英語の不規則動詞49語の過去形と過去分詞を覚える学習アプリ。赤シートで隠せる一覧、つづり入力の練習、100点満点の模擬テスト、例文と発音がある。赤と白の画面。不規則動詞クイズ、単語帳、irregular verbs quiz。">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<title>テスト勉強</title>
+<meta name="claude:search" content="中学生のテスト勉強アプリの入口。英語、理科、社会の学習アプリへのボタンと、テストまでの残り日数、進みぐあいを表示する。教科ごとに色分けしたメニュー。study menu。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1212);--ink:light-dark(#2a1414,#fbeeee);--sub:light-dark(#6d5050,#d0b0b0);--red:light-dark(#d62839,#b01f30);--pale:light-dark(#fdeaec,#371c20);--line:light-dark(#ecccd0,#573238);--ok:light-dark(#0b7a4b,#67d8a2);--okbg:light-dark(#c9f0dc,#144a33);--ng:light-dark(#c01728,#ff97a1);--mid:light-dark(#ffe08a,#6b5311)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17181c);--ink:light-dark(#1b1c22,#f3f3f6);--sub:light-dark(#555866,#b8bac6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
-.en,input{font-family:Andika,"Comic Sans MS","Zen Kaku Gothic New",sans-serif}
-button,input{font-size:16px;color:inherit}button{font-family:inherit;font-weight:700;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 14px;cursor:pointer}
-button.go{background:var(--red);color:#fff;border-color:var(--red)}button:disabled{opacity:.45;cursor:default}
-:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
-input{width:100%;height:46px;border:1.5px solid var(--sub);border-radius:6px;background:var(--bg);padding:4px 10px}
-.w{max-width:900px;margin:auto;padding-inline:16px}main{padding-block:22px 64px}
-h1,h2,p{margin:0}h2{font-weight:900;font-size:22px;line-height:1.3}.s{color:var(--sub);font-size:14px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-block:14px}
-.ok{color:var(--ok)}.ng{color:var(--ng)}[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-<style>
-header{background:var(--red);color:#fff;padding-top:20px}h1{font-weight:900;font-size:clamp(30px,7vw,42px);line-height:1.05}
-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:16px}
-nav button{border:0;border-radius:8px 8px 0 0;background:#0003;color:#fff;padding:8px 2px;font-size:15px}
-nav button[aria-current=true]{background:var(--bg);color:var(--ink)}
-.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}.ln{display:flex;gap:8px}.hd a{color:#fff;font-weight:700;font-size:15px;text-decoration:none;border:2px solid #fff;border-radius:8px;min-height:44px;padding:0 14px;display:flex;align-items:center}
-</style>
-<header><div class="w"><div class="hd"><h1>不規則動詞49</h1><div class="ln"><a href="reading.html">英語長文</a><a href="grammar.html">文法・リスニング</a></div></div><nav id="nav"></nav></div></header>
-<style>
-.set{display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px;width:100%;padding:5px;margin-bottom:6px;align-items:center;text-align:left;background:var(--pale);border:0}
-.cells{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.c{border-radius:5px;background:var(--bg);text-align:center;font-size:14px;line-height:38px;height:38px;overflow:hidden}.c i{display:none;font-style:normal}
-@media(min-width:640px){.c i{display:inline}.c b{display:none}}
-.c1{background:var(--pale);box-shadow:inset 0 0 0 2px var(--red)}.c2{background:var(--mid)}.c3{background:var(--okbg)}
-.key span{display:inline-block;width:14px;height:14px;border-radius:3px;margin:0 4px 0 10px;vertical-align:-2px;border:1px solid var(--line)}
-.q{max-width:560px;margin:auto}.big{font-size:clamp(38px,11vw,56px);line-height:1.2;font-weight:700;text-align:center}
-.q label{display:block;font-weight:700;margin-top:12px}.q input{font-size:22px;height:54px}.bar{height:8px;background:var(--pale);border-radius:4px;overflow:hidden;margin:8px 0 20px}.bar i{display:block;height:100%;background:var(--red)}
-.ans{font-size:26px;font-weight:700}.note{background:var(--pale);border-radius:8px;padding:10px 14px;margin-top:12px;font-size:15px}
-.wide{width:100%;margin-top:18px}
-table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:7px 4px;text-align:left;vertical-align:middle}th{font-size:13px;color:var(--sub)}
-td.en{font-size:clamp(15px,4.2vw,19px)}.n{width:26px;font-size:13px;color:var(--sub)}.m{font-size:13px;color:var(--sub);line-height:1.35;display:block;font-family:"Zen Kaku Gothic New",sans-serif}
-.sheet{width:100%;min-height:36px;border:0;background:var(--red);border-radius:4px;display:block}
-.say{width:44px;padding:0;border:0;background:none}.say svg{width:22px;vertical-align:middle;fill:var(--red)}
-h3{font-size:18px;font-weight:900;margin:26px 0 2px}
-#list table,#test table{table-layout:fixed}#list .say{width:44px}#test .fx{font-size:15px;display:block;font-weight:700}
-.sticky{position:sticky;top:0;background:var(--bg);z-index:2;margin:0;padding-block:8px}
-.score{font-size:64px;font-weight:900;line-height:1.1;color:var(--red)}:root[data-theme=dark] .score{color:var(--ng)}
-.ex{border-bottom:1px solid var(--line);padding:14px 0}.ex p{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center}.ex .en{font-size:18px}.ex mark{background:var(--pale);color:var(--ng);font-weight:700;border-radius:3px;padding:0 3px}
-#msg{position:fixed;bottom:16px;left:16px;right:16px;max-width:500px;margin:auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:8px}
-</style>
-<main class="w" id="app"></main><div id="msg" role="status" hidden></div>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif}
+main{max-width:760px;margin:auto;padding:24px 16px 56px}h1{font-weight:900;font-size:clamp(32px,8vw,44px);line-height:1.1;margin:0}h2{font-weight:900;font-size:22px;margin:30px 0 10px}p{margin:0}
+#days{font-size:18px;font-weight:700;margin-top:8px}#days b{font-size:44px;font-weight:900;line-height:1.1;padding:0 4px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.g a{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:104px;padding:14px 16px;border-radius:10px;color:#fff;text-decoration:none;background:var(--c)}.g b{font-size:20px;line-height:1.3}.g span{font-size:15px}
+a:focus-visible{outline:3px solid #2f7de1;outline-offset:3px}.s{color:var(--sub);font-size:14px;margin-top:28px}
+</style></head><body><main>
+<h1>テスト勉強</h1><p id="days"></p>
+<h2>英語</h2><div class="g">
+<a href="verbs.html" style="--c:#c92436"><b>不規則動詞49</b><span id="v"></span></a>
+<a href="reading.html" style="--c:#00707d"><b>長文2本</b><span id="r"></span></a>
+<a href="grammar.html" style="--c:#3445b4"><b>文法・リスニング</b><span id="g"></span></a></div>
+<h2>理科</h2><div class="g"><a href="science.html" style="--c:#b0430f"><b>理科 9単元</b><span id="sc"></span></a></div>
+<h2>社会</h2><div class="g"><a href="social.html" style="--c:#5a378f"><b>社会 5単元</b><span id="so"></span></a></div>
+<p class="s">進みぐあいは、この端末のこのブラウザに残っている記録です。</p>
+</main>
 <script>
 {
-const V=[
-[1, "is", "～がある、～がいる、～です", "was", "been", 3, "She was busy yesterday.", "彼女は昨日忙しかったです。", "She has been busy since Monday.", "彼女は月曜日からずっと忙しいです。"],
-[1, "are", "～がある、～がいる、～です", "were", "been", 3, "They were at home yesterday.", "彼らは昨日家にいました。", "They have been friends for ten years.", "彼らは10年間ずっと友達です。"],
-[2, "become", "～になる", "became", "become", 1, "I became nervous before the test.", "私はそのテストの前に緊張しました。", "He has become a good player.", "彼は上手な選手になりました。"],
-[3, "begin", "始まる", "began", "begun", 3, "The class began at eight.", "その授業は8時に始まりました。", "The movie has already begun.", "映画はもう始まっています。"],
-[4, "break", "壊す", "broke", "broken", 3, "I broke my pencil yesterday.", "私は昨日えんぴつを折りました。", "This window was broken by the wind.", "この窓は風で割られました。"],
-[5, "bring", "持ってくる", "brought", "brought", 2, "I brought my lunch today.", "私は今日昼食を持ってきました。", "I have brought my lunch today.", "私は今日、昼食を持ってきています。"],
-[6, "build", "建てる", "built", "built", 2, "They built this house last year.", "彼らは去年この家を建てました。", "This temple was built in 1950.", "この寺は1950年に建てられました。"],
-[7, "buy", "買う", "bought", "bought", 2, "I bought bread yesterday.", "私は昨日パンを買いました。", "I have just bought a new bag.", "私はちょうど新しいかばんを買ったところです。"],
-[8, "catch", "つかまえる", "caught", "caught", 2, "I caught the ball.", "私はボールをつかまえました。", "A big fish was caught here.", "大きな魚がここでつかまえられました。"],
-[9, "come", "来る", "came", "come", 1, "I came here yesterday.", "私は昨日ここへ来ました。", "Spring has come.", "春が来ました。"],
-[10, "cut", "切る", "cut", "cut", 0, "I cut the paper yesterday.", "私は昨日その紙を切りました。", "The cake was cut into eight pieces.", "ケーキは8つに切られました。"],
-[11, "do", "～する、行う", "did", "done", 3, "I did my homework last night.", "私は昨夜宿題をしました。", "I have already done my homework.", "私はもう宿題をしました。"],
-[12, "drink", "飲む", "drank", "drunk", 3, "I drank milk this morning.", "私は今朝牛乳を飲みました。", "I have never drunk coffee.", "私はコーヒーを一度も飲んだことがありません。"],
-[13, "eat", "食べる", "ate", "eaten", 3, "I ate breakfast at seven.", "私は7時に朝食を食べました。", "I have already eaten lunch.", "私はもう昼食を食べました。"],
-[14, "feel", "感じる", "felt", "felt", 2, "I felt happy yesterday.", "私は昨日うれしく感じました。", "I have never felt so happy.", "私はこんなに幸せに感じたことはありません。"],
-[15, "find", "見つける", "found", "found", 2, "I found a coin yesterday.", "私は昨日硬貨を見つけました。", "The key was found under the desk.", "かぎは机の下で見つけられました。"],
-[16, "forget", "忘れる", "forgot", "forgot", 2, "I forgot my umbrella yesterday.", "私は昨日傘を忘れました。", "I have forgotten his name.", "私は彼の名前を忘れてしまいました。"],
-[17, "get", "手に入れる", "got", "got", 2, "I got a letter yesterday.", "私は昨日手紙をもらいました。", "She has got better at tennis.", "彼女はテニスが上達しました。"],
-[18, "give", "与える", "gave", "given", 3, "I gave my dog water.", "私は犬に水をあげました。", "I was given this watch by my father.", "私は父からこの腕時計をもらいました。"],
-[19, "go", "行く", "went", "gone", 3, "I went to school yesterday.", "私は昨日学校へ行きました。", "He has gone to Canada.", "彼はカナダへ行ってしまいました。"],
-[20, "grow", "成長する", "grew", "grown", 3, "The flowers grew quickly.", "その花は早く育ちました。", "My brother has grown tall.", "私の弟は背が高くなりました。"],
-[21, "have", "持っている", "had", "had", 2, "I had a red bag before.", "私は以前赤いかばんを持っていました。", "I have had this bag for three years.", "私はこのかばんを3年間持っています。"],
-[22, "hear", "聞こえる", "heard", "heard", 2, "I heard music last night.", "私は昨夜音楽が聞こえました。", "I have heard this song before.", "私は以前この歌を聞いたことがあります。"],
-[23, "hold", "持ちこたえる", "held", "held", 2, "I held the bag for my mother.", "私は母のためにかばんを持ちました。", "The festival is held every summer.", "その祭りは毎年夏に開かれます。"],
-[24, "keep", "あずかる、～を続ける", "kept", "kept", 2, "I kept a diary last year.", "私は去年日記をつけていました。", "I have kept a diary for two years.", "私は2年間日記を続けています。"],
-[25, "know", "知る", "knew", "known", 3, "I knew the answer.", "私はその答えを知っていました。", "I have known him for five years.", "私は彼を5年前から知っています。"],
-[26, "leave", "去る", "left", "left", 2, "I left home at seven.", "私は7時に家を出ました。", "The train has already left.", "電車はもう出てしまいました。"],
-[27, "make", "作る", "made", "made", 2, "I made lunch yesterday.", "私は昨日昼食を作りました。", "This chair is made of wood.", "このいすは木で作られています。"],
-[28, "mean", "意味する", "meant", "meant", 2, "That word meant something different.", "その単語は別の意味でした。", "This gift was meant for you.", "このプレゼントはあなたのためのものでした。"],
-[29, "meet", "会う", "met", "met", 2, "I met my friend yesterday.", "私は昨日友達に会いました。", "I have met her once.", "私は彼女に一度会ったことがあります。"],
-[30, "put", "置く", "put", "put", 0, "I put my bag there yesterday.", "私は昨日そこにかばんを置きました。", "The books were put on the shelf.", "本は棚に置かれました。"],
-[31, "read", "読む", "read", "read", 0, "I read this book yesterday.", "私は昨日この本を読みました。", "I have read this book twice.", "私はこの本を2回読んだことがあります。"],
-[32, "run", "走る", "ran", "run", 1, "I ran in the park yesterday.", "私は昨日公園で走りました。", "I have run five kilometers today.", "私は今日5キロ走りました。"],
-[33, "say", "言う", "said", "said", 2, "I said hello to my teacher.", "私は先生にこんにちはと言いました。", "She has said sorry to me.", "彼女は私にごめんなさいと言ってくれました。"],
-[34, "see", "見る、見える", "saw", "seen", 3, "I saw my friend yesterday.", "私は昨日友達に会いました。", "I have never seen snow.", "私は雪を一度も見たことがありません。"],
-[35, "sell", "売る", "sold", "sold", 2, "They sold many cakes yesterday.", "彼らは昨日たくさんのケーキを売りました。", "Tickets are sold here.", "チケットはここで売られています。"],
-[36, "send", "送る", "sent", "sent", 2, "I sent a message yesterday.", "私は昨日メッセージを送りました。", "This letter was sent from Canada.", "この手紙はカナダから送られました。"],
-[37, "sing", "歌う", "sang", "sung", 3, "I sang this song yesterday.", "私は昨日この歌を歌いました。", "This song is sung all over the world.", "この歌は世界中で歌われています。"],
-[38, "sit", "座る", "sat", "sat", 2, "I sat by the window.", "私は窓のそばに座りました。", "I have sat in this chair before.", "私は以前このいすに座ったことがあります。"],
-[39, "sleep", "眠る", "slept", "slept", 2, "I slept for eight hours last night.", "私は昨夜8時間眠りました。", "The baby has slept for three hours.", "赤ちゃんは3時間眠っています。"],
-[40, "speak", "話す", "spoke", "spoken", 3, "I spoke English yesterday.", "私は昨日英語を話しました。", "English is spoken in many countries.", "英語は多くの国で話されています。"],
-[41, "stand", "立つ", "stood", "stood", 2, "I stood near the door.", "私はドアの近くに立っていました。", "This tree has stood here for 100 years.", "この木はここに100年間立っています。"],
-[42, "swim", "泳ぐ", "swam", "swum", 3, "I swam in the pool yesterday.", "私は昨日プールで泳ぎました。", "I have swum in this river before.", "私は以前この川で泳いだことがあります。"],
-[43, "take", "取る、持っていく、連れて行く", "took", "taken", 3, "I took a picture yesterday.", "私は昨日写真を撮りました。", "This picture was taken in Kyoto.", "この写真は京都で撮られました。"],
-[44, "teach", "教える", "taught", "taught", 2, "She taught me English last year.", "彼女は去年私に英語を教えました。", "She has taught English for ten years.", "彼女は10年間英語を教えています。"],
-[45, "tell", "伝える", "told", "told", 2, "I told my mother the news.", "私は母にその知らせを伝えました。", "I was told the news by my mother.", "私は母からその知らせを伝えられました。"],
-[46, "think", "考える、と思う", "thought", "thought", 2, "I thought about it yesterday.", "私は昨日それについて考えました。", "I have thought about it many times.", "私はそれについて何度も考えたことがあります。"],
-[47, "understand", "理解する", "understood", "understood", 2, "I understood the question.", "私はその問題が分かりました。", "I have finally understood this question.", "私はやっとこの問題が分かりました。"],
-[48, "wear", "着る", "wore", "worn", 3, "I wore this T-shirt yesterday.", "私は昨日このTシャツを着ました。", "I have never worn a kimono.", "私は着物を一度も着たことがありません。"],
-[49, "write", "書く", "wrote", "written", 3, "I wrote a letter yesterday.", "私は昨日手紙を書きました。", "This book was written in 1990.", "この本は1990年に書かれました。"]
-];
-const T=[["3つとも同じ", "read は形が同じでも、過去形と過去分詞は「レッド」と読む"], ["原形と過去分詞が同じ", "過去形だけ a に変わる"], ["過去形と過去分詞が同じ", "1つ覚えれば2つ書ける。bought・brought・thought は ought、caught・taught は aught"], ["3つとも違う", "begin・drink・sing・swim は i → a → u。ほかは n で終わるものが多い"]];
-// V: [番号, 原形, 意味, 過去形, 過去分詞, 型, 過去の例文, 訳, 過去分詞の例文, 訳]
-const $=i=>document.getElementById(i),app=$('app'),KEY='verbs49';
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}};
-const D=Object.assign({st:{},ans:{},hist:[]},load());               // 端末に残す記録
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
-let S={tab:'p',ses:null,hide:[false,true],open:[],order:'type',tord:V.map((_,i)=>i),graded:false,name:''};
-const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const norm=s=>(s||'').normalize('NFKC').trim().toLowerCase();
-const state=i=>{const x=D.st[i];return!x?0:x.m?1:x.s>1?3:2};
-const mark=(i,ok)=>{const x=D.st[i]||{s:0,m:0};D.st[i]=ok?{s:x.s+1,m:x.s+1>1?0:x.m}:{s:0,m:1};save()};
-const rows=f=>V.map((_,i)=>i).filter(i=>f(V[i],i));
-const ALT={forget:'forgotten',get:'gotten'};
-const altNote=i=>{const v=V[i];return ALT[v[1]]?`<p class="note">${ALT[v[1]]} も正しい英語です。でも学校のプリントの答えは <b class="en">${v[4]}</b> なので、テストでは ${v[4]} と書こう。</p>`:''};
-let tm;const msg=t=>{$('msg').textContent=t;$('msg').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('msg').hidden=true,3500)};
-const say=t=>{if(!window.speechSynthesis)return msg('このブラウザは読み上げに対応していません');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;speechSynthesis.speak(u)};
-const three=i=>{const v=V[i],r=w=>v[1]==='read'?'red':w;return`${v[1]}, ${r(v[3])}, ${r(v[4])}`};
-const spk=(a,l)=>`<button class="say" data-say="${a}" aria-label="${l}の発音を聞く"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zm13-2v10a6 6 0 0 0 0-10z"/></svg></button>`;
-const inp=(id,v,l,x='')=>`<input id="${id}" value="${esc(v)}" aria-label="${l}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" ${x}>`;
-
-function home(){
-  const cell=n=>{const s=rows(v=>v[0]===n).map(state),k=s.includes(1)?1:Math.min(...s);return`<span class="c c${k}"><b>${n}</b><i class="en">${n===1?'is/are':V[n][1]}</i></span>`};
-  const weak=rows((v,i)=>state(i)===1),done=new Set(V.map(v=>v[0]));V.forEach((v,i)=>{if(state(i)<3)done.delete(v[0])});
-  app.innerHTML=`<h2>${done.size===49?'49語ぜんぶ覚えた！':`覚えた ${done.size} / 49語`}</h2><p class="s">行を押すと、その7語の練習が始まります。1日1行で7日、一周できます。</p>
-  <p class="s key" style="margin:6px 0 12px"><span class="c1" style="margin-left:0"></span>苦手<span class="c2"></span>あと少し<span class="c3"></span>覚えた（2回続けて正解）</p>
-  ${[0,1,2,3,4,5,6].map(r=>`<button class="set" data-set="${r}"><span>${r*7+1}〜${r*7+7}番</span><span class="cells">${[1,2,3,4,5,6,7].map(k=>cell(r*7+k)).join('')}</span></button>`).join('')}
-  <div class="row"><button class="go" data-run="weak" ${weak.length?'':'disabled'}>苦手だけ（${weak.length}）</button><button data-run="3">3つとも違う17語</button><button data-run="2">後ろ2つが同じ26語</button><button data-run="01">残りの型6語</button><button data-run="all">全部シャッフル</button></div>`}
-const start=ids=>{if(!ids.length)return;S.ses={q:shuf(ids),n:ids.length,miss:[],fb:null,a:['','']};draw();scrollTo(0,0)};
-function quiz(){
-  const s=S.ses;
-  if(!s.q.length){app.innerHTML=`<div class="q"><h2>練習おわり！</h2><p>一回で書けた語：${s.n-s.miss.length} / ${s.n}</p>${s.miss.length?`<h3>もう一度見ておこう</h3><table>${s.miss.map(i=>`<tr><td class="en">${V[i][1]}<span class="m">${V[i][2]}</span><td class="en">${V[i][3]}<td class="en">${V[i][4]}</tr>`).join('')}</table>`:''}<div class="row">${s.miss.length?'<button class="go" data-act="again">間違えた語をもう一度</button>':''}<button data-act="quit">一覧にもどる</button></div></div>`;return}
-  const i=s.q[0],v=V[i],f=s.fb,left=new Set(s.q).size;
-  app.innerHTML=`<div class="q"><div class="row" style="justify-content:space-between;margin:0"><span class="s">残り ${left} 語</span><button data-act="quit">やめる</button></div><div class="bar"><i style="width:${(s.n-left)/s.n*100}%"></i></div>
-  <p style="text-align:center">${v[2]}</p><p class="big en">${v[1]}</p>${f?`
-  <p style="text-align:center;font-weight:900;font-size:20px" class="${f[0]&&f[1]?'ok':'ng'}">${f[0]&&f[1]?'正解！':'おしい。声に出して、紙に1回書こう'}</p>
-  ${[0,1].map(k=>`<label>${['過去形','過去分詞'][k]}</label><p class="ans en ${f[k]?'ok':'ng'}">${v[3+k]}</p>${f[k]?'':`<p class="s">きみの答え：<span class="en">${esc(s.a[k])||'（空らん）'}</span></p>`}`).join('')}
-  ${altNote(i)}<div class="row">${spk(three(i),v[1])}<button class="go" style="flex:1" id="next" data-act="next">${s.q.length===1&&f[0]&&f[1]?'結果を見る':'次へ'}</button></div>`:`
-  <form id="f"><label for="a0">過去形</label>${inp('a0',s.a[0],'過去形')}<label for="a1">過去分詞</label>${inp('a1',s.a[1],'過去分詞')}<button class="go wide">答え合わせ</button></form>`}</div>`;
-  $(f?'next':'a0').focus()}
-function check(){const s=S.ses,i=s.q[0],v=V[i];s.fb=[0,1].map(k=>norm(s.a[k])===v[3+k]);const ok=s.fb[0]&&s.fb[1];
-  if(!ok){if(!s.miss.includes(i))s.miss.push(i);mark(i,false)}else if(!s.miss.includes(i))mark(i,true);draw()}
-function next(){const s=S.ses,i=s.q.shift();if(!(s.fb[0]&&s.fb[1]))s.q.splice(Math.min(3,s.q.length),0,i);s.fb=null;s.a=['',''];draw()}
-
-function list(){
-  const cell=(i,k)=>{const id=i+'-'+k;return S.hide[k]&&!S.open.includes(id)?`<button class="sheet" data-open="${id}" aria-label="${['過去形','過去分詞'][k]}を見る"></button>`:V[i][3+k]};
-  const tb=ids=>`<table><colgroup><col style="width:28px"><col><col><col><col style="width:44px"></colgroup><tr><th><th>原形<th>過去形<th>過去分詞<th></tr>${ids.map(i=>`<tr><td class="n">${V[i][0]}<td class="en">${V[i][1]}<span class="m">${V[i][2]}</span><td class="en">${cell(i,0)}<td class="en">${cell(i,1)}<td>${spk(three(i),V[i][1])}</tr>`).join('')}</table>`;
-  app.innerHTML=`<div id="list"><h2>赤シートでかくして覚える</h2><p class="s">赤いところを押すと答えが見えます。</p><div class="row sticky">${['過去形','過去分詞'].map((t,k)=>`<button data-hide="${k}" aria-pressed="${S.hide[k]}" class="${S.hide[k]?'go':''}">${t}を${S.hide[k]?'見せる':'かくす'}</button>`).join('')}<button data-act="order">${S.order==='type'?'学校の順にする':'型ごとにする'}</button></div>
-  ${S.order==='type'?T.map((t,k)=>`<h3>${t[0]}（${new Set(rows(v=>v[5]===k).map(i=>V[i][0])).size}語）</h3><p class="s">${t[1]}</p>${tb(rows(v=>v[5]===k))}`).join(''):tb(V.map((_,i)=>i))}
-  <p class="note">forget と get の過去分詞は forgotten、gotten とも書きますが、学校のプリントの答えは <b class="en">forgot</b> と <b class="en">got</b> です。</p></div>`}
-
-const right=(i,k)=>norm((D.ans[i]||[])[k])===V[i][3+k];
-const nameOk=()=>/^[a-z'’-]+(\s+[a-z'’-]+)+$/i.test((S.name||'').normalize('NFKC').trim());
-function score(){let p=0;for(let n=1;n<50;n++){const r=rows(v=>v[0]===n);for(const k of[0,1])if(r.every(i=>right(i,k)))p++}return p+(nameOk()?2:0)}
-function test(){
-  const g=S.graded,sc=g?score():0,bad=rows((v,i)=>!(right(i,0)&&right(i,1)));
-  app.innerHTML=`<div id="test"><h2>模擬テスト</h2>${g?`<p><span class="score">${sc}</span> / 100点</p><p>${sc===100?'満点！本番もこの調子で。':`間違いのあった語は ${new Set(bad.map(i=>V[i][0])).size} 語です。`}</p><div class="row">${bad.length?'<button class="go" data-act="bad">間違えた語を練習する</button>':''}<button data-act="reset">新しくテストを始める</button></div>`:`<p class="s">1つ1点で98点、名前が2点です。書きかけの答えはこの端末に残ります。${D.hist.length?`<br>これまでの点数：${D.hist.slice(-5).join('点、')}点`:''}</p><div class="row"><button data-act="t0">学校と同じ順</button><button data-act="t1">順番をシャッフル</button></div>`}
-  <table><colgroup><col style="width:26px"><col style="width:32%"><col><col></colgroup><tr><th><th>原形<th>過去形<th>過去分詞</tr>${S.tord.map(i=>`<tr><td class="n">${V[i][0]}<td class="en">${V[i][1]}<span class="m">${V[i][2]}</span>${[0,1].map(k=>{const a=(D.ans[i]||[])[k]||'';return`<td class="en">${g?(right(i,k)?`<span class="ok">${V[i][3+k]}</span>`:`<span class="ng fx">${V[i][3+k]}</span><s class="m en">${esc(a)}</s>${a?'':'<span class="m">空らん</span>'}`):inp(`t${i}-${k}`,a,V[i][1]+'の'+['過去形','過去分詞'][k],`data-t="${i}-${k}"`)}`}).join('')}</tr>`).join('')}</table>
-  <div style="margin-top:20px"><label for="nm"><b>氏名（ローマ字、フルネームで）</b> 2点</label>${g?`<p class="en ${nameOk()?'ok':'ng'}">${esc(S.name)||'空らん'}${nameOk()?'':'<span class="m">名字と名前を、間を空けてローマ字で書こう</span>'}</p>`:inp('nm',S.name,'氏名')+'<button class="go wide" data-act="grade">採点する</button>'}</div></div>`}
-
-function exs(){
-  const hl=(s,w)=>s.replace(new RegExp('\\b('+w+')\\b','i'),'<mark>$1</mark>');
-  app.innerHTML=`<h2>例文で使い方を見る</h2><p class="s">過去分詞は「have + 過去分詞」（〜したことがある、もう〜した など）や「be動詞 + 過去分詞」（〜される）の形で使います。</p>${V.map((v,i)=>`<section class="ex"><b class="en">${v[1]} - ${v[3]} - ${v[4]}</b><p><span><span class="en">${hl(v[6],v[3])}</span><span class="m">${v[7]}</span></span>${spk(esc(v[1]==='read'?v[6].replace('read','red'):v[6]),'過去形の例文')}</p><p><span><span class="en">${hl(v[8],v[1]==='forget'?'forgotten':v[4])}</span><span class="m">${v[9]}</span></span>${spk(esc(v[1]==='read'?v[8].replace('read','red'):v[8]),'過去分詞の例文')}</p>${v[1]==='forget'?'<p class="note" style="display:block">実際の英語では forgotten がふつうです。学校のテストではプリントどおり forgot と書こう。</p>':''}</section>`).join('')}`}
-
-function draw(){
-  $('nav').innerHTML=[['p','練習'],['l','一覧'],['t','テスト'],['e','例文']].map(([k,t])=>`<button data-tab="${k}" aria-current="${S.tab===k}">${t}</button>`).join('');
-  ({p:S.ses?quiz:home,l:list,t:test,e:exs})[S.tab]()}
-const acts={again:()=>start(S.ses.miss),quit(){S.ses=null;draw()},next,order(){S.order=S.order==='type'?'no':'type';draw()},
-  t0(){S.tord=V.map((_,i)=>i);draw()},t1(){S.tord=[...shuf(V.map((_,i)=>i).slice(2))];S.tord.splice(Math.random()*48|0,0,0,1);draw()},
-  grade(){V.forEach((_,i)=>{if((D.ans[i]||[]).some(Boolean))mark(i,right(i,0)&&right(i,1))});D.hist.push(score());save();S.graded=true;draw();scrollTo(0,0)},
-  reset(){D.ans={};save();S.graded=false;draw();scrollTo(0,0)},bad(){S.tab='p';start(rows((v,i)=>!(right(i,0)&&right(i,1))))}};
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.tab){S.tab=d.tab;draw();scrollTo(0,0)}else if(d.say)say(d.say);
-  else if(d.set)start(rows(v=>Math.floor((v[0]-1)/7)==d.set));
-  else if(d.run)start(d.run==='weak'?rows((v,i)=>state(i)===1):d.run==='all'?rows(()=>1):rows(v=>d.run.includes(v[5])));
-  else if(d.open){const[i,k]=d.open.split('-');S.open.push(d.open);b.replaceWith(V[i][3+ +k])}
-  else if(d.hide){S.hide[d.hide]=!S.hide[d.hide];S.open=[];draw()}
-  else if(d.act)acts[d.act]()});
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='nm')S.name=t.value;else if(t.dataset.t){const[i,k]=t.dataset.t.split('-');(D.ans[i]??=['',''])[k]=t.value;save()}else if(/^a[01]$/.test(t.id))S.ses.a[t.id[1]]=t.value});
-document.addEventListener('submit',e=>{e.preventDefault();check()});
-document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||e.target.tagName!=='INPUT')return;const a=[...app.querySelectorAll('input')],n=a[a.indexOf(e.target)+1];if(n){e.preventDefault();n.focus()}});
-const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
-const boot=d=>{if(d?.tab)S={...S,...d};draw()};
-hot?.ready?hot.ready(boot):boot(hot?.data);
+const TEST=new Date(2027,0,8),NAME='実力テスト（1月8日）';   // 次のテストのときは、日付（月は0から数える）と名前をここで変える
+const $=i=>document.getElementById(i),get=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return{}}};
+const now=new Date(),left=Math.round((TEST-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+$('days').innerHTML=left>0?`${NAME}まで<br>あと<b>${left}</b>日`:left===0?`今日は${NAME}。いつもどおりに！`:`${NAME}は終わりました`;
+const st=get('verbs49').st||{},ok=i=>st[i]&&st[i].s>1&&!st[i].m;
+let n=ok(0)&&ok(1)?1:0;for(let i=2;i<50;i++)if(ok(i))n++;       // 0番と1番は is / are で1語
+$('v').textContent=`覚えた ${n} / 49語`;
+const count=(k,re)=>Object.keys(get(k).best||{}).filter(x=>re.test(x)).length;
+$('r').textContent=`問題 ${count('reading2',/^[01]/)} / 14セットに挑戦`;
+$('g').textContent=`文法 ${count('grammar7',/^u/)} / 7単元に挑戦`;
+const weak=k=>{const b=Object.keys(get(k).bad||{}).length;return b?`、苦手 ${b}問`:''};
+$('sc').textContent=`${count('science1',/^[cbw]\d/)} / 9単元に挑戦${weak('science1')}`;
+$('so').textContent=`${count('social1',/^[gh]\d/)} / 5単元に挑戦${weak('social1')}`;
 }
 </script></body></html>
