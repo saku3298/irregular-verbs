@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>テスト勉強</title>
-<meta name="claude:search" content="中学生のテスト勉強アプリの入口。5教科の学習アプリへのボタンと、宿題の確認テストと実力テストに分けて、残り日数と進みぐあいを表示する。教科ごとに色分けしたメニュー。study menu。">
+<meta name="claude:search" content="中学生のテスト勉強アプリの入口。各教科の学習アプリへのボタンと、宿題の確認テストと実力テストに分けて、残り日数と進みぐあいを表示する。教科ごとに色分けしたメニュー。study menu。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17181c);--ink:light-dark(#1b1c22,#f3f3f6);--sub:light-dark(#555866,#b8bac6)}
@@ -20,6 +20,7 @@ a:focus-visible{outline:3px solid #2f7de1;outline-offset:3px}.s{color:var(--sub)
 <a href="reading.html" style="--c:#00707d"><b>英語 長文2本</b><span id="r"></span></a>
 <a href="math4.html" style="--c:#3b4f63"><b>数学 4章 図形の性質の調べ方</b><span id="m4"></span></a>
 <a href="weather.html" style="--c:#b0430f"><b>理科 単元3 気象とその変化</b><span id="we"></span></a>
+<a href="music.html" style="--c:#7a5200"><b>音楽 交響曲第5番「運命」</b><span id="mu"></span></a>
 </div></section>
 <section><h2>実力テスト</h2><p class="d" id="d2"></p><div class="g">
 <a href="grammar.html" style="--c:#3445b4"><b>英語 文法・リスニング</b><span id="g"></span></a>
@@ -50,6 +51,7 @@ $('ma').textContent=`${count('math1',/^m\d/)} / 6単元に挑戦${weak('math1')}
 $('ko').textContent=`${count('kokugo1',/^k\d/)} / 8単元に挑戦${weak('kokugo1')}`;
 $('m4').textContent=`${count('math4',/^t\d/)} / 6単元に挑戦${weak('math4')}`;
 $('we').textContent=`${count('sci3',/^v\d/)} / 5単元に挑戦${weak('sci3')}`;
+$('mu').textContent=`${count('music1',/^e\d/)} / 6単元に挑戦${weak('music1')}`;
 $('so').textContent=`${count('social1',/^[gh]\d/)} / 5単元に挑戦${weak('social1')}`;
 }
 </script></body></html>
