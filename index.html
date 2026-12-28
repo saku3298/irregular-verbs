@@ -2,33 +2,40 @@
 <html lang="ja"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>テスト勉強</title>
-<meta name="claude:search" content="中学生のテスト勉強アプリの入口。英語、理科、社会の学習アプリへのボタンと、テストまでの残り日数、進みぐあいを表示する。教科ごとに色分けしたメニュー。study menu。">
+<meta name="claude:search" content="中学生のテスト勉強アプリの入口。5教科の学習アプリへのボタンと、宿題の確認テストと実力テストに分けて、残り日数と進みぐあいを表示する。教科ごとに色分けしたメニュー。study menu。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17181c);--ink:light-dark(#1b1c22,#f3f3f6);--sub:light-dark(#555866,#b8bac6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif}
-main{max-width:760px;margin:auto;padding:24px 16px 56px}h1{font-weight:900;font-size:clamp(32px,8vw,44px);line-height:1.1;margin:0}h2{font-weight:900;font-size:22px;margin:30px 0 10px}p{margin:0}
-#days{font-size:18px;font-weight:700;margin-top:8px}#days b{font-size:44px;font-weight:900;line-height:1.1;padding:0 4px}
+main{max-width:760px;margin:auto;padding:24px 16px 56px}h1{font-weight:900;font-size:clamp(32px,8vw,44px);line-height:1.1;margin:0}section{margin-top:30px}h2{font-weight:900;font-size:24px;line-height:1.3;margin:0}p{margin:0}
+.d{font-size:17px;font-weight:700;margin:2px 0 10px}.d b{font-size:44px;font-weight:900;line-height:1.1;padding:0 4px}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
 .g a{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:104px;padding:14px 16px;border-radius:10px;color:#fff;text-decoration:none;background:var(--c)}.g b{font-size:20px;line-height:1.3}.g span{font-size:15px}
 a:focus-visible{outline:3px solid #2f7de1;outline-offset:3px}.s{color:var(--sub);font-size:14px;margin-top:28px}
 </style></head><body><main>
-<h1>テスト勉強</h1><p id="days"></p>
-<h2>英語</h2><div class="g">
-<a href="verbs.html" style="--c:#c92436"><b>不規則動詞49</b><span id="v"></span></a>
-<a href="reading.html" style="--c:#00707d"><b>長文2本</b><span id="r"></span></a>
-<a href="grammar.html" style="--c:#3445b4"><b>文法・リスニング</b><span id="g"></span></a></div>
-<h2>理科</h2><div class="g"><a href="science.html" style="--c:#b0430f"><b>理科 9単元</b><span id="sc"></span></a></div>
-<h2>社会</h2><div class="g"><a href="social.html" style="--c:#5a378f"><b>社会 5単元</b><span id="so"></span></a></div>
+<h1>テスト勉強</h1>
+<section><h2>冬休みの宿題 確認テスト</h2><p class="d" id="d1"></p><div class="g">
+<a href="verbs.html" style="--c:#c92436"><b>英語 不規則動詞49</b><span id="v"></span></a>
+<a href="reading.html" style="--c:#00707d"><b>英語 長文2本</b><span id="r"></span></a>
+</div></section>
+<section><h2>実力テスト</h2><p class="d" id="d2"></p><div class="g">
+<a href="grammar.html" style="--c:#3445b4"><b>英語 文法・リスニング</b><span id="g"></span></a>
+<a href="math.html" style="--c:#3b4f63"><b>数学 6単元</b><span id="ma"></span></a>
+<a href="kokugo.html" style="--c:#96205f"><b>国語 8単元</b><span id="ko"></span></a>
+<a href="science.html" style="--c:#b0430f"><b>理科 9単元</b><span id="sc"></span></a>
+<a href="social.html" style="--c:#5a378f"><b>社会 5単元</b><span id="so"></span></a></div></section>
 <p class="s">進みぐあいは、この端末のこのブラウザに残っている記録です。</p>
 </main>
 <script>
 {
-const TEST=new Date(2027,0,8),NAME='実力テスト（1月8日）';   // 次のテストのときは、日付（月は0から数える）と名前をここで変える
+// テストの日。[年, 月, 日] で書く。日が決まっていないときは null
+const HOMEWORK=null,JITSURYOKU=[2027,1,8];
 const $=i=>document.getElementById(i),get=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return{}}};
-const now=new Date(),left=Math.round((TEST-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
-$('days').innerHTML=left>0?`${NAME}まで<br>あと<b>${left}</b>日`:left===0?`今日は${NAME}。いつもどおりに！`:`${NAME}は終わりました`;
+const now=new Date(),show=(id,d,none)=>{if(!d){$(id).textContent=none;return}
+  const n=Math.round((new Date(d[0],d[1]-1,d[2])-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5),t=`${d[1]}月${d[2]}日`;
+  $(id).innerHTML=n>0?`${t}まで あと<b>${n}</b>日`:n===0?'今日です。いつもどおりに！':`${t}に終わりました`};
+show('d1',HOMEWORK,'冬休み明け');show('d2',JITSURYOKU,'');
 const st=get('verbs49').st||{},ok=i=>st[i]&&st[i].s>1&&!st[i].m;
 let n=ok(0)&&ok(1)?1:0;for(let i=2;i<50;i++)if(ok(i))n++;       // 0番と1番は is / are で1語
 $('v').textContent=`覚えた ${n} / 49語`;
@@ -37,6 +44,8 @@ $('r').textContent=`問題 ${count('reading2',/^[01]/)} / 14セットに挑戦`;
 $('g').textContent=`文法 ${count('grammar7',/^u/)} / 7単元に挑戦`;
 const weak=k=>{const b=Object.keys(get(k).bad||{}).length;return b?`、苦手 ${b}問`:''};
 $('sc').textContent=`${count('science1',/^[cbw]\d/)} / 9単元に挑戦${weak('science1')}`;
+$('ma').textContent=`${count('math1',/^m\d/)} / 6単元に挑戦${weak('math1')}`;
+$('ko').textContent=`${count('kokugo1',/^k\d/)} / 8単元に挑戦${weak('kokugo1')}`;
 $('so').textContent=`${count('social1',/^[gh]\d/)} / 5単元に挑戦${weak('social1')}`;
 }
 </script></body></html>

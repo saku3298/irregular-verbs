@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数学</title>
+<meta name="claude:search" content="中学2年の数学のテスト対策アプリ。式の計算、連立方程式、1次関数、角と平行線、合同、1年の復習の要点と問題があり、途中の式も見られる。青灰色の画面。math quiz。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1717);--ink:light-dark(#241c1a,#f6f0ee);--sub:light-dark(#62544f,#cbbdb8);--main:light-dark(#3b4f63,#33475a);--pale:light-dark(#e6ecf1,#222e39);--line:light-dark(#c2ced9,#41525f);--acc:light-dark(#3b4f63,#a9c6de);--ok:light-dark(#0b7a4b,#67d8a2);--ng:light-dark(#c01728,#ff97a1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.en{font-family:Andika,"Comic Sans MS","Zen Kaku Gothic New",sans-serif}
+button,input{font-size:16px;color:inherit}button{font-family:inherit;font-weight:700;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 14px;cursor:pointer}
+button.go{background:var(--main);color:#fff;border-color:var(--main)}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+.w{max-width:820px;margin:auto;padding-inline:16px}main{padding-block:20px 64px}h1,h2,h3,p{margin:0}h2{font-weight:900;font-size:22px;line-height:1.3}
+.s{color:var(--sub);font-size:14px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-block:14px}.ok{color:var(--ok)}.ng{color:var(--ng)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--main);color:#fff;padding-block:14px 16px}h1{font-weight:900;font-size:clamp(26px,6vw,36px);line-height:1.1;margin-top:12px}
+.bk{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;font-size:15px;text-decoration:none;border:2px solid #fff;border-radius:8px;padding:0 14px}
+.pt{border-top:1px solid var(--line);padding:12px 0}.pt b{color:var(--acc)}.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;max-width:460px;margin:12px auto}.fig svg{display:block;width:100%;height:auto;font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+sub{font-size:.7em;line-height:0}.v{font-family:"Times New Roman",serif;font-size:1.08em}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 2px;font-size:.86em}.fr span:first-child{border-bottom:1.5px solid;padding:0 3px}.fr span:last-child{padding:0 3px}
+.px{background:var(--pale);border-radius:8px;padding:12px 16px;margin-bottom:16px}.px h3{margin:4px 0 0}.pas{text-indent:1em;line-height:1.9;margin-top:8px}.px u{text-decoration-thickness:2px;text-underline-offset:4px}summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:30px}h2+.s{margin-top:4px}
+</style>
+<header><div class="w"><a class="bk" href="index.html">← メニュー</a><h1>数学</h1></div></header>
+<style>
+.tools{position:sticky;top:0;background:var(--bg);z-index:2;margin:0;padding-block:8px;gap:6px}.tools button{padding:6px 11px;font-size:15px}
+.para{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px}.para>button{width:44px;height:44px;padding:0;border:0;background:var(--pale);color:var(--acc);line-height:1.1;font-size:15px}
+svg.i{width:18px;fill:currentColor;display:block;margin:auto}.sen{margin-bottom:12px}.sen .en{font-size:19px;line-height:1.65}.sen .en button{all:unset;cursor:pointer}.sen .en button:focus-visible{outline:3px solid #2f7de1}
+.sl{color:var(--acc);font-weight:700;padding:0 2px}.ja{display:block;font-size:15px;color:var(--sub);line-height:1.5}.jb{min-height:32px;font-size:13px;padding:2px 10px;background:var(--pale);border:0;color:var(--acc)}
+.sen input{width:150px;max-width:100%;height:38px;border:0;border-bottom:2px solid var(--acc);background:var(--pale);padding:2px 8px;font-family:inherit}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--line);padding:6px 4px}td:first-child{font-size:17px}td:last-child{width:48%}
+.sheet{width:100%;min-height:36px;border:0;background:var(--main);border-radius:4px;display:block}
+.menu{display:grid;gap:8px;margin-top:14px}.menu button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;background:var(--pale);border:0;padding:14px 16px;font-size:17px}.menu span{flex:none;font-size:14px;color:var(--sub)}
+.q{max-width:620px;margin:auto}.bar{height:8px;background:var(--pale);border-radius:4px;overflow:hidden;margin:8px 0 18px}.bar i{display:block;height:100%;background:var(--main)}
+.qt{font-size:21px;line-height:1.5;font-weight:700}.opt{display:grid;gap:8px;margin-top:16px}.opt button{text-align:left;font-size:17px;padding:12px 14px}.opt .r{border:2px solid var(--ok);color:var(--ok);opacity:1}.opt .x{border:2px solid var(--ng);color:var(--ng);opacity:1}
+.why{background:var(--pale);border-radius:8px;padding:12px 14px;margin-top:14px}.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;padding:8px;border-radius:8px;background:var(--pale);margin-top:14px}.chips.col{flex-direction:column}.chips.f{background:none;padding:0}.chips button{text-align:left}
+.sc{font-size:56px;font-weight:900;color:var(--acc);line-height:1.1}.wide{width:100%;margin-top:16px}
+#msg{position:fixed;bottom:16px;left:16px;right:16px;max-width:500px;margin:auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:8px}
+</style>
+<main class="w" id="app"></main>
+<script>
+{
+const UN=[
+ {
+  "id": "m1",
+  "t": "式の計算と文字式の利用",
+  "p": [
+   [
+    "同類項",
+    "文字の部分が同じ項。係数どうしを計算してまとめる。"
+   ],
+   [
+    "かっこをはずす",
+    "かっこの前が − のときは、中のすべての項の符号を変える。"
+   ],
+   [
+    "単項式の乗除",
+    "係数どうし、文字どうしを計算。わり算は分数の形にして約分する。"
+   ],
+   [
+    "等式の変形",
+    "「<i class=\"v\">y</i> について解く」とは、<i class=\"v\">y</i> ＝ 〜 の形にすること。方程式と同じように移項する。"
+   ],
+   [
+    "文字で表す",
+    "偶数 2<i class=\"v\">n</i>　奇数 2<i class=\"v\">n</i>＋1　3の倍数 3<i class=\"v\">n</i>　2けたの自然数 10<i class=\"v\">a</i>＋<i class=\"v\">b</i>　連続する3つの整数 <i class=\"v\">n</i>−1, <i class=\"v\">n</i>, <i class=\"v\">n</i>＋1"
+   ]
+  ],
+  "q": [
+   [
+    "3<i class=\"v\">x</i>＋2<i class=\"v\">y</i>−<i class=\"v\">x</i>＋4<i class=\"v\">y</i> を計算しなさい。",
+    "2<i class=\"v\">x</i>＋6<i class=\"v\">y</i>",
+    "4<i class=\"v\">x</i>＋6<i class=\"v\">y</i>",
+    "2<i class=\"v\">x</i>−2<i class=\"v\">y</i>",
+    "<i class=\"v\">x</i> の項どうし、<i class=\"v\">y</i> の項どうしをまとめる。",
+    ""
+   ],
+   [
+    "(5<i class=\"v\">a</i>−3<i class=\"v\">b</i>)−(2<i class=\"v\">a</i>−4<i class=\"v\">b</i>) を計算しなさい。",
+    "3<i class=\"v\">a</i>＋<i class=\"v\">b</i>",
+    "3<i class=\"v\">a</i>−7<i class=\"v\">b</i>",
+    "7<i class=\"v\">a</i>＋<i class=\"v\">b</i>",
+    "5<i class=\"v\">a</i>−3<i class=\"v\">b</i>−2<i class=\"v\">a</i>＋4<i class=\"v\">b</i>。うしろのかっこの中の符号を変える。",
+    ""
+   ],
+   [
+    "2(<i class=\"v\">x</i>−3<i class=\"v\">y</i>)＋3(2<i class=\"v\">x</i>＋<i class=\"v\">y</i>) を計算しなさい。",
+    "8<i class=\"v\">x</i>−3<i class=\"v\">y</i>",
+    "8<i class=\"v\">x</i>−9<i class=\"v\">y</i>",
+    "4<i class=\"v\">x</i>−3<i class=\"v\">y</i>",
+    "2<i class=\"v\">x</i>−6<i class=\"v\">y</i>＋6<i class=\"v\">x</i>＋3<i class=\"v\">y</i>",
+    ""
+   ],
+   [
+    "<span class=\"fr\"><span>3<i class=\"v\">x</i>−<i class=\"v\">y</i></span><span>2</span></span> − <span class=\"fr\"><span><i class=\"v\">x</i>−2<i class=\"v\">y</i></span><span>3</span></span> を計算しなさい。",
+    "<span class=\"fr\"><span>7<i class=\"v\">x</i>＋<i class=\"v\">y</i></span><span>6</span></span>",
+    "<span class=\"fr\"><span>7<i class=\"v\">x</i>−7<i class=\"v\">y</i></span><span>6</span></span>",
+    "7<i class=\"v\">x</i>＋<i class=\"v\">y</i>",
+    "通分して <span class=\"fr\"><span>3(3<i class=\"v\">x</i>−<i class=\"v\">y</i>)−2(<i class=\"v\">x</i>−2<i class=\"v\">y</i>)</span><span>6</span></span> ＝ <span class=\"fr\"><span>9<i class=\"v\">x</i>−3<i class=\"v\">y</i>−2<i class=\"v\">x</i>＋4<i class=\"v\">y</i></span><span>6</span></span>",
+    ""
+   ],
+   [
+    "6<i class=\"v\">ab</i>×(−2<i class=\"v\">a</i>) を計算しなさい。",
+    "−12<i class=\"v\">a</i>²<i class=\"v\">b</i>",
+    "12<i class=\"v\">a</i>²<i class=\"v\">b</i>",
+    "−12<i class=\"v\">ab</i>",
+    "",
+    ""
+   ],
+   [
+    "(−3<i class=\"v\">x</i>)² を計算しなさい。",
+    "9<i class=\"v\">x</i>²",
+    "−9<i class=\"v\">x</i>²",
+    "6<i class=\"v\">x</i>²",
+    "(−3<i class=\"v\">x</i>)×(−3<i class=\"v\">x</i>)",
+    ""
+   ],
+   [
+    "12<i class=\"v\">x</i>²<i class=\"v\">y</i>÷4<i class=\"v\">xy</i> を計算しなさい。",
+    "3<i class=\"v\">x</i>",
+    "3<i class=\"v\">xy</i>",
+    "8<i class=\"v\">x</i>",
+    "<span class=\"fr\"><span>12<i class=\"v\">x</i>²<i class=\"v\">y</i></span><span>4<i class=\"v\">xy</i></span></span> を約分する。",
+    ""
+   ],
+   [
+    "8<i class=\"v\">ab</i>²÷2<i class=\"v\">b</i>×3<i class=\"v\">a</i> を計算しなさい。",
+    "12<i class=\"v\">a</i>²<i class=\"v\">b</i>",
+    "12<i class=\"v\">ab</i>²",
+    "<span class=\"fr\"><span>4<i class=\"v\">b</i></span><span>3</span></span>",
+    "左から順に。8<i class=\"v\">ab</i>²÷2<i class=\"v\">b</i>＝4<i class=\"v\">ab</i>、4<i class=\"v\">ab</i>×3<i class=\"v\">a</i>＝12<i class=\"v\">a</i>²<i class=\"v\">b</i>",
+    ""
+   ],
+   [
+    "<i class=\"v\">x</i>＝2、<i class=\"v\">y</i>＝−3 のとき、3(<i class=\"v\">x</i>＋2<i class=\"v\">y</i>)−(<i class=\"v\">x</i>−<i class=\"v\">y</i>) の値を求めなさい。",
+    "−17",
+    "−11",
+    "25",
+    "式を簡単にすると 2<i class=\"v\">x</i>＋7<i class=\"v\">y</i>。2×2＋7×(−3)＝−17",
+    ""
+   ],
+   [
+    "2<i class=\"v\">x</i>＋<i class=\"v\">y</i>＝8 を、<i class=\"v\">y</i> について解きなさい。",
+    "<i class=\"v\">y</i>＝−2<i class=\"v\">x</i>＋8",
+    "<i class=\"v\">y</i>＝2<i class=\"v\">x</i>−8",
+    "<i class=\"v\">y</i>＝2<i class=\"v\">x</i>＋8",
+    "2<i class=\"v\">x</i> を右辺に移項する。",
+    ""
+   ],
+   [
+    "3<i class=\"v\">x</i>−2<i class=\"v\">y</i>＝6 を、<i class=\"v\">y</i> について解きなさい。",
+    "<i class=\"v\">y</i>＝<span class=\"fr\"><span>3<i class=\"v\">x</i>−6</span><span>2</span></span>",
+    "<i class=\"v\">y</i>＝<span class=\"fr\"><span>3<i class=\"v\">x</i>＋6</span><span>2</span></span>",
+    "<i class=\"v\">y</i>＝3<i class=\"v\">x</i>−3",
+    "−2<i class=\"v\">y</i>＝−3<i class=\"v\">x</i>＋6 の両辺を −2 でわる。<i class=\"v\">y</i>＝<span class=\"fr\"><span>3</span><span>2</span></span><i class=\"v\">x</i>−3 でもよい。",
+    ""
+   ],
+   [
+    "<i class=\"v\">S</i>＝<span class=\"fr\"><span>1</span><span>2</span></span><i class=\"v\">ah</i> を、<i class=\"v\">h</i> について解きなさい。",
+    "<i class=\"v\">h</i>＝<span class=\"fr\"><span>2<i class=\"v\">S</i></span><span><i class=\"v\">a</i></span></span>",
+    "<i class=\"v\">h</i>＝<span class=\"fr\"><span><i class=\"v\">S</i></span><span>2<i class=\"v\">a</i></span></span>",
+    "<i class=\"v\">h</i>＝2<i class=\"v\">aS</i>",
+    "両辺を2倍して 2<i class=\"v\">S</i>＝<i class=\"v\">ah</i>、両辺を <i class=\"v\">a</i> でわる。",
+    ""
+   ],
+   [
+    "十の位の数が <i class=\"v\">a</i>、一の位の数が <i class=\"v\">b</i> の2けたの自然数を、文字式で表しなさい。",
+    "10<i class=\"v\">a</i>＋<i class=\"v\">b</i>",
+    "<i class=\"v\">ab</i>",
+    "<i class=\"v\">a</i>＋<i class=\"v\">b</i>",
+    "",
+    ""
+   ],
+   [
+    "<i class=\"v\">n</i> を整数とするとき、奇数を <i class=\"v\">n</i> を使って表しなさい。",
+    "2<i class=\"v\">n</i>＋1",
+    "2<i class=\"v\">n</i>",
+    "<i class=\"v\">n</i>＋1",
+    "2<i class=\"v\">n</i>−1 でもよい。",
+    ""
+   ],
+   [
+    "連続する3つの整数の真ん中の数を <i class=\"v\">n</i> とするとき、3つの整数の和を <i class=\"v\">n</i> を使って表しなさい。",
+    "3<i class=\"v\">n</i>",
+    "3<i class=\"v\">n</i>＋3",
+    "<i class=\"v\">n</i>＋3",
+    "(<i class=\"v\">n</i>−1)＋<i class=\"v\">n</i>＋(<i class=\"v\">n</i>＋1)＝3<i class=\"v\">n</i> なので、和はいつも3の倍数になる。",
+    ""
+   ],
+   [
+    "2けたの自然数と、その十の位と一の位を入れかえた数の和は、いつもある数の倍数になる。いくつの倍数か。",
+    "11",
+    "9",
+    "10",
+    "(10<i class=\"v\">a</i>＋<i class=\"v\">b</i>)＋(10<i class=\"v\">b</i>＋<i class=\"v\">a</i>)＝11<i class=\"v\">a</i>＋11<i class=\"v\">b</i>＝11(<i class=\"v\">a</i>＋<i class=\"v\">b</i>)",
+    ""
+   ]
+  ],
+  "f": null,
+  "o": null,
+  "x": null
+ },
+ {
+  "id": "m2",
+  "t": "連立方程式とその利用",
+  "p": [
+   [
+    "加減法",
+    "係数の絶対値をそろえ、左辺どうし、右辺どうしをたすか、ひくかして、1つの文字を消す。"
+   ],
+   [
+    "代入法",
+    "<i class=\"v\">y</i>＝〜 や <i class=\"v\">x</i>＝〜 の式を、もう一方の式に代入して、1つの文字を消す。"
+   ],
+   [
+    "かっこ・分数・小数",
+    "かっこははずす。分数は分母の最小公倍数を、小数は10や100を、両辺にかける。"
+   ],
+   [
+    "A＝B＝C の形",
+    "A＝C、B＝C のように、2つの式に分けて解く。"
+   ],
+   [
+    "文章題の手順",
+    "何を <i class=\"v\">x</i>、<i class=\"v\">y</i> とするか決める → 式を2つつくる → 解く → 問題に合うか確かめる。"
+   ]
+  ],
+  "q": [
+   [
+    "<i class=\"v\">x</i>＋<i class=\"v\">y</i>＝7、<i class=\"v\">x</i>−<i class=\"v\">y</i>＝3 を解きなさい。",
+    "<i class=\"v\">x</i>＝5、<i class=\"v\">y</i>＝2",
+    "<i class=\"v\">x</i>＝2、<i class=\"v\">y</i>＝5",
+    "<i class=\"v\">x</i>＝4、<i class=\"v\">y</i>＝3",
+    "2つの式をたすと 2<i class=\"v\">x</i>＝10",
+    ""
+   ],
+   [
+    "2<i class=\"v\">x</i>＋<i class=\"v\">y</i>＝8、<i class=\"v\">x</i>＋<i class=\"v\">y</i>＝5 を解きなさい。",
+    "<i class=\"v\">x</i>＝3、<i class=\"v\">y</i>＝2",
+    "<i class=\"v\">x</i>＝2、<i class=\"v\">y</i>＝3",
+    "<i class=\"v\">x</i>＝4、<i class=\"v\">y</i>＝0",
+    "上の式から下の式をひくと <i class=\"v\">x</i>＝3",
+    ""
+   ],
+   [
+    "3<i class=\"v\">x</i>＋2<i class=\"v\">y</i>＝12、<i class=\"v\">x</i>−2<i class=\"v\">y</i>＝−4 を解きなさい。",
+    "<i class=\"v\">x</i>＝2、<i class=\"v\">y</i>＝3",
+    "<i class=\"v\">x</i>＝3、<i class=\"v\">y</i>＝2",
+    "<i class=\"v\">x</i>＝4、<i class=\"v\">y</i>＝0",
+    "2つの式をたすと 4<i class=\"v\">x</i>＝8",
+    ""
+   ],
+   [
+    "2<i class=\"v\">x</i>＋3<i class=\"v\">y</i>＝4、3<i class=\"v\">x</i>−<i class=\"v\">y</i>＝17 を解きなさい。",
+    "<i class=\"v\">x</i>＝5、<i class=\"v\">y</i>＝−2",
+    "<i class=\"v\">x</i>＝−2、<i class=\"v\">y</i>＝5",
+    "<i class=\"v\">x</i>＝5、<i class=\"v\">y</i>＝2",
+    "下の式を3倍してたすと 11<i class=\"v\">x</i>＝55",
+    ""
+   ],
+   [
+    "3<i class=\"v\">x</i>＋4<i class=\"v\">y</i>＝1、2<i class=\"v\">x</i>−3<i class=\"v\">y</i>＝12 を解きなさい。",
+    "<i class=\"v\">x</i>＝3、<i class=\"v\">y</i>＝−2",
+    "<i class=\"v\">x</i>＝−3、<i class=\"v\">y</i>＝2",
+    "<i class=\"v\">x</i>＝3、<i class=\"v\">y</i>＝2",
+    "上の式を3倍、下の式を4倍してたすと 17<i class=\"v\">x</i>＝51",
+    ""
+   ],
+   [
+    "<i class=\"v\">y</i>＝2<i class=\"v\">x</i>−1、3<i class=\"v\">x</i>＋<i class=\"v\">y</i>＝9 を解きなさい。",
+    "<i class=\"v\">x</i>＝2、<i class=\"v\">y</i>＝3",
+    "<i class=\"v\">x</i>＝3、<i class=\"v\">y</i>＝2",
+    "<i class=\"v\">x</i>＝2、<i class=\"v\">y</i>＝5",
+    "代入して 3<i class=\"v\">x</i>＋(2<i class=\"v\">x</i>−1)＝9、5<i class=\"v\">x</i>＝10",
+    ""
+   ],
+   [
+    "2(<i class=\"v\">x</i>＋<i class=\"v\">y</i>)−<i class=\"v\">y</i>＝7、<i class=\"v\">x</i>−<i class=\"v\">y</i>＝2 を解きなさい。",
+    "<i class=\"v\">x</i>＝3、<i class=\"v\">y</i>＝1",
+    "<i class=\"v\">x</i>＝1、<i class=\"v\">y</i>＝3",
+    "<i class=\"v\">x</i>＝4、<i class=\"v\">y</i>＝2",
+    "上の式のかっこをはずすと 2<i class=\"v\">x</i>＋<i class=\"v\">y</i>＝7",
+    ""
+   ],
+   [
+    "<span class=\"fr\"><span><i class=\"v\">x</i></span><span>2</span></span>＋<span class=\"fr\"><span><i class=\"v\">y</i></span><span>3</span></span>＝2、<i class=\"v\">x</i>−<i class=\"v\">y</i>＝−1 を解きなさい。",
+    "<i class=\"v\">x</i>＝2、<i class=\"v\">y</i>＝3",
+    "<i class=\"v\">x</i>＝3、<i class=\"v\">y</i>＝2",
+    "<i class=\"v\">x</i>＝4、<i class=\"v\">y</i>＝5",
+    "上の式を6倍すると 3<i class=\"v\">x</i>＋2<i class=\"v\">y</i>＝12",
+    ""
+   ],
+   [
+    "0.2<i class=\"v\">x</i>＋0.1<i class=\"v\">y</i>＝0.7、<i class=\"v\">x</i>−2<i class=\"v\">y</i>＝1 を解きなさい。",
+    "<i class=\"v\">x</i>＝3、<i class=\"v\">y</i>＝1",
+    "<i class=\"v\">x</i>＝1、<i class=\"v\">y</i>＝3",
+    "<i class=\"v\">x</i>＝5、<i class=\"v\">y</i>＝2",
+    "上の式を10倍すると 2<i class=\"v\">x</i>＋<i class=\"v\">y</i>＝7",
+    ""
+   ],
+   [
+    "2<i class=\"v\">x</i>＋<i class=\"v\">y</i>＝<i class=\"v\">x</i>−<i class=\"v\">y</i>＝3 を解きなさい。",
+    "<i class=\"v\">x</i>＝2、<i class=\"v\">y</i>＝−1",
+    "<i class=\"v\">x</i>＝2、<i class=\"v\">y</i>＝1",
+    "<i class=\"v\">x</i>＝−1、<i class=\"v\">y</i>＝2",
+    "2<i class=\"v\">x</i>＋<i class=\"v\">y</i>＝3 と <i class=\"v\">x</i>−<i class=\"v\">y</i>＝3 に分ける。",
+    ""
+   ],
+   [
+    "連立方程式の解が <i class=\"v\">x</i>＝2、<i class=\"v\">y</i>＝1 で、式の1つが <i class=\"v\">ax</i>＋<i class=\"v\">y</i>＝7 のとき、<i class=\"v\">a</i> の値を求めなさい。",
+    "<i class=\"v\">a</i>＝3",
+    "<i class=\"v\">a</i>＝4",
+    "<i class=\"v\">a</i>＝−3",
+    "<i class=\"v\">x</i>、<i class=\"v\">y</i> の値を代入して 2<i class=\"v\">a</i>＋1＝7",
+    ""
+   ],
+   [
+    "1個80円のりんごと1個50円のみかんを合わせて10個買い、680円はらった。それぞれ何個買ったか。",
+    "りんご6個、みかん4個",
+    "りんご4個、みかん6個",
+    "りんご5個、みかん5個",
+    "<i class=\"v\">x</i>＋<i class=\"v\">y</i>＝10、80<i class=\"v\">x</i>＋50<i class=\"v\">y</i>＝680",
+    ""
+   ],
+   [
+    "家から1800 m はなれた駅へ、はじめは分速60 m で歩き、途中から分速120 m で走って、20分で着いた。走った道のりは何 m か。",
+    "1200 m",
+    "600 m",
+    "900 m",
+    "歩いた道のりを <i class=\"v\">x</i> m、走った道のりを <i class=\"v\">y</i> m とすると <i class=\"v\">x</i>＋<i class=\"v\">y</i>＝1800、<span class=\"fr\"><span><i class=\"v\">x</i></span><span>60</span></span>＋<span class=\"fr\"><span><i class=\"v\">y</i></span><span>120</span></span>＝20",
+    ""
+   ],
+   [
+    "昨年の生徒数は300人だった。今年は男子が5%ふえ、女子が10%へって、全体で6人へった。昨年の男子は何人か。",
+    "160人",
+    "140人",
+    "168人",
+    "<i class=\"v\">x</i>＋<i class=\"v\">y</i>＝300、<span class=\"fr\"><span>5</span><span>100</span></span><i class=\"v\">x</i>−<span class=\"fr\"><span>10</span><span>100</span></span><i class=\"v\">y</i>＝−6",
+    ""
+   ],
+   [
+    "2けたの自然数がある。十の位と一の位の数の和は12で、位を入れかえた数は、もとの数より18大きい。もとの数を求めなさい。",
+    "57",
+    "75",
+    "48",
+    "<i class=\"v\">x</i>＋<i class=\"v\">y</i>＝12、10<i class=\"v\">y</i>＋<i class=\"v\">x</i>＝10<i class=\"v\">x</i>＋<i class=\"v\">y</i>＋18",
+    ""
+   ]
+  ],
+  "f": null,
+  "o": null,
+  "x": null
+ },
+ {
+  "id": "m3",
+  "t": "1次関数とその利用",
+  "p": [
+   [
+    "1次関数",
+    "<i class=\"v\">y</i>＝<i class=\"v\">ax</i>＋<i class=\"v\">b</i>。<i class=\"v\">a</i> は傾き（変化の割合）、<i class=\"v\">b</i> は切片。"
+   ],
+   [
+    "変化の割合",
+    "<span class=\"fr\"><span><i class=\"v\">y</i> の増加量</span><span><i class=\"v\">x</i> の増加量</span></span> ＝ <i class=\"v\">a</i>（いつも一定）。<i class=\"v\">y</i> の増加量 ＝ <i class=\"v\">a</i>×（<i class=\"v\">x</i> の増加量）"
+   ],
+   [
+    "グラフ",
+    "切片 <i class=\"v\">b</i> で <i class=\"v\">y</i> 軸と交わる。右へ1進むと、上へ <i class=\"v\">a</i> 進む。平行な直線は傾きが等しい。"
+   ],
+   [
+    "式の求め方",
+    "傾きと1点、または2点の座標を <i class=\"v\">y</i>＝<i class=\"v\">ax</i>＋<i class=\"v\">b</i> に代入する。"
+   ],
+   [
+    "交点",
+    "2つの直線の交点の座標は、連立方程式の解。"
+   ]
+  ],
+  "q": [
+   [
+    "1次関数 <i class=\"v\">y</i>＝<i class=\"v\">ax</i>＋<i class=\"v\">b</i> のグラフで、<i class=\"v\">a</i> を何というか。",
+    "傾き",
+    "切片",
+    "変域",
+    "<i class=\"v\">b</i> を切片という。",
+    ""
+   ],
+   [
+    "1次関数 <i class=\"v\">y</i>＝3<i class=\"v\">x</i>−2 の変化の割合を求めなさい。",
+    "3",
+    "−2",
+    "1",
+    "",
+    ""
+   ],
+   [
+    "1次関数 <i class=\"v\">y</i>＝−2<i class=\"v\">x</i>＋5 で、<i class=\"v\">x</i> の増加量が4のとき、<i class=\"v\">y</i> の増加量を求めなさい。",
+    "−8",
+    "8",
+    "−3",
+    "−2×4＝−8",
+    ""
+   ],
+   [
+    "1次関数 <i class=\"v\">y</i>＝4<i class=\"v\">x</i>−3 のグラフの切片を求めなさい。",
+    "−3",
+    "4",
+    "3",
+    "",
+    ""
+   ],
+   [
+    "図の直線①の式を求めなさい。",
+    "<i class=\"v\">y</i>＝2<i class=\"v\">x</i>−1",
+    "<i class=\"v\">y</i>＝<span class=\"fr\"><span>1</span><span>2</span></span><i class=\"v\">x</i>−1",
+    "<i class=\"v\">y</i>＝−2<i class=\"v\">x</i>−1",
+    "切片は −1。右へ1進むと上へ2進む。",
+    "gr"
+   ],
+   [
+    "図の直線②の式を求めなさい。",
+    "<i class=\"v\">y</i>＝−<span class=\"fr\"><span>1</span><span>2</span></span><i class=\"v\">x</i>＋4",
+    "<i class=\"v\">y</i>＝<span class=\"fr\"><span>1</span><span>2</span></span><i class=\"v\">x</i>＋4",
+    "<i class=\"v\">y</i>＝−2<i class=\"v\">x</i>＋4",
+    "切片は4。右へ2進むと下へ1進む。",
+    "gr"
+   ],
+   [
+    "図の直線①と②の交点の座標を求めなさい。",
+    "(2, 3)",
+    "(3, 2)",
+    "(2, 4)",
+    "2<i class=\"v\">x</i>−1＝−<span class=\"fr\"><span>1</span><span>2</span></span><i class=\"v\">x</i>＋4 を解くと <i class=\"v\">x</i>＝2",
+    "gr"
+   ],
+   [
+    "傾きが3で、点(1, 5)を通る直線の式を求めなさい。",
+    "<i class=\"v\">y</i>＝3<i class=\"v\">x</i>＋2",
+    "<i class=\"v\">y</i>＝3<i class=\"v\">x</i>＋5",
+    "<i class=\"v\">y</i>＝3<i class=\"v\">x</i>−14",
+    "<i class=\"v\">y</i>＝3<i class=\"v\">x</i>＋<i class=\"v\">b</i> に代入して 5＝3＋<i class=\"v\">b</i>",
+    ""
+   ],
+   [
+    "2点(1, 2)、(3, 8)を通る直線の式を求めなさい。",
+    "<i class=\"v\">y</i>＝3<i class=\"v\">x</i>−1",
+    "<i class=\"v\">y</i>＝3<i class=\"v\">x</i>＋2",
+    "<i class=\"v\">y</i>＝2<i class=\"v\">x</i>",
+    "傾きは <span class=\"fr\"><span>8−2</span><span>3−1</span></span>＝3。2＝3＋<i class=\"v\">b</i>",
+    ""
+   ],
+   [
+    "切片が4で、点(2, 0)を通る直線の式を求めなさい。",
+    "<i class=\"v\">y</i>＝−2<i class=\"v\">x</i>＋4",
+    "<i class=\"v\">y</i>＝2<i class=\"v\">x</i>＋4",
+    "<i class=\"v\">y</i>＝−4<i class=\"v\">x</i>＋2",
+    "0＝2<i class=\"v\">a</i>＋4 より <i class=\"v\">a</i>＝−2",
+    ""
+   ],
+   [
+    "<i class=\"v\">y</i>＝−3<i class=\"v\">x</i>＋1 のグラフに平行で、点(0, 6)を通る直線の式を求めなさい。",
+    "<i class=\"v\">y</i>＝−3<i class=\"v\">x</i>＋6",
+    "<i class=\"v\">y</i>＝3<i class=\"v\">x</i>＋6",
+    "<i class=\"v\">y</i>＝6<i class=\"v\">x</i>−3",
+    "平行なので傾きは −3",
+    ""
+   ],
+   [
+    "1次関数 <i class=\"v\">y</i>＝2<i class=\"v\">x</i>＋1 で、<i class=\"v\">x</i> の変域が −1≦<i class=\"v\">x</i>≦3 のとき、<i class=\"v\">y</i> の変域を求めなさい。",
+    "−1≦<i class=\"v\">y</i>≦7",
+    "1≦<i class=\"v\">y</i>≦7",
+    "−1≦<i class=\"v\">y</i>≦6",
+    "<i class=\"v\">x</i>＝−1 のとき <i class=\"v\">y</i>＝−1、<i class=\"v\">x</i>＝3 のとき <i class=\"v\">y</i>＝7",
+    ""
+   ],
+   [
+    "1次関数 <i class=\"v\">y</i>＝−<i class=\"v\">x</i>＋3 で、<i class=\"v\">x</i> の変域が −2≦<i class=\"v\">x</i>≦4 のとき、<i class=\"v\">y</i> の変域を求めなさい。",
+    "−1≦<i class=\"v\">y</i>≦5",
+    "−5≦<i class=\"v\">y</i>≦1",
+    "1≦<i class=\"v\">y</i>≦7",
+    "<i class=\"v\">x</i>＝−2 のとき <i class=\"v\">y</i>＝5、<i class=\"v\">x</i>＝4 のとき <i class=\"v\">y</i>＝−1",
+    ""
+   ],
+   [
+    "方程式 2<i class=\"v\">x</i>＋<i class=\"v\">y</i>＝6 のグラフの傾きを求めなさい。",
+    "−2",
+    "2",
+    "6",
+    "<i class=\"v\">y</i>＝−2<i class=\"v\">x</i>＋6",
+    ""
+   ],
+   [
+    "方程式 <i class=\"v\">x</i>＝3 のグラフは、どのような直線か。",
+    "<i class=\"v\">y</i> 軸に平行な直線",
+    "<i class=\"v\">x</i> 軸に平行な直線",
+    "原点を通る直線",
+    "点(3, 0)を通り、<i class=\"v\">y</i> 軸に平行。",
+    ""
+   ],
+   [
+    "長さ20 cm のろうそくが、1分に0.5 cm ずつ短くなる。<i class=\"v\">x</i> 分後の長さを <i class=\"v\">y</i> cm として、<i class=\"v\">y</i> を <i class=\"v\">x</i> の式で表しなさい。",
+    "<i class=\"v\">y</i>＝−0.5<i class=\"v\">x</i>＋20",
+    "<i class=\"v\">y</i>＝0.5<i class=\"v\">x</i>＋20",
+    "<i class=\"v\">y</i>＝20<i class=\"v\">x</i>−0.5",
+    "",
+    ""
+   ],
+   [
+    "長さ20 cm のろうそくが、1分に0.5 cm ずつ短くなる。燃えつきるのは何分後か。",
+    "40分後",
+    "10分後",
+    "20分後",
+    "0＝−0.5<i class=\"v\">x</i>＋20",
+    ""
+   ],
+   [
+    "水が10 L 入った水そうに、毎分3 L ずつ水を入れる。40 L になるのは何分後か。",
+    "10分後",
+    "13分後",
+    "30分後",
+    "<i class=\"v\">y</i>＝3<i class=\"v\">x</i>＋10 に <i class=\"v\">y</i>＝40 を代入する。",
+    ""
+   ]
+  ],
+  "f": null,
+  "o": null,
+  "x": null
+ },
+ {
+  "id": "m4",
+  "t": "角と平行線、多角形の角",
+  "p": [
+   [
+    "対頂角",
+    "2直線が交わってできる、向かい合う角。いつも等しい。"
+   ],
+   [
+    "平行線と角",
+    "2直線が平行なら、同位角は等しく、錯角も等しい。"
+   ],
+   [
+    "三角形の角",
+    "内角の和は180°。外角は、となり合わない2つの内角の和に等しい。"
+   ],
+   [
+    "多角形の内角の和",
+    "180°×(<i class=\"v\">n</i>−2)"
+   ],
+   [
+    "多角形の外角の和",
+    "いつも360°"
+   ]
+  ],
+  "q": [
+   [
+    "2つの直線が交わってできる角のうち、向かい合う角を何というか。",
+    "対頂角",
+    "同位角",
+    "錯角",
+    "対頂角はいつも等しい。",
+    ""
+   ],
+   [
+    "図で、<i class=\"v\">ℓ</i>∥<i class=\"v\">m</i> のとき、∠<i class=\"v\">x</i> の大きさを求めなさい。",
+    "115°",
+    "65°",
+    "125°",
+    "同位角は等しいので、∠<i class=\"v\">x</i> のとなりの角が65°。180°−65°",
+    "a1"
+   ],
+   [
+    "図で、<i class=\"v\">ℓ</i>∥<i class=\"v\">m</i> のとき、∠<i class=\"v\">x</i> の大きさを求めなさい。",
+    "75°",
+    "105°",
+    "40°",
+    "∠<i class=\"v\">x</i> の頂点を通り、<i class=\"v\">ℓ</i> に平行な直線をひく。錯角が等しいので 40°＋35°",
+    "a2"
+   ],
+   [
+    "三角形の2つの内角が50°と60°のとき、残りの内角の大きさを求めなさい。",
+    "70°",
+    "110°",
+    "60°",
+    "180°−50°−60°",
+    ""
+   ],
+   [
+    "図の∠<i class=\"v\">x</i> の大きさを求めなさい。",
+    "125°",
+    "55°",
+    "115°",
+    "外角は、となり合わない2つの内角の和。55°＋70°",
+    "a3"
+   ],
+   [
+    "図の∠<i class=\"v\">x</i> の大きさを求めなさい。",
+    "105°",
+    "75°",
+    "255°",
+    "外角の性質を2回使うと 50°＋25°＋30°",
+    "a4"
+   ],
+   [
+    "五角形の内角の和を求めなさい。",
+    "540°",
+    "360°",
+    "900°",
+    "180°×(5−2)",
+    ""
+   ],
+   [
+    "八角形の内角の和を求めなさい。",
+    "1080°",
+    "1440°",
+    "900°",
+    "180°×(8−2)",
+    ""
+   ],
+   [
+    "正六角形の1つの内角の大きさを求めなさい。",
+    "120°",
+    "108°",
+    "60°",
+    "180°×(6−2)÷6",
+    ""
+   ],
+   [
+    "多角形の外角の和は何度か。",
+    "360°",
+    "180°",
+    "540°",
+    "どの多角形でも同じ。",
+    ""
+   ],
+   [
+    "正十二角形の1つの外角の大きさを求めなさい。",
+    "30°",
+    "150°",
+    "36°",
+    "360°÷12",
+    ""
+   ],
+   [
+    "1つの外角が40°の正多角形は、正何角形か。",
+    "正九角形",
+    "正八角形",
+    "正十角形",
+    "360°÷40°＝9",
+    ""
+   ],
+   [
+    "内角の和が1260°の多角形は、何角形か。",
+    "九角形",
+    "七角形",
+    "八角形",
+    "180°×(<i class=\"v\">n</i>−2)＝1260° より <i class=\"v\">n</i>−2＝7",
+    ""
+   ],
+   [
+    "五角形の4つの内角が100°、110°、120°、95°のとき、残りの内角の大きさを求めなさい。",
+    "115°",
+    "105°",
+    "75°",
+    "540°−425°",
+    ""
+   ],
+   [
+    "90°より大きく180°より小さい角を何というか。",
+    "鈍角",
+    "鋭角",
+    "直角",
+    "0°より大きく90°より小さい角は鋭角。",
+    ""
+   ]
+  ],
+  "f": null,
+  "o": null,
+  "x": null
+ },
+ {
+  "id": "m5",
+  "t": "合同な図形",
+  "p": [
+   [
+    "合同",
+    "ぴったり重ね合わせることができること。記号は ≡。対応する頂点の順に書く。"
+   ],
+   [
+    "合同な図形の性質",
+    "対応する線分の長さ、対応する角の大きさは、それぞれ等しい。"
+   ],
+   [
+    "合同条件①",
+    "3組の辺がそれぞれ等しい。"
+   ],
+   [
+    "合同条件②",
+    "2組の辺とその間の角がそれぞれ等しい。"
+   ],
+   [
+    "合同条件③",
+    "1組の辺とその両端の角がそれぞれ等しい。"
+   ]
+  ],
+  "q": [
+   [
+    "ぴったり重ね合わせることができる2つの図形の関係を何というか。",
+    "合同",
+    "対称",
+    "平行",
+    "",
+    ""
+   ],
+   [
+    "△ABC≡△DEF のとき、辺BC に対応する辺はどれか。",
+    "辺EF",
+    "辺DE",
+    "辺DF",
+    "記号の順に、AとD、BとE、CとFが対応する。",
+    ""
+   ],
+   [
+    "△ABC≡△DEF のとき、∠A に対応する角はどれか。",
+    "∠D",
+    "∠E",
+    "∠F",
+    "",
+    ""
+   ],
+   [
+    "△ABC≡△DEF で、∠A＝80°、∠B＝60° のとき、∠F の大きさを求めなさい。",
+    "40°",
+    "60°",
+    "80°",
+    "∠F に対応するのは∠C。180°−80°−60°",
+    ""
+   ],
+   [
+    "△ABC と△DEF で、AB＝DE、BC＝EF、CA＝FD のとき、使える合同条件を答えなさい。",
+    "3組の辺がそれぞれ等しい",
+    "2組の辺とその間の角がそれぞれ等しい",
+    "1組の辺とその両端の角がそれぞれ等しい",
+    "",
+    ""
+   ],
+   [
+    "△ABC と△DEF で、AB＝DE、BC＝EF、∠B＝∠E のとき、使える合同条件を答えなさい。",
+    "2組の辺とその間の角がそれぞれ等しい",
+    "3組の辺がそれぞれ等しい",
+    "1組の辺とその両端の角がそれぞれ等しい",
+    "∠B は、辺AB と辺BC の間の角。",
+    ""
+   ],
+   [
+    "△ABC と△DEF で、BC＝EF、∠B＝∠E、∠C＝∠F のとき、使える合同条件を答えなさい。",
+    "1組の辺とその両端の角がそれぞれ等しい",
+    "2組の辺とその間の角がそれぞれ等しい",
+    "3組の辺がそれぞれ等しい",
+    "∠B と∠C は、辺BC の両端の角。",
+    ""
+   ],
+   [
+    "3つの角がそれぞれ等しい2つの三角形は、必ず合同であるといえるか。",
+    "いえない",
+    "いえる",
+    "正三角形のときだけいえる",
+    "形が同じでも、大きさがちがうことがある。",
+    ""
+   ],
+   [
+    "図で、AO＝DO、BO＝CO である。△AOB と合同な三角形を、対応する頂点の順に答えなさい。",
+    "△DOC",
+    "△COD",
+    "△ODC",
+    "AとD、OとO、BとCが対応する。",
+    "c1"
+   ],
+   [
+    "図で、AO＝DO、BO＝CO である。△AOB と△DOC が合同であることを示す合同条件を答えなさい。",
+    "2組の辺とその間の角がそれぞれ等しい",
+    "3組の辺がそれぞれ等しい",
+    "1組の辺とその両端の角がそれぞれ等しい",
+    "対頂角は等しいので ∠AOB＝∠DOC",
+    "c1"
+   ],
+   [
+    "図で、AB＝AD、CB＝CD である。△ABC と△ADC が合同であることを示す合同条件を答えなさい。",
+    "3組の辺がそれぞれ等しい",
+    "2組の辺とその間の角がそれぞれ等しい",
+    "1組の辺とその両端の角がそれぞれ等しい",
+    "AC は共通な辺なので等しい。",
+    "c2"
+   ],
+   [
+    "図で、AB＝AD、CB＝CD である。∠ABC と等しい角はどれか。",
+    "∠ADC",
+    "∠BAC",
+    "∠ACD",
+    "合同な図形の対応する角は等しい。",
+    "c2"
+   ]
+  ],
+  "f": null,
+  "o": null,
+  "x": null
+ },
+ {
+  "id": "m6",
+  "t": "1年の復習",
+  "p": [
+   [
+    "正負の数",
+    "累乗 → 乗除 → 加減 の順に計算する。"
+   ],
+   [
+    "方程式",
+    "文字の項を左辺、数の項を右辺に移項する。移項すると符号が変わる。"
+   ],
+   [
+    "比例・反比例",
+    "比例 <i class=\"v\">y</i>＝<i class=\"v\">ax</i>　　反比例 <i class=\"v\">y</i>＝<span class=\"fr\"><span><i class=\"v\">a</i></span><span><i class=\"v\">x</i></span></span>"
+   ],
+   [
+    "おうぎ形（半径 <i class=\"v\">r</i>、中心角 <i class=\"v\">a</i>°）",
+    "弧の長さ 2π<i class=\"v\">r</i>×<span class=\"fr\"><span><i class=\"v\">a</i></span><span>360</span></span>　　面積 π<i class=\"v\">r</i>²×<span class=\"fr\"><span><i class=\"v\">a</i></span><span>360</span></span>"
+   ],
+   [
+    "立体の体積",
+    "柱：底面積×高さ　錐：<span class=\"fr\"><span>1</span><span>3</span></span>×底面積×高さ　球：<span class=\"fr\"><span>4</span><span>3</span></span>π<i class=\"v\">r</i>³"
+   ]
+  ],
+  "q": [
+   [
+    "−7＋3 を計算しなさい。",
+    "−4",
+    "4",
+    "−10",
+    "",
+    ""
+   ],
+   [
+    "6−2×(−3) を計算しなさい。",
+    "12",
+    "0",
+    "−12",
+    "かけ算が先。6＋6",
+    ""
+   ],
+   [
+    "(−2)³ を計算しなさい。",
+    "−8",
+    "8",
+    "−6",
+    "(−2)×(−2)×(−2)",
+    ""
+   ],
+   [
+    "絶対値が4である数をすべて答えなさい。",
+    "4 と −4",
+    "4",
+    "−4",
+    "",
+    ""
+   ],
+   [
+    "方程式 5<i class=\"v\">x</i>−3＝2<i class=\"v\">x</i>＋9 を解きなさい。",
+    "<i class=\"v\">x</i>＝4",
+    "<i class=\"v\">x</i>＝2",
+    "<i class=\"v\">x</i>＝−4",
+    "3<i class=\"v\">x</i>＝12",
+    ""
+   ],
+   [
+    "比例式 <i class=\"v\">x</i>：6＝2：3 で、<i class=\"v\">x</i> の値を求めなさい。",
+    "<i class=\"v\">x</i>＝4",
+    "<i class=\"v\">x</i>＝9",
+    "<i class=\"v\">x</i>＝1",
+    "3<i class=\"v\">x</i>＝12",
+    ""
+   ],
+   [
+    "<i class=\"v\">y</i> は <i class=\"v\">x</i> に比例し、<i class=\"v\">x</i>＝2 のとき <i class=\"v\">y</i>＝6 である。<i class=\"v\">x</i>＝5 のときの <i class=\"v\">y</i> の値を求めなさい。",
+    "15",
+    "9",
+    "30",
+    "<i class=\"v\">y</i>＝3<i class=\"v\">x</i>",
+    ""
+   ],
+   [
+    "<i class=\"v\">y</i> は <i class=\"v\">x</i> に反比例し、<i class=\"v\">x</i>＝3 のとき <i class=\"v\">y</i>＝4 である。<i class=\"v\">y</i> を <i class=\"v\">x</i> の式で表しなさい。",
+    "<i class=\"v\">y</i>＝<span class=\"fr\"><span>12</span><span><i class=\"v\">x</i></span></span>",
+    "<i class=\"v\">y</i>＝12<i class=\"v\">x</i>",
+    "<i class=\"v\">y</i>＝<span class=\"fr\"><span>4</span><span>3</span></span><i class=\"v\">x</i>",
+    "比例定数は 3×4＝12",
+    ""
+   ],
+   [
+    "半径6 cm、中心角60°のおうぎ形の弧の長さを求めなさい。",
+    "2π cm",
+    "6π cm",
+    "12π cm",
+    "2π×6×<span class=\"fr\"><span>60</span><span>360</span></span>",
+    ""
+   ],
+   [
+    "底面の半径が3 cm、高さが4 cm の円錐の体積を求めなさい。",
+    "12π cm³",
+    "36π cm³",
+    "24π cm³",
+    "<span class=\"fr\"><span>1</span><span>3</span></span>×π×3²×4",
+    ""
+   ],
+   [
+    "半径3 cm の球の体積を求めなさい。",
+    "36π cm³",
+    "12π cm³",
+    "27π cm³",
+    "<span class=\"fr\"><span>4</span><span>3</span></span>×π×3³",
+    ""
+   ]
+  ],
+  "f": null,
+  "o": null,
+  "x": null
+ }
+];
+const FIG={
+ "gr": "<svg viewBox=\"0 -14 380 334\" role=\"img\" aria-label=\"直線①と直線②のグラフ\"><line x1=\"24.0\" y1=\"314.8\" x2=\"24.0\" y2=\"16.0\" stroke=\"#ddd\" stroke-width=\"1\"/><line x1=\"60.0\" y1=\"314.8\" x2=\"60.0\" y2=\"16.0\" stroke=\"#ddd\" stroke-width=\"1\"/><line x1=\"96.0\" y1=\"314.8\" x2=\"96.0\" y2=\"16.0\" stroke=\"#ddd\" stroke-width=\"1\"/><line x1=\"132.0\" y1=\"314.8\" x2=\"132.0\" y2=\"16.0\" stroke=\"#ddd\" stroke-width=\"1\"/><line x1=\"168.0\" y1=\"314.8\" x2=\"168.0\" y2=\"16.0\" stroke=\"#ddd\" stroke-width=\"1\"/><line x1=\"204.0\" y1=\"314.8\" x2=\"204.0\" y2=\"16.0\" stroke=\"#ddd\" stroke-width=\"1\"/><line x1=\"240.0\" y1=\"314.8\" x2=\"240.0\" y2=\"16.0\" stroke=\"#ddd\" stroke-width=\"1\"/><line x1=\"276.0\" y1=\"314.8\" x2=\"276.0\" y2=\"16.0\" stroke=\"#ddd\" stroke-width=\"1\"/><line x1=\"312.0\" y1=\"314.8\" x2=\"312.0\" y2=\"16.0\" stroke=\"#ddd\" stroke-width=\"1\"/><line x1=\"348.0\" y1=\"314.8\" x2=\"348.0\" y2=\"16.0\" stroke=\"#ddd\" stroke-width=\"1\"/><line x1=\"13.2\" y1=\"286.0\" x2=\"362.4\" y2=\"286.0\" stroke=\"#ddd\" stroke-width=\"1\"/><line x1=\"13.2\" y1=\"250.0\" x2=\"362.4\" y2=\"250.0\" stroke=\"#ddd\" stroke-width=\"1\"/><line x1=\"13.2\" y1=\"214.0\" x2=\"362.4\" y2=\"214.0\" stroke=\"#ddd\" stroke-width=\"1\"/><line x1=\"13.2\" y1=\"178.0\" x2=\"362.4\" y2=\"178.0\" stroke=\"#ddd\" stroke-width=\"1\"/><line x1=\"13.2\" y1=\"142.0\" x2=\"362.4\" y2=\"142.0\" stroke=\"#ddd\" stroke-width=\"1\"/><line x1=\"13.2\" y1=\"106.0\" x2=\"362.4\" y2=\"106.0\" stroke=\"#ddd\" stroke-width=\"1\"/><line x1=\"13.2\" y1=\"70.0\" x2=\"362.4\" y2=\"70.0\" stroke=\"#ddd\" stroke-width=\"1\"/><line x1=\"13.2\" y1=\"34.0\" x2=\"362.4\" y2=\"34.0\" stroke=\"#ddd\" stroke-width=\"1\"/><line x1=\"13.2\" y1=\"250.0\" x2=\"366.0\" y2=\"250.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"96.0\" y1=\"314.8\" x2=\"96.0\" y2=\"12.4\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"84.0\" y=\"269.4\" text-anchor=\"middle\" font-size=\"15\" fill=\"#222\">O<\/text><text x=\"373.2\" y=\"256.8\" text-anchor=\"middle\" font-size=\"19\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">x<\/text><text x=\"96.0\" y=\"10.2\" text-anchor=\"middle\" font-size=\"19\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">y<\/text><text x=\"168.0\" y=\"268.7\" text-anchor=\"middle\" font-size=\"13\" fill=\"#222\">2<\/text><text x=\"240.0\" y=\"268.7\" text-anchor=\"middle\" font-size=\"13\" fill=\"#222\">4<\/text><text x=\"312.0\" y=\"268.7\" text-anchor=\"middle\" font-size=\"13\" fill=\"#222\">6<\/text><text x=\"84.0\" y=\"182.7\" text-anchor=\"middle\" font-size=\"13\" fill=\"#222\">2<\/text><text x=\"84.0\" y=\"110.7\" text-anchor=\"middle\" font-size=\"13\" fill=\"#222\">4<\/text><text x=\"84.0\" y=\"38.7\" text-anchor=\"middle\" font-size=\"13\" fill=\"#222\">6<\/text><line x1=\"83.4\" y1=\"311.2\" x2=\"229.2\" y2=\"19.6\" stroke=\"#1d4ed8\" stroke-width=\"3\"/><line x1=\"16.8\" y1=\"66.4\" x2=\"358.8\" y2=\"237.4\" stroke=\"#c2410c\" stroke-width=\"3\"/><text x=\"238.2\" y=\"44.8\" text-anchor=\"middle\" font-size=\"20\" fill=\"#222\">①<\/text><text x=\"337.2\" y=\"212.2\" text-anchor=\"middle\" font-size=\"20\" fill=\"#222\">②<\/text><\/svg>",
+ "a1": "<svg viewBox=\"0 0 360 225\" role=\"img\" aria-label=\"平行な2直線に直線が交わる図\"><line x1=\"20.0\" y1=\"60.0\" x2=\"330.0\" y2=\"60.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"20.0\" y1=\"180.0\" x2=\"330.0\" y2=\"180.0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"345.0\" y=\"67.2\" text-anchor=\"middle\" font-size=\"20\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">ℓ<\/text><text x=\"345.0\" y=\"187.2\" text-anchor=\"middle\" font-size=\"20\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">m<\/text><line x1=\"263.9\" y1=\"0.0\" x2=\"161.3\" y2=\"220.0\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M258.0 60.0A22 22 0 0 0 245.3 40.1\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"274.8\" y=\"41.4\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">65°<\/text><path d=\"M188.5 161.9A20 20 0 0 0 160.0 180.0\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"155.3\" y=\"147.3\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">∠<tspan font-family=\"Times New Roman,serif\" font-style=\"italic\">x<\/tspan><\/text><\/svg>",
+ "a2": "<svg viewBox=\"0 0 360 255\" role=\"img\" aria-label=\"平行な2直線の間の折れ線の図\"><line x1=\"40.0\" y1=\"40.0\" x2=\"330.0\" y2=\"40.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"40.0\" y1=\"229.6\" x2=\"330.0\" y2=\"229.6\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"345.0\" y=\"47.2\" text-anchor=\"middle\" font-size=\"20\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">ℓ<\/text><text x=\"345.0\" y=\"236.8\" text-anchor=\"middle\" font-size=\"20\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">m<\/text><line x1=\"110.0\" y1=\"40.0\" x2=\"240.2\" y2=\"149.3\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"240.2\" y1=\"149.3\" x2=\"125.5\" y2=\"229.6\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M133.0 59.3A30 30 0 0 0 140.0 40.0\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"162.6\" y=\"65.3\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">40°<\/text><path d=\"M155.5 229.6A30 30 0 0 0 150.1 212.4\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"179.0\" y=\"218.9\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">35°<\/text><path d=\"M224.9 136.4A20 20 0 0 0 223.8 160.7\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"194.3\" y=\"153.4\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">∠<tspan font-family=\"Times New Roman,serif\" font-style=\"italic\">x<\/tspan><\/text><\/svg>",
+ "a3": "<svg viewBox=\"0 0 360 215\" role=\"img\" aria-label=\"三角形の外角の図\"><line x1=\"40.0\" y1=\"190.0\" x2=\"335.0\" y2=\"190.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"40.0\" y1=\"190.0\" x2=\"105.0\" y2=\"11.5\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"105.0\" y1=\"11.5\" x2=\"230.0\" y2=\"190.0\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M60.0 190.0A20 20 0 0 0 46.8 171.2\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"74.4\" y=\"172.0\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">70°<\/text><path d=\"M98.1 30.3A20 20 0 0 0 116.5 27.8\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"110.5\" y=\"59.2\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">55°<\/text><path d=\"M250.0 190.0A20 20 0 0 0 218.5 173.6\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"250.3\" y=\"157.1\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">∠<tspan font-family=\"Times New Roman,serif\" font-style=\"italic\">x<\/tspan><\/text><\/svg>",
+ "a4": "<svg viewBox=\"0 0 360 235\" role=\"img\" aria-label=\"へこんだ四角形の図\"><line x1=\"180.0\" y1=\"18.0\" x2=\"91.3\" y2=\"208.3\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"180.0\" y1=\"18.0\" x2=\"268.7\" y2=\"208.3\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"91.3\" y1=\"208.3\" x2=\"172.0\" y2=\"140.6\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"268.7\" y1=\"208.3\" x2=\"172.0\" y2=\"140.6\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M169.0 41.6A26 26 0 0 0 191.0 41.6\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"180.0\" y=\"68.1\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">50°<\/text><path d=\"M117.3 186.5A34 34 0 0 0 105.6 177.5\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"125.3\" y=\"169.3\" text-anchor=\"middle\" font-size=\"15\" fill=\"#222\">25°<\/text><path d=\"M254.4 177.5A34 34 0 0 0 240.9 188.8\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"232.8\" y=\"170.8\" text-anchor=\"middle\" font-size=\"15\" fill=\"#222\">30°<\/text><path d=\"M159.7 150.9A16 16 0 0 0 185.1 149.8\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"173.6\" y=\"182.7\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">∠<tspan font-family=\"Times New Roman,serif\" font-style=\"italic\">x<\/tspan><\/text><\/svg>",
+ "c1": "<svg viewBox=\"0 0 360 205\" role=\"img\" aria-label=\"点Oで交わる2つの線分と三角形AOB、DOCの図\"><line x1=\"57.8\" y1=\"65.5\" x2=\"302.2\" y2=\"154.5\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"107.2\" y1=\"171.1\" x2=\"252.8\" y2=\"48.9\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"57.8\" y1=\"65.5\" x2=\"107.2\" y2=\"171.1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"252.8\" y1=\"48.9\" x2=\"302.2\" y2=\"154.5\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"116.2\" y1=\"95.3\" x2=\"121.7\" y2=\"80.3\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><line x1=\"238.3\" y1=\"139.7\" x2=\"243.8\" y2=\"124.7\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><line x1=\"145.7\" y1=\"149.2\" x2=\"135.4\" y2=\"137.0\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><line x1=\"151.8\" y1=\"144.1\" x2=\"141.5\" y2=\"131.8\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><line x1=\"218.5\" y1=\"88.2\" x2=\"208.2\" y2=\"75.9\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><line x1=\"224.6\" y1=\"83.0\" x2=\"214.3\" y2=\"70.8\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><text x=\"43.8\" y=\"66.0\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">A<\/text><text x=\"95.2\" y=\"189.5\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">B<\/text><text x=\"264.8\" y=\"45.4\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">C<\/text><text x=\"317.2\" y=\"166.9\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">D<\/text><text x=\"184.0\" y=\"96.5\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">O<\/text><\/svg>",
+ "c2": "<svg viewBox=\"0 -8 360 262\" role=\"img\" aria-label=\"たこ形ABCDと対角線ACの図\"><line x1=\"180.0\" y1=\"22.0\" x2=\"85.0\" y2=\"95.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"85.0\" y1=\"95.0\" x2=\"180.0\" y2=\"225.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"180.0\" y1=\"225.0\" x2=\"275.0\" y2=\"95.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"275.0\" y1=\"95.0\" x2=\"180.0\" y2=\"22.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"180.0\" y1=\"22.0\" x2=\"180.0\" y2=\"225.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"127.6\" y1=\"52.2\" x2=\"137.4\" y2=\"64.8\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><line x1=\"222.6\" y1=\"64.8\" x2=\"232.4\" y2=\"52.2\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><line x1=\"123.7\" y1=\"161.5\" x2=\"136.6\" y2=\"152.1\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><line x1=\"128.4\" y1=\"167.9\" x2=\"141.3\" y2=\"158.5\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><line x1=\"223.4\" y1=\"152.1\" x2=\"236.3\" y2=\"161.5\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><line x1=\"218.7\" y1=\"158.5\" x2=\"231.6\" y2=\"167.9\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><text x=\"180.0\" y=\"14.5\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">A<\/text><text x=\"70.0\" y=\"101.5\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">B<\/text><text x=\"180.0\" y=\"247.5\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">C<\/text><text x=\"290.0\" y=\"101.5\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">D<\/text><\/svg>"
+};
+// UN: 単元（p 要点 / q [問題, 正解, 誤, 誤, 解説] / f 図 / o 年代順）
+const $=i=>document.getElementById(i),app=$('app'),KEY='math1';
+let D={best:{},bad:{}};try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY)))}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
+let S={u:null,q:null};
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const item=(u,i)=>{const[q,a,b,c,w,g]=u.q[i];return{id:u.id+'-'+i,q,a,o:shuf([a,b,c]),w,f:g||(/図の/.test(q)?u.f:null),x:u.x?u.id:null}};
+const all=()=>UN.flatMap(u=>u.q.map((_,i)=>item(u,i)));
+const uni=id=>UN.find(u=>u.id===id);
+const make=k=>k==='mix'?shuf(all()).slice(0,20):k==='bad'?shuf(all().filter(x=>D.bad[x.id])):k[0]==='o'?[{q:'古い順に並べよう',ord:uni(k.slice(1)).o.map(x=>x[0]),w:uni(k.slice(1)).o.map(x=>`${x[1]}　${x[0]}`).join('<br>')}]:shuf(uni(k).q.map((_,i)=>item(uni(k),i)));
+const badge=id=>{const b=D.best[id];return`<span>${b==null?'まだ':b===1?'<b class="ok">一回で全問正解</b>':'最高 '+Math.round(b*100)+'%'}</span>`};
+const pas=x=>`<h3 class="pt2">${x.t}</h3><p class="s">${x.n}</p>${x.p.map(t=>`<p class="pas">${t}</p>`).join('')}`;
+const fig=f=>f?`<div class="fig">${FIG[f]}</div>`:'';
+function begin(k){const q=make(k);if(!q.length)return;S.q={k,q,n:q.length,miss:0,cur:null,ok:null,put:[],mix:null};nx();scrollTo(0,0)}
+function nx(){const z=S.q;Object.assign(z,{ok:null,cur:null,put:[]});const c=z.q[0];if(c?.ord){do z.mix=shuf(c.ord.map((_,i)=>i));while(z.mix.every((x,i)=>x===i))}
+  if(!c&&z.k!=='bad'){D.best[z.k]=Math.max(D.best[z.k]||0,(z.n-z.miss)/z.n);save()}draw()}
+function quiz(){const z=S.q,c=z.q[0];
+  if(!c){app.innerHTML=`<div class="q"><h2>おわり！</h2><p><span class="sc">${z.n-z.miss}</span> / ${z.n} 問を一回で正解</p><div class="row">${z.k==='bad'?'':`<button class="go" data-set="${z.k}">もう一度</button>`}<button data-act="menu">単元の一覧へ</button></div></div>`;return}
+  const d=z.ok!=null,left=z.q.length;let b;
+  if(c.ord)b=`<div class="chips col">${z.put.map((i,k)=>`<button data-off="${k}" ${d?'disabled':''}>${k+1}. ${c.ord[i]}</button>`).join('')||'<span class="s">古いものから順に押そう。もう一度押すと外れます</span>'}</div><div class="chips f col">${d?'':z.mix.filter(i=>!z.put.includes(i)).map(i=>`<button data-put="${i}">${c.ord[i]}</button>`).join('')}</div>${d?'':`<button class="go wide" data-act="chk" ${z.put.length<c.ord.length?'disabled':''}>答え合わせ</button>`}`;
+  else b=`<div class="opt">${c.o.map((o,i)=>`<button data-o="${i}" ${d?'disabled':''} class="${d?(o===c.a?'r':i===z.cur?'x':''):''}">${o}</button>`).join('')}</div>`;
+  app.innerHTML=`<div class="q"><div class="row" style="justify-content:space-between;margin:0"><span class="s">残り ${left} 問</span><button data-act="menu">やめる</button></div><div class="bar"><i style="width:${(z.n-left)/z.n*100}%"></i></div>${c.x?`<details open class="px"><summary>本文</summary>${pas(uni(c.x).x)}</details>`:''}${fig(c.f)}<p class="qt">${c.q}</p>${b}
+  ${d?`<div class="why"><b class="${z.ok?'ok':'ng'}">${z.ok?'正解！':'ちがいます'}</b><p>${c.ord?'':`答え：<b>${c.a}</b>`}${c.w?(c.ord?'':'<br>')+c.w:''}</p></div><button class="go wide" id="next" data-act="next">次へ</button>`:''}</div>`;
+  if(d)$('next').focus()}
+function done(ok){const z=S.q,c=z.q[0];z.ok=ok;if(!ok){if(!c.m){c.m=1;z.miss++}if(c.id)D.bad[c.id]=1}else if(c.id&&!c.m)delete D.bad[c.id];save();draw()}
+function home(){const n=Object.keys(D.bad).length;
+  app.innerHTML=`<h2>範囲の${UN.length}単元</h2><p class="s">要点を読んでから問題へ。間違えた問題は「苦手だけ」にたまり、次に一回で正解すると消えます。</p><div class="row"><button class="go" data-set="bad" ${n?'':'disabled'}>苦手だけ（${n}）</button><button data-set="mix">全範囲から20問</button></div>
+  <div class="menu">${UN.map((u,i)=>`<button data-u="${i}">${i+1}. ${u.t}${badge(u.id)}</button>`).join('')}</div>`}
+function unit(){const u=UN[S.u];app.innerHTML=`<button data-act="menu">← 単元の一覧</button><h2 style="margin:14px 0 8px">${S.u+1}. ${u.t}</h2><div class="row"><button class="go" data-set="${u.id}">問題を解く（${u.q.length}問）</button>${u.o?`<button data-set="o${u.id}">年代順に並べる</button>`:''}</div>${u.p.map(([h,t])=>`<div class="pt"><b>${h}</b><p>${t}</p></div>`).join('')}${u.x?`<div class="px" style="margin-top:20px">${pas(u.x)}</div>`:''}`}
+function draw(){S.q?quiz():S.u!=null?unit():home()}
+const acts={menu(){S.q=S.u=null;draw();scrollTo(0,0)},next(){const z=S.q,c=z.q.shift();if(!z.ok)z.q.push(c);nx();scrollTo(0,0)},chk(){done(S.q.put.every((i,k)=>i===k))}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.u){S.u=+d.u;draw();scrollTo(0,0)}else if(d.set)begin(d.set)
+  else if(d.o){S.q.cur=+d.o;done(S.q.q[0].o[d.o]===S.q.q[0].a)}
+  else if(d.put){S.q.put.push(+d.put);draw()}else if(d.off){S.q.put.splice(d.off,1);draw()}else if(d.act)acts[d.act]()});
+draw();
+}
+</script></body></html>
