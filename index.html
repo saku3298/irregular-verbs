@@ -15,9 +15,11 @@ main{max-width:760px;margin:auto;padding:24px 16px 56px}h1{font-weight:900;font-
 a:focus-visible{outline:3px solid #2f7de1;outline-offset:3px}.s{color:var(--sub);font-size:14px;margin-top:28px}
 </style></head><body><main>
 <h1>テスト勉強</h1>
-<section><h2>冬休みの宿題 確認テスト</h2><p class="d" id="d1"></p><div class="g">
+<section><h2>冬休み明けの確認テスト</h2><p class="d" id="d1"></p><div class="g">
 <a href="verbs.html" style="--c:#c92436"><b>英語 不規則動詞49</b><span id="v"></span></a>
 <a href="reading.html" style="--c:#00707d"><b>英語 長文2本</b><span id="r"></span></a>
+<a href="math4.html" style="--c:#3b4f63"><b>数学 4章 図形の性質の調べ方</b><span id="m4"></span></a>
+<a href="weather.html" style="--c:#b0430f"><b>理科 単元3 気象とその変化</b><span id="we"></span></a>
 </div></section>
 <section><h2>実力テスト</h2><p class="d" id="d2"></p><div class="g">
 <a href="grammar.html" style="--c:#3445b4"><b>英語 文法・リスニング</b><span id="g"></span></a>
@@ -35,7 +37,7 @@ const $=i=>document.getElementById(i),get=k=>{try{return JSON.parse(localStorage
 const now=new Date(),show=(id,d,none)=>{if(!d){$(id).textContent=none;return}
   const n=Math.round((new Date(d[0],d[1]-1,d[2])-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5),t=`${d[1]}月${d[2]}日`;
   $(id).innerHTML=n>0?`${t}まで あと<b>${n}</b>日`:n===0?'今日です。いつもどおりに！':`${t}に終わりました`};
-show('d1',HOMEWORK,'冬休み明け');show('d2',JITSURYOKU,'');
+show('d1',HOMEWORK,'日にちはまだ登録していません');show('d2',JITSURYOKU,'');
 const st=get('verbs49').st||{},ok=i=>st[i]&&st[i].s>1&&!st[i].m;
 let n=ok(0)&&ok(1)?1:0;for(let i=2;i<50;i++)if(ok(i))n++;       // 0番と1番は is / are で1語
 $('v').textContent=`覚えた ${n} / 49語`;
@@ -46,6 +48,8 @@ const weak=k=>{const b=Object.keys(get(k).bad||{}).length;return b?`、苦手 ${
 $('sc').textContent=`${count('science1',/^[cbw]\d/)} / 9単元に挑戦${weak('science1')}`;
 $('ma').textContent=`${count('math1',/^m\d/)} / 6単元に挑戦${weak('math1')}`;
 $('ko').textContent=`${count('kokugo1',/^k\d/)} / 8単元に挑戦${weak('kokugo1')}`;
+$('m4').textContent=`${count('math4',/^t\d/)} / 6単元に挑戦${weak('math4')}`;
+$('we').textContent=`${count('sci3',/^v\d/)} / 5単元に挑戦${weak('sci3')}`;
 $('so').textContent=`${count('social1',/^[gh]\d/)} / 5単元に挑戦${weak('social1')}`;
 }
 </script></body></html>

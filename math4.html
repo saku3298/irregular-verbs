@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数学4章 図形の性質の調べ方</title>
+<meta name="claude:search" content="中学2年の数学「図形の性質の調べ方」の単元テスト対策アプリ。平行線と角、多角形の角、合同条件、証明の穴うめの問題が図つきである。青灰色の画面。geometry quiz。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1717);--ink:light-dark(#241c1a,#f6f0ee);--sub:light-dark(#62544f,#cbbdb8);--main:light-dark(#3b4f63,#33475a);--pale:light-dark(#e6ecf1,#222e39);--line:light-dark(#c2ced9,#41525f);--acc:light-dark(#3b4f63,#a9c6de);--ok:light-dark(#0b7a4b,#67d8a2);--ng:light-dark(#c01728,#ff97a1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.en{font-family:Andika,"Comic Sans MS","Zen Kaku Gothic New",sans-serif}
+button,input{font-size:16px;color:inherit}button{font-family:inherit;font-weight:700;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 14px;cursor:pointer}
+button.go{background:var(--main);color:#fff;border-color:var(--main)}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+.w{max-width:820px;margin:auto;padding-inline:16px}main{padding-block:20px 64px}h1,h2,h3,p{margin:0}h2{font-weight:900;font-size:22px;line-height:1.3}
+.s{color:var(--sub);font-size:14px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-block:14px}.ok{color:var(--ok)}.ng{color:var(--ng)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--main);color:#fff;padding-block:14px 16px}h1{font-weight:900;font-size:clamp(26px,6vw,36px);line-height:1.2;margin-top:12px;word-break:auto-phrase}
+.bk{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;font-size:15px;text-decoration:none;border:2px solid #fff;border-radius:8px;padding:0 14px}
+.pt{border-top:1px solid var(--line);padding:12px 0}.pt b{color:var(--acc)}.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;max-width:460px;margin:12px auto}.fig svg{display:block;width:100%;height:auto;font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+sub{font-size:.7em;line-height:0}.v{font-family:"Times New Roman",serif;font-size:1.08em}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 2px;font-size:.86em}.fr span:first-child{border-bottom:1.5px solid;padding:0 3px}.fr span:last-child{padding:0 3px}
+.px{background:var(--pale);border-radius:8px;padding:12px 16px;margin-bottom:16px}.px h3{margin:4px 0 0}.pas{text-indent:1em;line-height:1.9;margin-top:8px}.px u{text-decoration-thickness:2px;text-underline-offset:4px}summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:30px}h2+.s{margin-top:4px}
+</style>
+<header><div class="w"><a class="bk" href="index.html">← メニュー</a><h1>数学4章 図形の性質の調べ方</h1></div></header>
+<style>
+.tools{position:sticky;top:0;background:var(--bg);z-index:2;margin:0;padding-block:8px;gap:6px}.tools button{padding:6px 11px;font-size:15px}
+.para{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px}.para>button{width:44px;height:44px;padding:0;border:0;background:var(--pale);color:var(--acc);line-height:1.1;font-size:15px}
+svg.i{width:18px;fill:currentColor;display:block;margin:auto}.sen{margin-bottom:12px}.sen .en{font-size:19px;line-height:1.65}.sen .en button{all:unset;cursor:pointer}.sen .en button:focus-visible{outline:3px solid #2f7de1}
+.sl{color:var(--acc);font-weight:700;padding:0 2px}.ja{display:block;font-size:15px;color:var(--sub);line-height:1.5}.jb{min-height:32px;font-size:13px;padding:2px 10px;background:var(--pale);border:0;color:var(--acc)}
+.sen input{width:150px;max-width:100%;height:38px;border:0;border-bottom:2px solid var(--acc);background:var(--pale);padding:2px 8px;font-family:inherit}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--line);padding:6px 4px}td:first-child{font-size:17px}td:last-child{width:48%}
+.sheet{width:100%;min-height:36px;border:0;background:var(--main);border-radius:4px;display:block}
+.menu{display:grid;gap:8px;margin-top:14px}.menu button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;background:var(--pale);border:0;padding:14px 16px;font-size:17px}.menu span{flex:none;font-size:14px;color:var(--sub)}
+.q{max-width:620px;margin:auto}.bar{height:8px;background:var(--pale);border-radius:4px;overflow:hidden;margin:8px 0 18px}.bar i{display:block;height:100%;background:var(--main)}
+.qt{font-size:21px;line-height:1.5;font-weight:700}.opt{display:grid;gap:8px;margin-top:16px}.opt button{text-align:left;font-size:17px;padding:12px 14px}.opt .r{border:2px solid var(--ok);color:var(--ok);opacity:1}.opt .x{border:2px solid var(--ng);color:var(--ng);opacity:1}
+.why{background:var(--pale);border-radius:8px;padding:12px 14px;margin-top:14px}.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;padding:8px;border-radius:8px;background:var(--pale);margin-top:14px}.chips.col{flex-direction:column}.chips.f{background:none;padding:0}.chips button{text-align:left}
+.sc{font-size:56px;font-weight:900;color:var(--acc);line-height:1.1}.wide{width:100%;margin-top:16px}
+#msg{position:fixed;bottom:16px;left:16px;right:16px;max-width:500px;margin:auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:8px}
+</style>
+<main class="w" id="app"></main>
+<script>
+{
+const UN=[
+ {
+  "id": "t1",
+  "t": "平行線と角",
+  "p": [
+   [
+    "対頂角",
+    "向かい合う角。いつも等しい。"
+   ],
+   [
+    "同位角・錯角",
+    "2直線が平行ならば、同位角は等しく、錯角も等しい。"
+   ],
+   [
+    "平行になる条件",
+    "同位角または錯角が等しければ、2直線は平行である。"
+   ],
+   [
+    "折れ線の問題",
+    "折れ曲がった点を通り、<i class=\"v\">ℓ</i> に平行な直線をひいて、錯角を使う。"
+   ]
+  ],
+  "q": [
+   [
+    "図で、∠<i class=\"v\">a</i> の対頂角はどれか。",
+    "∠<i class=\"v\">c</i>",
+    "∠<i class=\"v\">b</i>",
+    "∠<i class=\"v\">e</i>",
+    "",
+    "e1"
+   ],
+   [
+    "図で、∠<i class=\"v\">a</i> の同位角はどれか。",
+    "∠<i class=\"v\">e</i>",
+    "∠<i class=\"v\">c</i>",
+    "∠<i class=\"v\">g</i>",
+    "どちらも交点の左上にある角。",
+    "e1"
+   ],
+   [
+    "図で、∠<i class=\"v\">d</i> の錯角はどれか。",
+    "∠<i class=\"v\">f</i>",
+    "∠<i class=\"v\">h</i>",
+    "∠<i class=\"v\">b</i>",
+    "2直線の内側で、斜めに向かい合う角。",
+    "e1"
+   ],
+   [
+    "図で、∠<i class=\"v\">a</i> と∠<i class=\"v\">e</i> がいつも等しいといえるのは、2直線 <i class=\"v\">ℓ</i>、m がどのような関係のときか。",
+    "平行のとき",
+    "垂直のとき",
+    "交わるとき",
+    "",
+    "e1"
+   ],
+   [
+    "2つの直線に1つの直線が交わるとき、錯角が等しければ、2つの直線はどのような関係か。",
+    "平行",
+    "垂直",
+    "一致する",
+    "同位角が等しいときも平行。",
+    ""
+   ],
+   [
+    "直線 <i class=\"v\">n</i> に3つの直線 <i class=\"v\">p</i>、<i class=\"v\">q</i>、<i class=\"v\">r</i> が交わり、同位角がそれぞれ72°、70°、72°である。平行な直線はどれとどれか。",
+    "<i class=\"v\">p</i> と <i class=\"v\">r</i>",
+    "<i class=\"v\">p</i> と <i class=\"v\">q</i>",
+    "<i class=\"v\">q</i> と <i class=\"v\">r</i>",
+    "同位角が等しい2直線が平行。",
+    ""
+   ],
+   [
+    "図で、<i class=\"v\">ℓ</i>∥<i class=\"v\">m</i> のとき、∠<i class=\"v\">y</i> の大きさを求めなさい。",
+    "50°",
+    "60°",
+    "130°",
+    "平行線の錯角は等しい。",
+    "e2"
+   ],
+   [
+    "図で、<i class=\"v\">ℓ</i>∥<i class=\"v\">m</i> のとき、∠<i class=\"v\">x</i> の大きさを求めなさい。",
+    "70°",
+    "110°",
+    "50°",
+    "180°−50°−60°",
+    "e2"
+   ],
+   [
+    "図で、<i class=\"v\">ℓ</i>∥<i class=\"v\">m</i> のとき、∠<i class=\"v\">x</i> の大きさを求めなさい。",
+    "115°",
+    "65°",
+    "125°",
+    "同位角は等しいので、となりの角が65°。180°−65°",
+    "a1"
+   ],
+   [
+    "図で、<i class=\"v\">ℓ</i>∥<i class=\"v\">m</i> のとき、∠<i class=\"v\">x</i> の大きさを求めなさい。",
+    "75°",
+    "105°",
+    "40°",
+    "平行な直線をひいて 40°＋35°",
+    "a2"
+   ],
+   [
+    "図で、<i class=\"v\">ℓ</i>∥<i class=\"v\">m</i> のとき、∠<i class=\"v\">x</i> の大きさを求めなさい。",
+    "40°",
+    "55°",
+    "95°",
+    "平行な直線をひいて 95°−55°",
+    "e3"
+   ],
+   [
+    "図で、<i class=\"v\">ℓ</i>∥<i class=\"v\">m</i> のとき、∠<i class=\"v\">x</i> の大きさを求めなさい。",
+    "35°",
+    "45°",
+    "40°",
+    "平行な直線を2本ひく。70°−30°＝40°、75°−40°＝35°",
+    "e4"
+   ]
+  ],
+  "f": null,
+  "o": null,
+  "x": null
+ },
+ {
+  "id": "t2",
+  "t": "三角形と多角形の角",
+  "p": [
+   [
+    "三角形",
+    "内角の和は180°。外角は、となり合わない2つの内角の和に等しい。"
+   ],
+   [
+    "内角の和",
+    "<i class=\"v\">n</i> 角形は (<i class=\"v\">n</i>−2) 個の三角形に分けられるので、180°×(<i class=\"v\">n</i>−2)"
+   ],
+   [
+    "外角の和",
+    "どの多角形でも360°"
+   ],
+   [
+    "正多角形",
+    "1つの外角は 360°÷<i class=\"v\">n</i>。1つの内角は 180°−（1つの外角）"
+   ]
+  ],
+  "q": [
+   [
+    "図の∠<i class=\"v\">x</i> の大きさを求めなさい。",
+    "125°",
+    "55°",
+    "115°",
+    "外角は、となり合わない2つの内角の和。55°＋70°",
+    "a3"
+   ],
+   [
+    "図の∠<i class=\"v\">x</i> の大きさを求めなさい。",
+    "105°",
+    "75°",
+    "255°",
+    "50°＋25°＋30°",
+    "a4"
+   ],
+   [
+    "三角形の1つの外角が110°で、それととなり合わない内角の1つが45°である。もう1つのとなり合わない内角を求めなさい。",
+    "65°",
+    "70°",
+    "25°",
+    "110°−45°",
+    ""
+   ],
+   [
+    "図で、BI、CI は∠B、∠C の二等分線である。∠<i class=\"v\">x</i> の大きさを求めなさい。",
+    "130°",
+    "100°",
+    "120°",
+    "∠B＋∠C＝100° なので、●＋×＝50°。180°−50°",
+    "e6"
+   ],
+   [
+    "図の印を付けた5つの角の和を求めなさい。",
+    "180°",
+    "360°",
+    "540°",
+    "外角の性質で、5つの角を1つの三角形に集められる。",
+    "e5"
+   ],
+   [
+    "<i class=\"v\">n</i> 角形は、1つの頂点からひいた対角線で何個の三角形に分けられるか。",
+    "(<i class=\"v\">n</i>−2) 個",
+    "<i class=\"v\">n</i> 個",
+    "(<i class=\"v\">n</i>−1) 個",
+    "",
+    ""
+   ],
+   [
+    "七角形の内角の和を求めなさい。",
+    "900°",
+    "1080°",
+    "1260°",
+    "180°×(7−2)",
+    ""
+   ],
+   [
+    "内角の和が1800°の多角形は、何角形か。",
+    "十二角形",
+    "十角形",
+    "十一角形",
+    "<i class=\"v\">n</i>−2＝10",
+    ""
+   ],
+   [
+    "正八角形の1つの内角の大きさを求めなさい。",
+    "135°",
+    "45°",
+    "144°",
+    "180°−360°÷8",
+    ""
+   ],
+   [
+    "1つの内角が150°の正多角形は、正何角形か。",
+    "正十二角形",
+    "正十角形",
+    "正六角形",
+    "1つの外角は30°。360°÷30°",
+    ""
+   ],
+   [
+    "1つの内角の大きさが、1つの外角の大きさの4倍である正多角形は、正何角形か。",
+    "正十角形",
+    "正八角形",
+    "正五角形",
+    "外角は 180°÷5＝36°。360°÷36°",
+    ""
+   ],
+   [
+    "六角形の5つの内角が110°、125°、130°、115°、120°のとき、残りの内角の大きさを求めなさい。",
+    "120°",
+    "130°",
+    "110°",
+    "720°−600°",
+    ""
+   ],
+   [
+    "四角形の3つの外角が80°、95°、100°のとき、残りの外角の大きさを求めなさい。",
+    "85°",
+    "95°",
+    "75°",
+    "360°−275°",
+    ""
+   ]
+  ],
+  "f": null,
+  "o": null,
+  "x": null
+ },
+ {
+  "id": "t3",
+  "t": "合同な図形",
+  "p": [
+   [
+    "合同な図形の性質",
+    "対応する線分の長さ、対応する角の大きさは、それぞれ等しい。"
+   ],
+   [
+    "記号 ≡",
+    "対応する頂点を、同じ順に並べて書く。"
+   ],
+   [
+    "合同条件",
+    "① 3組の辺がそれぞれ等しい。　② 2組の辺とその間の角がそれぞれ等しい。　③ 1組の辺とその両端の角がそれぞれ等しい。"
+   ],
+   [
+    "図から見つける等しいもの",
+    "共通な辺、共通な角、対頂角、平行線の錯角や同位角"
+   ]
+  ],
+  "q": [
+   [
+    "四角形ABCD≡四角形EFGH のとき、辺CD に対応する辺はどれか。",
+    "辺GH",
+    "辺EF",
+    "辺FG",
+    "",
+    ""
+   ],
+   [
+    "四角形ABCD≡四角形EFGH で、∠A＝85°、∠B＝95°、∠C＝70° のとき、∠H の大きさを求めなさい。",
+    "110°",
+    "85°",
+    "70°",
+    "∠H に対応するのは∠D。360°−250°",
+    ""
+   ],
+   [
+    "△ABC と△DEF で、AB＝DE、BC＝EF、CA＝FD のとき、使える合同条件を答えなさい。",
+    "3組の辺がそれぞれ等しい",
+    "2組の辺とその間の角がそれぞれ等しい",
+    "1組の辺とその両端の角がそれぞれ等しい",
+    "",
+    ""
+   ],
+   [
+    "△ABC と△DEF で、AB＝DE、AC＝DF、∠A＝∠D のとき、使える合同条件を答えなさい。",
+    "2組の辺とその間の角がそれぞれ等しい",
+    "3組の辺がそれぞれ等しい",
+    "1組の辺とその両端の角がそれぞれ等しい",
+    "",
+    ""
+   ],
+   [
+    "△ABC と△DEF で、AB＝DE、∠A＝∠D のとき、「1組の辺とその両端の角」を使うには、あとどの角が等しければよいか。",
+    "∠B＝∠E",
+    "∠C＝∠F",
+    "∠A＝∠E",
+    "辺AB の両端は∠A と∠B。",
+    ""
+   ],
+   [
+    "△ABC と△DEF で、AB＝DE、∠A＝∠D のとき、「2組の辺とその間の角」を使うには、あとどの辺が等しければよいか。",
+    "AC＝DF",
+    "BC＝EF",
+    "AB＝DF",
+    "∠A をはさむ辺は AB と AC。",
+    ""
+   ],
+   [
+    "図で、AO＝DO、BO＝CO である。△AOB と△DOC の合同を示す合同条件を答えなさい。",
+    "2組の辺とその間の角がそれぞれ等しい",
+    "3組の辺がそれぞれ等しい",
+    "1組の辺とその両端の角がそれぞれ等しい",
+    "対頂角が等しい。",
+    "c1"
+   ],
+   [
+    "図で、AB＝AD、CB＝CD である。△ABC と△ADC の合同を示す合同条件を答えなさい。",
+    "3組の辺がそれぞれ等しい",
+    "2組の辺とその間の角がそれぞれ等しい",
+    "1組の辺とその両端の角がそれぞれ等しい",
+    "AC は共通。",
+    "c2"
+   ],
+   [
+    "図で、AB∥CD、AO＝DO である。△AOB と△DOC の合同を示す合同条件を答えなさい。",
+    "1組の辺とその両端の角がそれぞれ等しい",
+    "2組の辺とその間の角がそれぞれ等しい",
+    "3組の辺がそれぞれ等しい",
+    "錯角と対頂角が等しい。",
+    "c3"
+   ],
+   [
+    "3つの角がそれぞれ等しい2つの三角形は、必ず合同であるといえるか。",
+    "いえない",
+    "いえる",
+    "正三角形のときだけいえる",
+    "大きさがちがうことがある。",
+    ""
+   ]
+  ],
+  "f": null,
+  "o": null,
+  "x": null
+ },
+ {
+  "id": "t4",
+  "t": "証明のしくみ",
+  "p": [
+   [
+    "仮定と結論",
+    "「○○○ならば、□□□」の、○○○が仮定、□□□が結論。"
+   ],
+   [
+    "証明",
+    "仮定から出発し、すでに正しいと認められたことを根拠にして、結論を導くこと。"
+   ],
+   [
+    "よく使う根拠",
+    "対頂角は等しい。平行線の同位角、錯角は等しい。共通な辺は等しい。合同な図形の対応する辺や角は等しい。"
+   ],
+   [
+    "証明の流れ",
+    "どの三角形か → 等しいものを3つ（理由も）→ 合同条件 → 合同 → 結論"
+   ]
+  ],
+  "q": [
+   [
+    "「○○○ならば、□□□」と表したとき、○○○の部分を何というか。",
+    "仮定",
+    "結論",
+    "証明",
+    "",
+    ""
+   ],
+   [
+    "「○○○ならば、□□□」と表したとき、□□□の部分を何というか。",
+    "結論",
+    "仮定",
+    "定義",
+    "",
+    ""
+   ],
+   [
+    "すでに正しいと認められたことを根拠にして、仮定から結論を導くことを何というか。",
+    "証明",
+    "計算",
+    "実測",
+    "",
+    ""
+   ],
+   [
+    "「△ABC≡△DEF ならば、∠A＝∠D」の仮定を答えなさい。",
+    "△ABC≡△DEF",
+    "∠A＝∠D",
+    "∠A＝∠E",
+    "",
+    ""
+   ],
+   [
+    "「2直線が平行ならば、錯角は等しい」の結論を答えなさい。",
+    "錯角は等しい",
+    "2直線が平行",
+    "同位角は等しい",
+    "",
+    ""
+   ],
+   [
+    "「<i class=\"v\">a</i>＝<i class=\"v\">b</i> ならば、<i class=\"v\">a</i>＋<i class=\"v\">c</i>＝<i class=\"v\">b</i>＋<i class=\"v\">c</i>」の結論を答えなさい。",
+    "<i class=\"v\">a</i>＋<i class=\"v\">c</i>＝<i class=\"v\">b</i>＋<i class=\"v\">c</i>",
+    "<i class=\"v\">a</i>＝<i class=\"v\">b</i>",
+    "<i class=\"v\">c</i>＝0",
+    "",
+    ""
+   ],
+   [
+    "「<i class=\"v\">x</i> が6の倍数ならば、<i class=\"v\">x</i> は3の倍数である」の仮定を答えなさい。",
+    "<i class=\"v\">x</i> が6の倍数",
+    "<i class=\"v\">x</i> は3の倍数",
+    "<i class=\"v\">x</i> が偶数",
+    "",
+    ""
+   ],
+   [
+    "2つの三角形が辺AC を共有しているとき、証明では「AC＝AC」の理由をどのように書くか。",
+    "共通な辺だから",
+    "仮定だから",
+    "対頂角だから",
+    "「AC は共通」と書く。",
+    ""
+   ],
+   [
+    "2つの線分の長さが等しいことを証明するには、ふつう、それらを辺にもつ2つの三角形の何を示せばよいか。",
+    "合同であること",
+    "面積が等しいこと",
+    "周の長さが等しいこと",
+    "合同な図形の対応する辺は等しい。",
+    ""
+   ],
+   [
+    "証明の中で、まだ示していないのに使ってはいけないものは何か。",
+    "結論",
+    "仮定",
+    "合同条件",
+    "",
+    ""
+   ]
+  ],
+  "f": null,
+  "o": null,
+  "x": null
+ },
+ {
+  "id": "t5",
+  "t": "穴うめ証明① 辺が等しいこと",
+  "p": [
+   [
+    "手順1",
+    "仮定から、等しい辺や角を書き出す。"
+   ],
+   [
+    "手順2",
+    "図から、対頂角や共通な辺を見つける。"
+   ],
+   [
+    "手順3",
+    "3つそろったら、合同条件を書いて、合同を示す。"
+   ],
+   [
+    "手順4",
+    "「合同な図形の対応する辺は等しいので」と書いて、結論へ。"
+   ]
+  ],
+  "q": [
+   [
+    "図と証明を見て、［ア］に入るものを答えなさい。",
+    "CO",
+    "DO",
+    "AO",
+    "仮定の BO＝CO",
+    "c1"
+   ],
+   [
+    "図と証明を見て、［イ］に入る言葉を答えなさい。",
+    "対頂角",
+    "錯角",
+    "同位角",
+    "",
+    "c1"
+   ],
+   [
+    "図と証明を見て、［ウ］に入る角を答えなさい。",
+    "∠DOC",
+    "∠DCO",
+    "∠ODC",
+    "対応する頂点の順に書く。",
+    "c1"
+   ],
+   [
+    "図と証明を見て、［エ］に入る合同条件を答えなさい。",
+    "2組の辺とその間の角",
+    "3組の辺",
+    "1組の辺とその両端の角",
+    "2つの辺と、その間の対頂角。",
+    "c1"
+   ],
+   [
+    "図と証明を見て、［オ］に入る三角形を答えなさい。",
+    "△DOC",
+    "△COD",
+    "△ODC",
+    "AとD、OとO、BとCが対応する。",
+    "c1"
+   ],
+   [
+    "図と証明を見て、［カ］に入る言葉を答えなさい。",
+    "対応する辺",
+    "対応する角",
+    "面積",
+    "AB と DC は対応する辺。",
+    "c1"
+   ]
+  ],
+  "f": null,
+  "o": null,
+  "x": {
+   "t": "穴うめ証明①",
+   "n": "図で、AO＝DO、BO＝CO ならば、AB＝DC であることを証明する。",
+   "p": [
+    "△AOB と△DOC で、",
+    "仮定より、AO＝DO …①　　BO＝［ア］ …②",
+    "［イ］は等しいので、∠AOB＝［ウ］ …③",
+    "①、②、③より、［エ］がそれぞれ等しいので、△AOB≡［オ］",
+    "合同な図形の［カ］は等しいので、AB＝DC"
+   ]
+  }
+ },
+ {
+  "id": "t6",
+  "t": "穴うめ証明② 平行線を使う",
+  "p": [
+   [
+    "平行線があるとき",
+    "錯角や同位角が等しいことを使えないか考える。"
+   ],
+   [
+    "「1組の辺とその両端の角」",
+    "等しい辺の、両はしの角が等しいことを示す。"
+   ]
+  ],
+  "q": [
+   [
+    "図と証明を見て、［ア］に入る言葉を答えなさい。",
+    "錯角",
+    "同位角",
+    "対頂角",
+    "",
+    "c3"
+   ],
+   [
+    "図と証明を見て、［イ］に入る角を答えなさい。",
+    "∠CDO",
+    "∠DCO",
+    "∠DOC",
+    "∠BAO の錯角。",
+    "c3"
+   ],
+   [
+    "図と証明を見て、［ウ］に入る言葉を答えなさい。",
+    "対頂角",
+    "錯角",
+    "同位角",
+    "",
+    "c3"
+   ],
+   [
+    "図と証明を見て、［エ］に入る合同条件を答えなさい。",
+    "1組の辺とその両端の角",
+    "2組の辺とその間の角",
+    "3組の辺",
+    "辺AO と、その両端の∠BAO、∠AOB。",
+    "c3"
+   ],
+   [
+    "図と証明を見て、［オ］に入る式を答えなさい。",
+    "BO＝CO",
+    "AB＝DC",
+    "AO＝DO",
+    "証明したい結論。",
+    "c3"
+   ]
+  ],
+  "f": null,
+  "o": null,
+  "x": {
+   "t": "穴うめ証明②",
+   "n": "図で、AB∥CD、AO＝DO ならば、BO＝CO であることを証明する。",
+   "p": [
+    "△AOB と△DOC で、",
+    "仮定より、AO＝DO …①",
+    "AB∥CD で、平行線の［ア］は等しいので、∠BAO＝［イ］ …②",
+    "［ウ］は等しいので、∠AOB＝∠DOC …③",
+    "①、②、③より、［エ］がそれぞれ等しいので、△AOB≡△DOC",
+    "合同な図形の対応する辺は等しいので、［オ］"
+   ]
+  }
+ }
+];
+const FIG={
+ "e1": "<svg viewBox=\"0 0 360 240\" role=\"img\" aria-label=\"2つの直線に1つの直線が交わってできる8つの角の図\"><line x1=\"30.0\" y1=\"75.0\" x2=\"330.0\" y2=\"60.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"30.0\" y1=\"165.0\" x2=\"330.0\" y2=\"185.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"125.0\" y1=\"235.0\" x2=\"235.0\" y2=\"10.0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"197.6\" y=\"57.2\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">a<\/text><text x=\"235.6\" y=\"59.2\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">b<\/text><text x=\"217.6\" y=\"89.2\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">c<\/text><text x=\"180.6\" y=\"85.2\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">d<\/text><text x=\"145.1\" y=\"164.5\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">e<\/text><text x=\"183.1\" y=\"166.5\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">f<\/text><text x=\"165.1\" y=\"196.5\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">g<\/text><text x=\"128.1\" y=\"192.5\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">h<\/text><text x=\"345.0\" y=\"66.8\" text-anchor=\"middle\" font-size=\"19\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">ℓ<\/text><text x=\"345.0\" y=\"193.8\" text-anchor=\"middle\" font-size=\"19\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">m<\/text><text x=\"246.0\" y=\"16.8\" text-anchor=\"middle\" font-size=\"19\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">n<\/text><\/svg>",
+ "e2": "<svg viewBox=\"0 0 360 205\" role=\"img\" aria-label=\"平行線の間の三角形の図\"><line x1=\"20.0\" y1=\"45.0\" x2=\"330.0\" y2=\"45.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"20.0\" y1=\"180.0\" x2=\"330.0\" y2=\"180.0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"345.0\" y=\"52.2\" text-anchor=\"middle\" font-size=\"20\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">ℓ<\/text><text x=\"345.0\" y=\"187.2\" text-anchor=\"middle\" font-size=\"20\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">m<\/text><line x1=\"180.0\" y1=\"45.0\" x2=\"66.7\" y2=\"180.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"180.0\" y1=\"45.0\" x2=\"257.9\" y2=\"180.0\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M150.0 45.0A30 30 0 0 0 160.7 68.0\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"132.9\" y=\"73.1\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">50°<\/text><path d=\"M195.0 71.0A30 30 0 0 0 210.0 45.0\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"225.0\" y=\"77.1\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">60°<\/text><path d=\"M168.4 58.8A18 18 0 0 0 189.0 60.6\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"176.3\" y=\"93.0\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">∠<tspan font-family=\"Times New Roman,serif\" font-style=\"italic\">x<\/tspan><\/text><path d=\"M88.7 180.0A22 22 0 0 0 80.9 163.1\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"110.2\" y=\"165.8\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">∠<tspan font-family=\"Times New Roman,serif\" font-style=\"italic\">y<\/tspan><\/text><\/svg>",
+ "a1": "<svg viewBox=\"0 0 360 225\" role=\"img\" aria-label=\"平行な2直線に直線が交わる図\"><line x1=\"20.0\" y1=\"60.0\" x2=\"330.0\" y2=\"60.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"20.0\" y1=\"180.0\" x2=\"330.0\" y2=\"180.0\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"345.0\" y=\"67.2\" text-anchor=\"middle\" font-size=\"20\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">ℓ<\/text><text x=\"345.0\" y=\"187.2\" text-anchor=\"middle\" font-size=\"20\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">m<\/text><line x1=\"263.9\" y1=\"0.0\" x2=\"161.3\" y2=\"220.0\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M258.0 60.0A22 22 0 0 0 245.3 40.1\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"274.8\" y=\"41.4\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">65°<\/text><path d=\"M188.5 161.9A20 20 0 0 0 160.0 180.0\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"155.3\" y=\"147.3\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">∠<tspan font-family=\"Times New Roman,serif\" font-style=\"italic\">x<\/tspan><\/text><\/svg>",
+ "a2": "<svg viewBox=\"0 0 360 255\" role=\"img\" aria-label=\"平行な2直線の間の折れ線の図\"><line x1=\"40.0\" y1=\"40.0\" x2=\"330.0\" y2=\"40.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"40.0\" y1=\"229.6\" x2=\"330.0\" y2=\"229.6\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"345.0\" y=\"47.2\" text-anchor=\"middle\" font-size=\"20\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">ℓ<\/text><text x=\"345.0\" y=\"236.8\" text-anchor=\"middle\" font-size=\"20\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">m<\/text><line x1=\"110.0\" y1=\"40.0\" x2=\"240.2\" y2=\"149.3\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"240.2\" y1=\"149.3\" x2=\"125.5\" y2=\"229.6\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M133.0 59.3A30 30 0 0 0 140.0 40.0\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"162.6\" y=\"65.3\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">40°<\/text><path d=\"M155.5 229.6A30 30 0 0 0 150.1 212.4\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"179.0\" y=\"218.9\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">35°<\/text><path d=\"M224.9 136.4A20 20 0 0 0 223.8 160.7\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"194.3\" y=\"153.4\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">∠<tspan font-family=\"Times New Roman,serif\" font-style=\"italic\">x<\/tspan><\/text><\/svg>",
+ "e3": "<svg viewBox=\"0 0 360 259\" role=\"img\" aria-label=\"平行線の間の折れ線の図\"><line x1=\"30.0\" y1=\"35.0\" x2=\"330.0\" y2=\"35.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"30.0\" y1=\"233.8\" x2=\"330.0\" y2=\"233.8\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"345.0\" y=\"42.2\" text-anchor=\"middle\" font-size=\"20\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">ℓ<\/text><text x=\"345.0\" y=\"241.0\" text-anchor=\"middle\" font-size=\"20\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">m<\/text><line x1=\"110.0\" y1=\"35.0\" x2=\"181.7\" y2=\"137.4\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"181.7\" y1=\"137.4\" x2=\"66.8\" y2=\"233.8\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M123.8 54.7A24 24 0 0 0 134.0 35.0\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"152.6\" y=\"63.3\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">55°<\/text><path d=\"M167.9 117.7A24 24 0 0 0 163.3 152.8\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"134.1\" y=\"137.2\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">95°<\/text><path d=\"M90.8 233.8A24 24 0 0 0 85.2 218.4\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"111.9\" y=\"223.5\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">∠<tspan font-family=\"Times New Roman,serif\" font-style=\"italic\">x<\/tspan><\/text><\/svg>",
+ "e4": "<svg viewBox=\"0 0 360 344\" role=\"img\" aria-label=\"平行線の間で2回折れる線の図\"><line x1=\"30.0\" y1=\"30.0\" x2=\"330.0\" y2=\"30.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"30.0\" y1=\"318.9\" x2=\"330.0\" y2=\"318.9\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"345.0\" y=\"37.2\" text-anchor=\"middle\" font-size=\"20\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">ℓ<\/text><text x=\"345.0\" y=\"326.1\" text-anchor=\"middle\" font-size=\"20\" fill=\"#222\" font-family=\"Times New Roman,serif\" font-style=\"italic\">m<\/text><line x1=\"90.0\" y1=\"30.0\" x2=\"254.5\" y2=\"125.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"254.5\" y1=\"125.0\" x2=\"139.6\" y2=\"221.4\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"139.6\" y1=\"221.4\" x2=\"278.9\" y2=\"318.9\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M110.8 42.0A24 24 0 0 0 114.0 30.0\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"136.4\" y=\"48.5\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">30°<\/text><path d=\"M233.8 113.0A24 24 0 0 0 236.2 140.4\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"206.7\" y=\"135.3\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">70°<\/text><path d=\"M159.3 235.2A24 24 0 0 0 158.0 206.0\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"187.6\" y=\"225.4\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">75°<\/text><path d=\"M259.2 305.2A24 24 0 0 0 254.9 318.9\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"233.1\" y=\"310.6\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">∠<tspan font-family=\"Times New Roman,serif\" font-style=\"italic\">x<\/tspan><\/text><\/svg>",
+ "a3": "<svg viewBox=\"0 0 360 215\" role=\"img\" aria-label=\"三角形の外角の図\"><line x1=\"40.0\" y1=\"190.0\" x2=\"335.0\" y2=\"190.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"40.0\" y1=\"190.0\" x2=\"105.0\" y2=\"11.5\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"105.0\" y1=\"11.5\" x2=\"230.0\" y2=\"190.0\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M60.0 190.0A20 20 0 0 0 46.8 171.2\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"74.4\" y=\"172.0\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">70°<\/text><path d=\"M98.1 30.3A20 20 0 0 0 116.5 27.8\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"110.5\" y=\"59.2\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">55°<\/text><path d=\"M250.0 190.0A20 20 0 0 0 218.5 173.6\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"250.3\" y=\"157.1\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">∠<tspan font-family=\"Times New Roman,serif\" font-style=\"italic\">x<\/tspan><\/text><\/svg>",
+ "a4": "<svg viewBox=\"0 0 360 235\" role=\"img\" aria-label=\"へこんだ四角形の図\"><line x1=\"180.0\" y1=\"18.0\" x2=\"91.3\" y2=\"208.3\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"180.0\" y1=\"18.0\" x2=\"268.7\" y2=\"208.3\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"91.3\" y1=\"208.3\" x2=\"172.0\" y2=\"140.6\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"268.7\" y1=\"208.3\" x2=\"172.0\" y2=\"140.6\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M169.0 41.6A26 26 0 0 0 191.0 41.6\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"180.0\" y=\"68.1\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">50°<\/text><path d=\"M117.3 186.5A34 34 0 0 0 105.6 177.5\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"125.3\" y=\"169.3\" text-anchor=\"middle\" font-size=\"15\" fill=\"#222\">25°<\/text><path d=\"M254.4 177.5A34 34 0 0 0 240.9 188.8\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"232.8\" y=\"170.8\" text-anchor=\"middle\" font-size=\"15\" fill=\"#222\">30°<\/text><path d=\"M159.7 150.9A16 16 0 0 0 185.1 149.8\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"173.6\" y=\"182.7\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">∠<tspan font-family=\"Times New Roman,serif\" font-style=\"italic\">x<\/tspan><\/text><\/svg>",
+ "e6": "<svg viewBox=\"0 0 360 215\" role=\"img\" aria-label=\"三角形の2つの角の二等分線の図\"><line x1=\"138.3\" y1=\"54.3\" x2=\"60.0\" y2=\"190.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"60.0\" y1=\"190.0\" x2=\"300.0\" y2=\"190.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"300.0\" y1=\"190.0\" x2=\"138.3\" y2=\"54.3\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"60.0\" y1=\"190.0\" x2=\"152.8\" y2=\"136.4\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"300.0\" y1=\"190.0\" x2=\"152.8\" y2=\"136.4\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M128.3 71.7A20 20 0 0 0 153.6 67.2\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"144.9\" y=\"97.9\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">80°<\/text><path d=\"M138.9 144.4A16 16 0 0 0 167.8 141.9\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"155.9\" y=\"178.4\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">∠<tspan font-family=\"Times New Roman,serif\" font-style=\"italic\">x<\/tspan><\/text><path d=\"M94.0 190.0A34 34 0 0 0 89.4 173.0\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"92.8\" y=\"184.8\" text-anchor=\"middle\" font-size=\"10\" fill=\"#222\">●<\/text><path d=\"M89.4 173.0A34 34 0 0 0 77.0 160.6\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"84.0\" y=\"169.6\" text-anchor=\"middle\" font-size=\"10\" fill=\"#222\">●<\/text><path d=\"M264.8 160.4A46 46 0 0 0 256.8 174.3\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"260.2\" y=\"171.7\" text-anchor=\"middle\" font-size=\"13\" fill=\"#222\">×<\/text><path d=\"M256.8 174.3A46 46 0 0 0 254.0 190.0\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><text x=\"254.7\" y=\"186.7\" text-anchor=\"middle\" font-size=\"13\" fill=\"#222\">×<\/text><text x=\"138.3\" y=\"46.8\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">A<\/text><text x=\"44.0\" y=\"202.5\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">B<\/text><text x=\"316.0\" y=\"202.5\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">C<\/text><text x=\"152.8\" y=\"128.9\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">I<\/text><\/svg>",
+ "e5": "<svg viewBox=\"0 0 360 225\" role=\"img\" aria-label=\"星形の五角形の図\"><line x1=\"180.0\" y1=\"17.0\" x2=\"118.3\" y2=\"206.9\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"80.1\" y1=\"89.6\" x2=\"241.7\" y2=\"206.9\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"118.3\" y1=\"206.9\" x2=\"279.9\" y2=\"89.6\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"241.7\" y1=\"206.9\" x2=\"180.0\" y2=\"17.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"279.9\" y1=\"89.6\" x2=\"80.1\" y2=\"89.6\" stroke=\"#222\" stroke-width=\"2\"/><path d=\"M172.6 39.8A24 24 0 0 0 187.4 39.8\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><path d=\"M99.6 103.7A24 24 0 0 0 104.1 89.6\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><path d=\"M137.7 192.8A24 24 0 0 0 125.7 184.1\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><path d=\"M234.3 184.1A24 24 0 0 0 222.3 192.8\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><path d=\"M255.9 89.6A24 24 0 0 0 260.4 103.7\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"2\"/><\/svg>",
+ "c1": "<svg viewBox=\"0 0 360 205\" role=\"img\" aria-label=\"点Oで交わる2つの線分と三角形AOB、DOCの図\"><line x1=\"57.8\" y1=\"65.5\" x2=\"302.2\" y2=\"154.5\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"107.2\" y1=\"171.1\" x2=\"252.8\" y2=\"48.9\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"57.8\" y1=\"65.5\" x2=\"107.2\" y2=\"171.1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"252.8\" y1=\"48.9\" x2=\"302.2\" y2=\"154.5\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"116.2\" y1=\"95.3\" x2=\"121.7\" y2=\"80.3\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><line x1=\"238.3\" y1=\"139.7\" x2=\"243.8\" y2=\"124.7\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><line x1=\"145.7\" y1=\"149.2\" x2=\"135.4\" y2=\"137.0\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><line x1=\"151.8\" y1=\"144.1\" x2=\"141.5\" y2=\"131.8\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><line x1=\"218.5\" y1=\"88.2\" x2=\"208.2\" y2=\"75.9\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><line x1=\"224.6\" y1=\"83.0\" x2=\"214.3\" y2=\"70.8\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><text x=\"43.8\" y=\"66.0\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">A<\/text><text x=\"95.2\" y=\"189.5\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">B<\/text><text x=\"264.8\" y=\"45.4\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">C<\/text><text x=\"317.2\" y=\"166.9\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">D<\/text><text x=\"184.0\" y=\"96.5\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">O<\/text><\/svg>",
+ "c2": "<svg viewBox=\"0 -8 360 262\" role=\"img\" aria-label=\"たこ形ABCDと対角線ACの図\"><line x1=\"180.0\" y1=\"22.0\" x2=\"85.0\" y2=\"95.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"85.0\" y1=\"95.0\" x2=\"180.0\" y2=\"225.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"180.0\" y1=\"225.0\" x2=\"275.0\" y2=\"95.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"275.0\" y1=\"95.0\" x2=\"180.0\" y2=\"22.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"180.0\" y1=\"22.0\" x2=\"180.0\" y2=\"225.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"127.6\" y1=\"52.2\" x2=\"137.4\" y2=\"64.8\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><line x1=\"222.6\" y1=\"64.8\" x2=\"232.4\" y2=\"52.2\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><line x1=\"123.7\" y1=\"161.5\" x2=\"136.6\" y2=\"152.1\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><line x1=\"128.4\" y1=\"167.9\" x2=\"141.3\" y2=\"158.5\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><line x1=\"223.4\" y1=\"152.1\" x2=\"236.3\" y2=\"161.5\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><line x1=\"218.7\" y1=\"158.5\" x2=\"231.6\" y2=\"167.9\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><text x=\"180.0\" y=\"14.5\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">A<\/text><text x=\"70.0\" y=\"101.5\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">B<\/text><text x=\"180.0\" y=\"247.5\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">C<\/text><text x=\"290.0\" y=\"101.5\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">D<\/text><\/svg>",
+ "c3": "<svg viewBox=\"0 0 360 205\" role=\"img\" aria-label=\"ABとCDが平行で、ADとBCがOで交わる図\"><line x1=\"67.4\" y1=\"43.0\" x2=\"292.6\" y2=\"173.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"89.9\" y1=\"171.1\" x2=\"270.1\" y2=\"44.9\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"67.4\" y1=\"43.0\" x2=\"89.9\" y2=\"171.1\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"270.1\" y1=\"44.9\" x2=\"292.6\" y2=\"173.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"119.7\" y1=\"82.4\" x2=\"127.7\" y2=\"68.6\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><line x1=\"232.3\" y1=\"147.4\" x2=\"240.3\" y2=\"133.6\" stroke=\"#c2410c\" stroke-width=\"2.4\"/><text x=\"53.4\" y=\"43.5\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">A<\/text><text x=\"77.9\" y=\"189.6\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">B<\/text><text x=\"282.1\" y=\"41.4\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">C<\/text><text x=\"307.6\" y=\"185.5\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">D<\/text><text x=\"180.0\" y=\"94.5\" text-anchor=\"middle\" font-size=\"18\" fill=\"#222\">O<\/text><line x1=\"78.7\" y1=\"107.0\" x2=\"71.8\" y2=\"98.5\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/><line x1=\"78.7\" y1=\"107.0\" x2=\"82.2\" y2=\"96.6\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/><line x1=\"281.3\" y1=\"109.0\" x2=\"274.5\" y2=\"100.4\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/><line x1=\"281.3\" y1=\"109.0\" x2=\"284.9\" y2=\"98.5\" stroke=\"#1d4ed8\" stroke-width=\"2.4\"/><\/svg>"
+};
+// UN: 単元（p 要点 / q [問題, 正解, 誤, 誤, 解説] / f 図 / o 年代順）
+const $=i=>document.getElementById(i),app=$('app'),KEY='math4';
+let D={best:{},bad:{}};try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY)))}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
+let S={u:null,q:null};
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const item=(u,i)=>{const[q,a,b,c,w,g]=u.q[i];return{id:u.id+'-'+i,q,a,o:shuf([a,b,c]),w,f:g||(/図の/.test(q)?u.f:null),x:u.x?u.id:null}};
+const all=()=>UN.flatMap(u=>u.q.map((_,i)=>item(u,i)));
+const uni=id=>UN.find(u=>u.id===id);
+const make=k=>k==='mix'?shuf(all()).slice(0,20):k==='bad'?shuf(all().filter(x=>D.bad[x.id])):k[0]==='o'?[{q:'古い順に並べよう',ord:uni(k.slice(1)).o.map(x=>x[0]),w:uni(k.slice(1)).o.map(x=>`${x[1]}　${x[0]}`).join('<br>')}]:shuf(uni(k).q.map((_,i)=>item(uni(k),i)));
+const badge=id=>{const b=D.best[id];return`<span>${b==null?'まだ':b===1?'<b class="ok">一回で全問正解</b>':'最高 '+Math.round(b*100)+'%'}</span>`};
+const pas=x=>`<h3 class="pt2">${x.t}</h3><p class="s">${x.n}</p>${x.p.map(t=>`<p class="pas">${t}</p>`).join('')}`;
+const fig=f=>f?`<div class="fig">${FIG[f]}</div>`:'';
+function begin(k){const q=make(k);if(!q.length)return;S.q={k,q,n:q.length,miss:0,cur:null,ok:null,put:[],mix:null};nx();scrollTo(0,0)}
+function nx(){const z=S.q;Object.assign(z,{ok:null,cur:null,put:[]});const c=z.q[0];if(c?.ord){do z.mix=shuf(c.ord.map((_,i)=>i));while(z.mix.every((x,i)=>x===i))}
+  if(!c&&z.k!=='bad'){D.best[z.k]=Math.max(D.best[z.k]||0,(z.n-z.miss)/z.n);save()}draw()}
+function quiz(){const z=S.q,c=z.q[0];
+  if(!c){app.innerHTML=`<div class="q"><h2>おわり！</h2><p><span class="sc">${z.n-z.miss}</span> / ${z.n} 問を一回で正解</p><div class="row">${z.k==='bad'?'':`<button class="go" data-set="${z.k}">もう一度</button>`}<button data-act="menu">単元の一覧へ</button></div></div>`;return}
+  const d=z.ok!=null,left=z.q.length;let b;
+  if(c.ord)b=`<div class="chips col">${z.put.map((i,k)=>`<button data-off="${k}" ${d?'disabled':''}>${k+1}. ${c.ord[i]}</button>`).join('')||'<span class="s">古いものから順に押そう。もう一度押すと外れます</span>'}</div><div class="chips f col">${d?'':z.mix.filter(i=>!z.put.includes(i)).map(i=>`<button data-put="${i}">${c.ord[i]}</button>`).join('')}</div>${d?'':`<button class="go wide" data-act="chk" ${z.put.length<c.ord.length?'disabled':''}>答え合わせ</button>`}`;
+  else b=`<div class="opt">${c.o.map((o,i)=>`<button data-o="${i}" ${d?'disabled':''} class="${d?(o===c.a?'r':i===z.cur?'x':''):''}">${o}</button>`).join('')}</div>`;
+  app.innerHTML=`<div class="q"><div class="row" style="justify-content:space-between;margin:0"><span class="s">残り ${left} 問</span><button data-act="menu">やめる</button></div><div class="bar"><i style="width:${(z.n-left)/z.n*100}%"></i></div>${c.x?`<details open class="px"><summary>本文</summary>${pas(uni(c.x).x)}</details>`:''}${fig(c.f)}<p class="qt">${c.q}</p>${b}
+  ${d?`<div class="why"><b class="${z.ok?'ok':'ng'}">${z.ok?'正解！':'ちがいます'}</b><p>${c.ord?'':`答え：<b>${c.a}</b>`}${c.w?(c.ord?'':'<br>')+c.w:''}</p></div><button class="go wide" id="next" data-act="next">次へ</button>`:''}</div>`;
+  if(d)$('next').focus()}
+function done(ok){const z=S.q,c=z.q[0];z.ok=ok;if(!ok){if(!c.m){c.m=1;z.miss++}if(c.id)D.bad[c.id]=1}else if(c.id&&!c.m)delete D.bad[c.id];save();draw()}
+function home(){const n=Object.keys(D.bad).length;
+  app.innerHTML=`<h2>範囲の${UN.length}単元</h2><p class="s">要点を読んでから問題へ。間違えた問題は「苦手だけ」にたまり、次に一回で正解すると消えます。</p><div class="row"><button class="go" data-set="bad" ${n?'':'disabled'}>苦手だけ（${n}）</button><button data-set="mix">全範囲から20問</button></div>
+  <div class="menu">${UN.map((u,i)=>`<button data-u="${i}">${i+1}. ${u.t}${badge(u.id)}</button>`).join('')}</div>`}
+function unit(){const u=UN[S.u];app.innerHTML=`<button data-act="menu">← 単元の一覧</button><h2 style="margin:14px 0 8px">${S.u+1}. ${u.t}</h2><div class="row"><button class="go" data-set="${u.id}">問題を解く（${u.q.length}問）</button>${u.o?`<button data-set="o${u.id}">年代順に並べる</button>`:''}</div>${u.p.map(([h,t])=>`<div class="pt"><b>${h}</b><p>${t}</p></div>`).join('')}${u.x?`<div class="px" style="margin-top:20px">${pas(u.x)}</div>`:''}`}
+function draw(){S.q?quiz():S.u!=null?unit():home()}
+const acts={menu(){S.q=S.u=null;draw();scrollTo(0,0)},next(){const z=S.q,c=z.q.shift();if(!z.ok)z.q.push(c);nx();scrollTo(0,0)},chk(){done(S.q.put.every((i,k)=>i===k))}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.u){S.u=+d.u;draw();scrollTo(0,0)}else if(d.set)begin(d.set)
+  else if(d.o){S.q.cur=+d.o;done(S.q.q[0].o[d.o]===S.q.q[0].a)}
+  else if(d.put){S.q.put.push(+d.put);draw()}else if(d.off){S.q.put.splice(d.off,1);draw()}else if(d.act)acts[d.act]()});
+draw();
+}
+</script></body></html>
