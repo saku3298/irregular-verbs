@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>英文法とリスニング</title>
+<meta name="claude:search" content="中学2年の英語テスト対策アプリ。過去進行形、未来、接続詞、不定詞、動名詞、There is などの文法7単元、リスニング、長文読解の問題と、模擬テストの音声がある。青い画面。中2英語、grammar practice、listening quiz。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15172a);--ink:light-dark(#191d3d,#eef0ff);--sub:light-dark(#52577e,#b3b8dd);--main:light-dark(#3445b4,#3040a0);--pale:light-dark(#e9ecff,#262b52);--line:light-dark(#c8cef2,#414880);--acc:light-dark(#3445b4,#aab6ff);--ok:light-dark(#0b7a4b,#67d8a2);--ng:light-dark(#c01728,#ff97a1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.en{font-family:Andika,"Comic Sans MS","Zen Kaku Gothic New",sans-serif}
+button,input{font-size:16px;color:inherit}button{font-family:inherit;font-weight:700;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 14px;cursor:pointer}
+button.go{background:var(--main);color:#fff;border-color:var(--main)}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+.w{max-width:820px;margin:auto;padding-inline:16px}main{padding-block:20px 64px}h1,h2,h3,p{margin:0}h2{font-weight:900;font-size:22px;line-height:1.3}
+.s{color:var(--sub);font-size:14px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-block:14px}.ok{color:var(--ok)}.ng{color:var(--ng)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--main);color:#fff;padding-top:16px}h1{font-weight:900;font-size:clamp(26px,6vw,36px);line-height:1.1}
+.ln{display:flex;gap:8px;margin-top:12px}.ln a{color:#fff;font-weight:700;font-size:15px;text-decoration:none;border:2px solid #fff;border-radius:8px;min-height:44px;padding:0 14px;display:flex;align-items:center}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:14px}nav button{border:0;border-radius:8px 8px 0 0;background:#0003;color:#fff;padding:8px 2px;font-size:15px}nav button[aria-current=true]{background:var(--bg);color:var(--ink)}
+.pt{border-top:1px solid var(--line);padding:14px 0}.pt b{color:var(--acc);font-size:18px}.pt .en{font-size:18px;margin-top:4px}
+.q input{width:100%;height:52px;font-size:20px;border:1.5px solid var(--sub);border-radius:6px;background:var(--bg);padding:4px 12px;margin-top:14px;font-family:Andika,"Comic Sans MS",sans-serif}
+.play{display:flex;gap:10px;align-items:center}.play svg{margin:0}.txt p{margin-bottom:12px}.txt .en{font-size:18px;line-height:1.7}.txt details{font-size:15px;color:var(--sub);margin-bottom:14px}summary{cursor:pointer;min-height:32px;color:var(--acc);font-weight:700}
+</style>
+<header><div class="w"><h1>英文法とリスニング</h1><div class="ln"><a href="index.html">不規則動詞</a><a href="reading.html">英語長文</a></div><nav id="nav"></nav></div></header>
+<style>
+.tools{position:sticky;top:0;background:var(--bg);z-index:2;margin:0;padding-block:8px;gap:6px}.tools button{padding:6px 11px;font-size:15px}
+.para{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px}.para>button{width:44px;height:44px;padding:0;border:0;background:var(--pale);color:var(--acc);line-height:1.1;font-size:15px}
+svg.i{width:18px;fill:currentColor;display:block;margin:auto}.sen{margin-bottom:12px}.sen .en{font-size:19px;line-height:1.65}.sen .en button{all:unset;cursor:pointer}.sen .en button:focus-visible{outline:3px solid #2f7de1}
+.sl{color:var(--acc);font-weight:700;padding:0 2px}.ja{display:block;font-size:15px;color:var(--sub);line-height:1.5}.jb{min-height:32px;font-size:13px;padding:2px 10px;background:var(--pale);border:0;color:var(--acc)}
+.sen input{width:150px;max-width:100%;height:38px;border:0;border-bottom:2px solid var(--acc);background:var(--pale);padding:2px 8px;font-family:inherit}
+table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--line);padding:6px 4px}td:first-child{font-size:17px}td:last-child{width:48%}
+.sheet{width:100%;min-height:36px;border:0;background:var(--main);border-radius:4px;display:block}
+.menu{display:grid;gap:8px;margin-top:14px}.menu button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;background:var(--pale);border:0;padding:14px 16px;font-size:17px}.menu span{flex:none;font-size:14px;color:var(--sub)}
+.q{max-width:620px;margin:auto}.bar{height:8px;background:var(--pale);border-radius:4px;overflow:hidden;margin:8px 0 18px}.bar i{display:block;height:100%;background:var(--main)}
+.qt{font-size:21px;line-height:1.5;font-weight:700}.opt{display:grid;gap:8px;margin-top:16px}.opt button{text-align:left;font-size:17px;padding:12px 14px}.opt .r{border:2px solid var(--ok);color:var(--ok);opacity:1}.opt .x{border:2px solid var(--ng);color:var(--ng);opacity:1}
+.why{background:var(--pale);border-radius:8px;padding:12px 14px;margin-top:14px}.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;padding:8px;border-radius:8px;background:var(--pale);margin-top:14px}.chips.col{flex-direction:column}.chips.f{background:none;padding:0}.chips button{text-align:left}
+.sc{font-size:56px;font-weight:900;color:var(--acc);line-height:1.1}.wide{width:100%;margin-top:16px}
+#msg{position:fixed;bottom:16px;left:16px;right:16px;max-width:500px;margin:auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:8px}
+</style>
+<main class="w" id="app"></main><div id="msg" role="status" hidden></div>
+<script>
+{
+const DATA={
+ "UN": [
+  {
+   "t": "be動詞・一般動詞（過去形も）",
+   "p": [
+    [
+     "be動詞",
+     "「〜です、〜にいる」。現在は am / is / are、過去は was / were。",
+     "I was busy yesterday.",
+     "私は昨日忙しかったです。"
+    ],
+    [
+     "一般動詞",
+     "「〜する」。現在で主語が he や she などなら s をつける。過去は ed か不規則変化。",
+     "She plays tennis. / We went to Kyoto.",
+     "彼女はテニスをします。／私たちは京都へ行きました。"
+    ],
+    [
+     "疑問文・否定文",
+     "be動詞は前に出す、後ろに not。一般動詞は do / does / did を使い、動詞は原形にもどす。",
+     "Did he come? / He didn't come.",
+     "彼は来ましたか。／彼は来ませんでした。"
+    ]
+   ],
+   "c": [
+    [
+     "I (  ) busy yesterday.",
+     "was",
+     "were",
+     "am",
+     "yesterday があるので過去。主語が I なら was。"
+    ],
+    [
+     "My sister (  ) tennis every Sunday.",
+     "plays",
+     "play",
+     "is play",
+     "主語が she にあたり現在のことなので s をつける。"
+    ],
+    [
+     "(  ) you like music?",
+     "Do",
+     "Are",
+     "Does",
+     "like は一般動詞。主語が you なので Do。"
+    ],
+    [
+     "Ken (  ) not in the library last night.",
+     "was",
+     "did",
+     "were",
+     "「〜にいる」は be動詞。主語が Ken で過去なので was。"
+    ],
+    [
+     "(  ) she watch TV yesterday?",
+     "Did",
+     "Was",
+     "Does",
+     "一般動詞 watch の過去の疑問文なので Did。"
+    ],
+    [
+     "We (  ) to Kyoto last week.",
+     "went",
+     "go",
+     "going",
+     "last week があるので過去。go の過去形は went。"
+    ],
+    [
+     "Tom doesn't (  ) a car.",
+     "have",
+     "has",
+     "had",
+     "doesn't のあとは動詞の原形。"
+    ],
+    [
+     "These books (  ) interesting.",
+     "are",
+     "is",
+     "do",
+     "主語 These books は複数なので are。"
+    ]
+   ],
+   "o": [
+    [
+     "あなたは昨日どこへ行きましたか。",
+     [
+      "Where",
+      "did",
+      "you",
+      "go",
+      "yesterday"
+     ],
+     "?"
+    ],
+    [
+     "彼のお父さんは魚を食べません。",
+     [
+      "His father",
+      "does",
+      "not",
+      "eat",
+      "fish"
+     ],
+     "."
+    ],
+    [
+     "彼らはそのとき疲れていました。",
+     [
+      "They",
+      "were",
+      "tired",
+      "at",
+      "that",
+      "time"
+     ],
+     "."
+    ]
+   ],
+   "i": [
+    [
+     "彼女は昨日この本を読みました。",
+     "She (  ) this book yesterday.",
+     [
+      "read"
+     ],
+     "1語",
+     "read の過去形は、つづりが同じで「レッド」と読む。"
+    ],
+    [
+     "私は昨日、駅で彼に会いました。",
+     "I (  ) him at the station yesterday.",
+     [
+      "met",
+      "saw"
+     ],
+     "1語",
+     "meet の過去形は met。see の過去形 saw でもよい。"
+    ],
+    [
+     "あなたは昨日忙しかったですか。",
+     "(  ) you busy yesterday?",
+     [
+      "Were"
+     ],
+     "1語",
+     "busy は動詞ではないので be動詞を使う。"
+    ],
+    [
+     "トムは昨日、学校に来ませんでした。",
+     "Tom (  ) to school yesterday.",
+     [
+      "didn't come"
+     ],
+     "2語",
+     "didn't のあとは原形の come。"
+    ]
+   ]
+  },
+  {
+   "t": "過去進行形",
+   "p": [
+    [
+     "形",
+     "was / were ＋ 動詞の ing 形。「（そのとき）〜していました」",
+     "I was reading a book then.",
+     "私はそのとき本を読んでいました。"
+    ],
+    [
+     "疑問文・否定文",
+     "be動詞の文と同じ。was / were を前に出す、後ろに not。",
+     "Were you sleeping? / I wasn't sleeping.",
+     "眠っていましたか。／眠っていませんでした。"
+    ],
+    [
+     "ing のつけ方",
+     "make → making（e をとる）、run → running、swim → swimming（最後の字を重ねる）",
+     "He was running.",
+     "彼は走っていました。"
+    ]
+   ],
+   "c": [
+    [
+     "I was (  ) a bath at eight last night.",
+     "taking",
+     "take",
+     "took",
+     "was のあとなので ing 形。"
+    ],
+    [
+     "They (  ) playing soccer then.",
+     "were",
+     "was",
+     "did",
+     "主語が They なので were。"
+    ],
+    [
+     "(  ) Emi sleeping when you called?",
+     "Was",
+     "Did",
+     "Were",
+     "sleeping があるので be動詞の疑問文。主語が Emi なので Was。"
+    ],
+    [
+     "He was (  ) in the park at that time.",
+     "running",
+     "runing",
+     "ran",
+     "run は n を重ねて running。"
+    ],
+    [
+     "What (  ) you doing at seven yesterday?",
+     "were",
+     "did",
+     "are",
+     "yesterday と doing があるので過去進行形。"
+    ],
+    [
+     "We were not (  ) TV at that time.",
+     "watching",
+     "watch",
+     "watched",
+     "were not のあとも ing 形。"
+    ],
+    [
+     "My mother (  ) cooking when I came home.",
+     "was",
+     "is",
+     "did",
+     "came home（過去）のときの話なので was。"
+    ],
+    [
+     "A: Were you studying?  B: Yes, I (  ).",
+     "was",
+     "were",
+     "did",
+     "Were you 〜? には Yes, I was. と答える。"
+    ]
+   ],
+   "o": [
+    [
+     "私はそのとき手紙を書いていました。",
+     [
+      "I",
+      "was",
+      "writing",
+      "a letter",
+      "then"
+     ],
+     "."
+    ],
+    [
+     "彼らは図書館で勉強していませんでした。",
+     [
+      "They",
+      "were",
+      "not",
+      "studying",
+      "in the library"
+     ],
+     "."
+    ],
+    [
+     "彼女は昨日の10時に何をしていましたか。",
+     [
+      "What",
+      "was",
+      "she",
+      "doing",
+      "at ten",
+      "yesterday"
+     ],
+     "?"
+    ]
+   ],
+   "i": [
+    [
+     "兄はそのとき泳いでいました。",
+     "My brother was (  ) then.",
+     [
+      "swimming"
+     ],
+     "1語",
+     "swim は m を重ねる。"
+    ],
+    [
+     "母はケーキを作っていました。",
+     "My mother (  ) a cake then.",
+     [
+      "was making"
+     ],
+     "2語",
+     "make は e をとって making。"
+    ],
+    [
+     "そのとき雨が降っていました。",
+     "It (  ) at that time.",
+     [
+      "was raining"
+     ],
+     "2語",
+     "天気の文の主語は It。"
+    ],
+    [
+     "私たちはそのとき話していませんでした。",
+     "We (  ) talking then.",
+     [
+      "weren't"
+     ],
+     "1語",
+     "1語なので were not を短くする。"
+    ]
+   ]
+  },
+  {
+   "t": "未来の文（will・be going to）",
+   "p": [
+    [
+     "will",
+     "will ＋ 動詞の原形。「〜だろう、〜します」。予想や、その場で決めたこと。",
+     "It will be sunny.",
+     "晴れるでしょう。"
+    ],
+    [
+     "be going to",
+     "be going to ＋ 動詞の原形。「〜するつもりだ」。前から決めている予定。",
+     "I'm going to visit Nara.",
+     "私は奈良を訪れるつもりです。"
+    ],
+    [
+     "疑問文・否定文",
+     "will は前に出す、will not（＝won't）。be going to は be動詞の文と同じ。",
+     "Will you come? / I'm not going to go.",
+     "来ますか。／行くつもりはありません。"
+    ]
+   ],
+   "c": [
+    [
+     "It will (  ) sunny tomorrow.",
+     "be",
+     "is",
+     "was",
+     "will のあとは原形。is の原形は be。"
+    ],
+    [
+     "I'm going (  ) visit Nara next week.",
+     "to",
+     "for",
+     "will",
+     "be going to ＋ 原形。"
+    ],
+    [
+     "She (  ) going to buy a new bike.",
+     "is",
+     "will",
+     "are",
+     "going to の前は be動詞。主語が She なので is。"
+    ],
+    [
+     "(  ) they play baseball tomorrow?",
+     "Will",
+     "Are",
+     "Did",
+     "動詞が原形で tomorrow があるので Will。"
+    ],
+    [
+     "He will (  ) back soon.",
+     "come",
+     "comes",
+     "came",
+     "will のあとは、主語が he でも原形。"
+    ],
+    [
+     "A: Are you going to study tonight?  B: Yes, I (  ).",
+     "am",
+     "will",
+     "do",
+     "Are you 〜? には Yes, I am. と答える。"
+    ],
+    [
+     "We (  ) go out tomorrow. We'll be busy.",
+     "won't",
+     "aren't",
+     "didn't",
+     "動詞が原形で未来の否定なので won't（will not）。"
+    ],
+    [
+     "A: The phone is ringing.  B: OK. I (  ) answer it.",
+     "will",
+     "am",
+     "did",
+     "その場で「私が出るよ」と決めたので will。"
+    ]
+   ],
+   "o": [
+    [
+     "あなたは明日、何をするつもりですか。",
+     [
+      "What",
+      "are",
+      "you",
+      "going",
+      "to do",
+      "tomorrow"
+     ],
+     "?"
+    ],
+    [
+     "私たちは明日テニスをするつもりはありません。",
+     [
+      "We",
+      "are",
+      "not",
+      "going",
+      "to play",
+      "tennis",
+      "tomorrow"
+     ],
+     "."
+    ],
+    [
+     "彼は来年15歳になります。",
+     [
+      "He",
+      "will",
+      "be",
+      "fifteen",
+      "next year"
+     ],
+     "."
+    ]
+   ],
+   "i": [
+    [
+     "私は明日、祖母を訪ねるつもりです。",
+     "I'm (  ) visit my grandmother tomorrow.",
+     [
+      "going to"
+     ],
+     "2語",
+     "I'm のあとなので going to。"
+    ],
+    [
+     "明日は雨が降るでしょう。",
+     "It (  ) tomorrow.",
+     [
+      "will rain"
+     ],
+     "2語",
+     "will ＋ 原形。"
+    ],
+    [
+     "彼女はパーティーに来ないでしょう。",
+     "She (  ) come to the party.",
+     [
+      "won't"
+     ],
+     "1語",
+     "will not を1語にすると won't。"
+    ],
+    [
+     "あなたは明日、早く起きるつもりですか。",
+     "(  ) you going to get up early tomorrow?",
+     [
+      "Are"
+     ],
+     "1語",
+     "going to があるので be動詞を前に出す。"
+    ]
+   ]
+  },
+  {
+   "t": "接続詞（when・if・that）",
+   "p": [
+    [
+     "when",
+     "「〜するとき」",
+     "When I got home, he was sleeping.",
+     "私が帰宅したとき、彼は眠っていました。"
+    ],
+    [
+     "if",
+     "「もし〜なら」。if や「〜するとき」の when のあとは、未来のことでも現在形。",
+     "If it is sunny tomorrow, we will play tennis.",
+     "明日晴れたら、テニスをします。"
+    ],
+    [
+     "that",
+     "「〜ということ」。think / know / hope などのあと。省略できる。",
+     "I think (that) he is kind.",
+     "私は彼が親切だと思います。"
+    ]
+   ],
+   "c": [
+    [
+     "(  ) I got home, my brother was sleeping.",
+     "When",
+     "If",
+     "That",
+     "「帰宅したとき」なので When。"
+    ],
+    [
+     "I think (  ) this book is interesting.",
+     "that",
+     "when",
+     "if",
+     "think that 〜 で「〜だと思う」。"
+    ],
+    [
+     "(  ) you are tired, you should go to bed.",
+     "If",
+     "That",
+     "But",
+     "「もし疲れているなら」なので If。"
+    ],
+    [
+     "If it (  ) sunny tomorrow, we will play tennis.",
+     "is",
+     "will be",
+     "was",
+     "if のあとは未来のことでも現在形。"
+    ],
+    [
+     "I know that he (  ) from Canada.",
+     "is",
+     "be",
+     "are",
+     "that のあとは、ふつうの文の形。主語が he なので is。"
+    ],
+    [
+     "Please call me (  ) you need help.",
+     "if",
+     "that",
+     "but",
+     "「もし助けが必要なら」なので if。"
+    ],
+    [
+     "I was reading a book (  ) he came to my house.",
+     "when",
+     "if",
+     "that",
+     "「彼が来たとき」なので when。"
+    ],
+    [
+     "I (  ) that you will like this song.",
+     "hope",
+     "want",
+     "look",
+     "hope that 〜 で「〜だといいと思う」。want that とは言わない。"
+    ]
+   ],
+   "o": [
+    [
+     "私は彼女が親切だと思います。",
+     [
+      "I",
+      "think",
+      "that",
+      "she",
+      "is",
+      "kind"
+     ],
+     "."
+    ],
+    [
+     "もし時間があれば、私を手伝ってください。",
+     [
+      "If",
+      "you",
+      "have",
+      "time,",
+      "please",
+      "help me"
+     ],
+     "."
+    ],
+    [
+     "私が電話したとき、彼は勉強していました。",
+     [
+      "When",
+      "I",
+      "called him,",
+      "he",
+      "was",
+      "studying"
+     ],
+     "."
+    ]
+   ],
+   "i": [
+    [
+     "子どものころ、私は大阪に住んでいました。",
+     "When I (  ) a child, I lived in Osaka.",
+     [
+      "was"
+     ],
+     "1語",
+     "過去のことなので was。"
+    ],
+    [
+     "もし明日雨が降ったら、家にいます。",
+     "If it (  ) tomorrow, I'll stay home.",
+     [
+      "rains"
+     ],
+     "1語",
+     "if のあとは現在形。主語が it なので s をつける。"
+    ],
+    [
+     "私は彼が正しいと知っています。",
+     "I know (  ) he is right.",
+     [
+      "that"
+     ],
+     "1語",
+     "know that 〜 で「〜ということを知っている」。"
+    ],
+    [
+     "ひまなときは、うちに来てください。",
+     "(  ) you are free, please come to my house.",
+     [
+      "When"
+     ],
+     "1語",
+     "「〜のときは」なので When。"
+    ]
+   ]
+  },
+  {
+   "t": "不定詞（to ＋ 動詞の原形）",
+   "p": [
+    [
+     "〜すること",
+     "want to 〜（〜したい）、like to 〜（〜するのが好き）",
+     "I want to be a doctor.",
+     "私は医者になりたいです。"
+    ],
+    [
+     "〜するために・〜して",
+     "目的や、気持ちの理由を表す。",
+     "I went there to read books. / I'm happy to see you.",
+     "本を読むために行きました。／会えてうれしいです。"
+    ],
+    [
+     "〜するための・〜するべき",
+     "前の名詞や something を説明する。",
+     "I have homework to do.",
+     "私にはするべき宿題があります。"
+    ]
+   ],
+   "c": [
+    [
+     "I want (  ) a doctor.",
+     "to be",
+     "be",
+     "being",
+     "want to ＋ 原形。be は「〜になる」。"
+    ],
+    [
+     "I went to the library (  ) books.",
+     "to read",
+     "read",
+     "reads",
+     "「読むために」と目的を表す。"
+    ],
+    [
+     "I have a lot of homework (  ).",
+     "to do",
+     "do",
+     "did",
+     "「するべき宿題」と homework を説明する。"
+    ],
+    [
+     "I'm happy (  ) you again.",
+     "to see",
+     "see",
+     "saw",
+     "「会えて」とうれしい理由を表す。"
+    ],
+    [
+     "She likes (  ) pictures.",
+     "to take",
+     "takes",
+     "take",
+     "like to 〜 で「〜するのが好き」。"
+    ],
+    [
+     "Do you want something (  )?",
+     "to drink",
+     "drink",
+     "drank",
+     "something to drink で「何か飲むもの」。"
+    ],
+    [
+     "My dream is (  ) around the world.",
+     "to travel",
+     "travels",
+     "traveled",
+     "「旅行すること」という意味にする。"
+    ],
+    [
+     "He gets up early (  ) breakfast.",
+     "to make",
+     "makes",
+     "make",
+     "「作るために」と目的を表す。"
+    ]
+   ],
+   "o": [
+    [
+     "彼は英語を勉強するためにカナダへ行きました。",
+     [
+      "He",
+      "went",
+      "to Canada",
+      "to study",
+      "English"
+     ],
+     "."
+    ],
+    [
+     "私には今日するべきことがたくさんあります。",
+     [
+      "I",
+      "have",
+      "many things",
+      "to do",
+      "today"
+     ],
+     "."
+    ],
+    [
+     "私の兄は先生になりたいと思っています。",
+     [
+      "My brother",
+      "wants",
+      "to be",
+      "a teacher"
+     ],
+     "."
+    ]
+   ],
+   "i": [
+    [
+     "私は速く走りたいです。",
+     "I (  ) fast.",
+     [
+      "want to run"
+     ],
+     "3語",
+     "want to ＋ 原形。"
+    ],
+    [
+     "彼女はお母さんを手伝うために帰宅しました。",
+     "She came home (  ) her mother.",
+     [
+      "to help"
+     ],
+     "2語",
+     "「〜するために」は to ＋ 原形。"
+    ],
+    [
+     "私はその知らせを聞いて悲しかったです。",
+     "I was sad (  ) the news.",
+     [
+      "to hear"
+     ],
+     "2語",
+     "「聞いて」と気持ちの理由を表す。"
+    ],
+    [
+     "私は何か食べるものがほしいです。",
+     "I want something (  ).",
+     [
+      "to eat"
+     ],
+     "2語",
+     "something to eat で「何か食べるもの」。"
+    ]
+   ]
+  },
+  {
+   "t": "動名詞（動詞の ing 形）",
+   "p": [
+    [
+     "〜すること",
+     "主語にも、動詞のあとにもなる。",
+     "Speaking English is fun.",
+     "英語を話すことは楽しいです。"
+    ],
+    [
+     "ing だけをとる動詞",
+     "enjoy（楽しむ）、finish（終える）、stop（やめる）",
+     "I enjoyed talking.",
+     "私は話して楽しみました。"
+    ],
+    [
+     "to だけをとる動詞",
+     "want、hope、decide（決める）。like や start はどちらもOK。",
+     "I hope to see you.",
+     "あなたに会いたいです。"
+    ],
+    [
+     "前置詞のあと",
+     "at / for / by などのあとは ing 形。",
+     "Thank you for helping me.",
+     "手伝ってくれてありがとう。"
+    ]
+   ],
+   "c": [
+    [
+     "I enjoyed (  ) with my friends.",
+     "talking",
+     "to talk",
+     "talk",
+     "enjoy のあとは ing 形。"
+    ],
+    [
+     "She finished (  ) her room.",
+     "cleaning",
+     "to clean",
+     "clean",
+     "finish のあとは ing 形。"
+    ],
+    [
+     "I hope (  ) you soon.",
+     "to see",
+     "seeing",
+     "see",
+     "hope のあとは to ＋ 原形。"
+    ],
+    [
+     "Ken is good at (  ).",
+     "swimming",
+     "to swim",
+     "swim",
+     "前置詞 at のあとは ing 形。"
+    ],
+    [
+     "(  ) English is fun.",
+     "Speaking",
+     "Speak",
+     "Speaks",
+     "「話すこと」が主語なので ing 形。"
+    ],
+    [
+     "Thank you for (  ) me.",
+     "helping",
+     "to help",
+     "help",
+     "前置詞 for のあとは ing 形。"
+    ],
+    [
+     "He decided (  ) the team.",
+     "to join",
+     "joining",
+     "join",
+     "decide のあとは to ＋ 原形。"
+    ],
+    [
+     "It stopped (  ), so we went out.",
+     "raining",
+     "to rain",
+     "rain",
+     "stop 〜ing で「〜するのをやめる」。雨がやんだ。"
+    ]
+   ],
+   "o": [
+    [
+     "早く起きることは大切です。",
+     [
+      "Getting",
+      "up",
+      "early",
+      "is",
+      "important"
+     ],
+     "."
+    ],
+    [
+     "私たちは歌を歌って楽しみました。",
+     [
+      "We",
+      "enjoyed",
+      "singing",
+      "songs"
+     ],
+     "."
+    ],
+    [
+     "彼女は絵をかくことが得意です。",
+     [
+      "She",
+      "is",
+      "good",
+      "at",
+      "drawing",
+      "pictures"
+     ],
+     "."
+    ]
+   ],
+   "i": [
+    [
+     "私は宿題をし終えました。",
+     "I (  ) my homework.",
+     [
+      "finished doing"
+     ],
+     "2語",
+     "finish のあとは ing 形。過去なので finished。"
+    ],
+    [
+     "私の趣味は本を読むことです。",
+     "My hobby is (  ) books.",
+     [
+      "reading"
+     ],
+     "1語",
+     "1語なので to read ではなく reading。"
+    ],
+    [
+     "私たちは助け合うことで、よりよい世界を作れます。",
+     "We can make a better world by (  ) each other.",
+     [
+      "helping"
+     ],
+     "1語",
+     "前置詞 by のあとは ing 形。長文プリントにも出た文。"
+    ],
+    [
+     "テレビを見るのをやめなさい。",
+     "Stop (  ) TV.",
+     [
+      "watching"
+     ],
+     "1語",
+     "stop 〜ing で「〜するのをやめる」。"
+    ]
+   ]
+  },
+  {
+   "t": "There is / are 〜",
+   "p": [
+    [
+     "形",
+     "「〜があります、います」。1つなら There is、2つ以上なら There are。過去は was / were。",
+     "There are two parks in my town.",
+     "私の町には公園が2つあります。"
+    ],
+    [
+     "疑問文と答え方",
+     "be動詞を前に出す。答えにも there を使う。",
+     "Is there a bank? — Yes, there is.",
+     "銀行はありますか。— はい、あります。"
+    ],
+    [
+     "否定文",
+     "not を入れる。no ＋ 名詞でも表せる。",
+     "There isn't a library. / There are no eggs.",
+     "図書館はありません。／卵は1つもありません。"
+    ]
+   ],
+   "c": [
+    [
+     "There (  ) a cat under the table.",
+     "is",
+     "are",
+     "has",
+     "a cat は1匹なので is。"
+    ],
+    [
+     "There (  ) two parks in my town.",
+     "are",
+     "is",
+     "have",
+     "two parks は複数なので are。"
+    ],
+    [
+     "(  ) there any museums in your city?",
+     "Are",
+     "Is",
+     "Do",
+     "museums は複数なので Are。"
+    ],
+    [
+     "There (  ) a big tree here ten years ago.",
+     "was",
+     "is",
+     "were",
+     "ten years ago があるので過去。a big tree は1つなので was。"
+    ],
+    [
+     "A: Is there a bank near here?  B: Yes, (  ) is.",
+     "there",
+     "it",
+     "that",
+     "Is there 〜? には Yes, there is. と答える。"
+    ],
+    [
+     "There are not (  ) students in the room.",
+     "any",
+     "no",
+     "a",
+     "not 〜 any で「1人も〜ない」。"
+    ],
+    [
+     "How many books (  ) there in your bag?",
+     "are",
+     "is",
+     "do",
+     "How many のあとは複数なので are。"
+    ],
+    [
+     "There is some (  ) in the glass.",
+     "water",
+     "waters",
+     "books",
+     "is なので、数えられない名詞の water。"
+    ]
+   ],
+   "o": [
+    [
+     "この近くに駅はありますか。",
+     [
+      "Is",
+      "there",
+      "a station",
+      "near",
+      "here"
+     ],
+     "?"
+    ],
+    [
+     "1年は12か月です。",
+     [
+      "There",
+      "are",
+      "twelve",
+      "months",
+      "in",
+      "a year"
+     ],
+     "."
+    ],
+    [
+     "冷蔵庫に卵は1つもありませんでした。",
+     [
+      "There",
+      "were",
+      "no",
+      "eggs",
+      "in",
+      "the fridge"
+     ],
+     "."
+    ]
+   ],
+   "i": [
+    [
+     "机の上にペンが3本あります。",
+     "(  ) three pens on the desk.",
+     [
+      "There are"
+     ],
+     "2語",
+     "three pens は複数。"
+    ],
+    [
+     "昨日、公園にたくさんの子どもがいました。",
+     "There (  ) many children in the park yesterday.",
+     [
+      "were"
+     ],
+     "1語",
+     "children は child の複数形。過去なので were。"
+    ],
+    [
+     "箱の中にりんごはいくつありますか。",
+     "How many apples (  ) in the box?",
+     [
+      "are there"
+     ],
+     "2語",
+     "How many ＋ 複数名詞のあとは are there。"
+    ],
+    [
+     "この町に図書館はありません。",
+     "There (  ) a library in this town.",
+     [
+      "isn't"
+     ],
+     "1語",
+     "is not を短くして isn't。"
+    ]
+   ]
+  }
+ ],
+ "LS": [
+  {
+   "s": [
+    [
+     "A",
+     "What were you doing at eight last night?"
+    ]
+   ],
+   "q": "",
+   "a": "I was doing my homework.",
+   "o": [
+    "I was doing my homework.",
+    "Yes, I was.",
+    "I will do my homework."
+   ],
+   "w": "What were you doing? には、していたことを I was 〜ing で答える。"
+  },
+  {
+   "s": [
+    [
+     "A",
+     "Is there a post office near here?"
+    ]
+   ],
+   "q": "",
+   "a": "Yes. It's next to the station.",
+   "o": [
+    "Yes. It's next to the station.",
+    "Yes, it is a station.",
+    "No, I don't have it."
+   ],
+   "w": "「この近くに郵便局はありますか」と聞いている。"
+  },
+  {
+   "s": [
+    [
+     "A",
+     "Are you going to go out tomorrow?"
+    ]
+   ],
+   "q": "",
+   "a": "No. I'm going to stay home.",
+   "o": [
+    "No. I'm going to stay home.",
+    "Yes, I went out.",
+    "No, I didn't."
+   ],
+   "w": "明日の予定を聞いているので、過去形の答えは合わない。"
+  },
+  {
+   "s": [
+    [
+     "A",
+     "Why did you go to the library?"
+    ]
+   ],
+   "q": "",
+   "a": "To study math.",
+   "o": [
+    "To study math.",
+    "By bus.",
+    "With my sister."
+   ],
+   "w": "Why には「〜するために」と目的を答えられる。"
+  },
+  {
+   "s": [
+    [
+     "A",
+     "Hi, Yuki. What did you do last Sunday?"
+    ],
+    [
+     "B",
+     "I went to the zoo with my family. How about you, Tom?"
+    ],
+    [
+     "A",
+     "I wanted to play soccer, but it was raining. So I stayed home and read books."
+    ]
+   ],
+   "q": "What did Tom do last Sunday?",
+   "a": "He read books at home.",
+   "o": [
+    "He read books at home.",
+    "He went to the zoo.",
+    "He played soccer."
+   ],
+   "w": "動物園に行ったのは Yuki。Tom は雨でサッカーができなかった。"
+  },
+  {
+   "s": [
+    [
+     "A",
+     "Mom, where is my bag?"
+    ],
+    [
+     "B",
+     "There was a bag under the table this morning."
+    ],
+    [
+     "A",
+     "I looked there, but I couldn't find it."
+    ],
+    [
+     "B",
+     "Oh, your sister put it by the door."
+    ]
+   ],
+   "q": "Where is the bag now?",
+   "a": "By the door.",
+   "o": [
+    "By the door.",
+    "Under the table.",
+    "On the table."
+   ],
+   "w": "テーブルの下にあったのは今朝。妹（姉）がドアのそばに置いた。"
+  },
+  {
+   "s": [
+    [
+     "A",
+     "Let's go to a movie on Saturday, Emi."
+    ],
+    [
+     "B",
+     "Sorry, I'm going to visit my grandmother on Saturday. How about Sunday?"
+    ],
+    [
+     "A",
+     "OK. Let's meet at ten in front of the station."
+    ],
+    [
+     "B",
+     "See you then."
+    ]
+   ],
+   "q": "When will they go to a movie?",
+   "a": "On Sunday.",
+   "o": [
+    "On Sunday.",
+    "On Saturday.",
+    "On Monday."
+   ],
+   "w": "土曜日は Emi が祖母を訪ねるので、日曜日になった。"
+  },
+  {
+   "s": [
+    [
+     "N",
+     "Hello, everyone. I'm Mike. I came to Japan from Australia last year."
+    ],
+    [
+     "N",
+     "When I was in Australia, I didn't like cooking. But now I enjoy cooking with my host mother every weekend."
+    ],
+    [
+     "N",
+     "Last Saturday, we made curry. My host father said that it was very good. I was happy to hear that."
+    ],
+    [
+     "N",
+     "Next month, I'm going to make pizza for my friends."
+    ]
+   ],
+   "q": "When did Mike come to Japan?",
+   "a": "Last year.",
+   "o": [
+    "Last year.",
+    "Last month.",
+    "Last Saturday."
+   ],
+   "w": "I came to Japan from Australia last year. と言っている。"
+  },
+  {
+   "s": [
+    [
+     "N",
+     "Hello, everyone. I'm Mike. I came to Japan from Australia last year."
+    ],
+    [
+     "N",
+     "When I was in Australia, I didn't like cooking. But now I enjoy cooking with my host mother every weekend."
+    ],
+    [
+     "N",
+     "Last Saturday, we made curry. My host father said that it was very good. I was happy to hear that."
+    ],
+    [
+     "N",
+     "Next month, I'm going to make pizza for my friends."
+    ]
+   ],
+   "q": "What did Mike make last Saturday?",
+   "a": "He made curry.",
+   "o": [
+    "He made curry.",
+    "He made pizza.",
+    "He made a cake."
+   ],
+   "w": "Last Saturday, we made curry. と言っている。"
+  },
+  {
+   "s": [
+    [
+     "N",
+     "Hello, everyone. I'm Mike. I came to Japan from Australia last year."
+    ],
+    [
+     "N",
+     "When I was in Australia, I didn't like cooking. But now I enjoy cooking with my host mother every weekend."
+    ],
+    [
+     "N",
+     "Last Saturday, we made curry. My host father said that it was very good. I was happy to hear that."
+    ],
+    [
+     "N",
+     "Next month, I'm going to make pizza for my friends."
+    ]
+   ],
+   "q": "What is Mike going to do next month?",
+   "a": "He is going to make pizza.",
+   "o": [
+    "He is going to make pizza.",
+    "He is going to go back to Australia.",
+    "He is going to visit his friends."
+   ],
+   "w": "Next month, I'm going to make pizza for my friends. と言っている。"
+  }
+ ],
+ "RD": [
+  {
+   "t": "A Small Library",
+   "s": "小さな図書館",
+   "x": [
+    [
+     "Yuta is a junior high school student. His town is small, and there is no library there. He likes reading, so he always went to the next town by bus to borrow books.",
+     "ユウタは中学生です。彼の町は小さく、図書館がありません。彼は読書が好きなので、いつも本を借りるためにバスでとなり町へ行っていました。"
+    ],
+    [
+     "One day last summer, Yuta was talking with his neighbor, Mrs. Mori. She was eighty years old. She said, “I want to read books too, but I can't go to the next town.” Yuta thought that he could do something for her.",
+     "昨年の夏のある日、ユウタは近所の森さんと話していました。彼女は80歳でした。彼女は「私も本を読みたいけれど、となり町へは行けないの」と言いました。ユウタは、彼女のために何かできると思いました。"
+    ],
+    [
+     "When Yuta got home, he had an idea. He talked to his friends about it. They had many old books at home. They collected eighty books and put them in a box in front of Yuta's house. He wrote on the box, “Please take a book and enjoy reading.”",
+     "家に帰ったとき、ユウタに考えがうかびました。彼はそれについて友達に話しました。友達の家には古い本がたくさんありました。彼らは80冊の本を集め、ユウタの家の前の箱に入れました。彼は箱に「本を取って、読書を楽しんでください」と書きました。"
+    ],
+    [
+     "Soon many people came to borrow books. Mrs. Mori came every week. She looked very happy. “Thank you for making this library,” she said.",
+     "すぐに多くの人が本を借りに来ました。森さんは毎週来ました。とてもうれしそうでした。「この図書館を作ってくれてありがとう」と彼女は言いました。"
+    ],
+    [
+     "Now there are more than three hundred books in the small library. Yuta is going to make another library near the station next spring. “If we work together, we can make our town better,” he says.",
+     "今、その小さな図書館には300冊より多くの本があります。ユウタは来年の春、駅の近くにもう1つ図書館を作るつもりです。「いっしょに取り組めば、町をよりよくできます」と彼は言います。"
+    ]
+   ],
+   "q": [
+    [
+     "Why did Yuta go to the next town by bus?",
+     "To borrow books.",
+     "To meet Mrs. Mori.",
+     "To buy a box.",
+     "1",
+     "to borrow books「本を借りるために」とある。"
+    ],
+    [
+     "Mrs. Mori が困っていたことは？",
+     "となり町へ行けず、本が読めないこと",
+     "家に古い本が多すぎること",
+     "バスが町に来ないこと",
+     "2",
+     "I want to read books too, but I can't go to the next town. と言っている。"
+    ],
+    [
+     "He talked to his friends about it. の it は何を指す？",
+     "ユウタが思いついた考え",
+     "となり町のバス",
+     "Mrs. Mori の家",
+     "3",
+     "直前の he had an idea の an idea を指す。"
+    ],
+    [
+     "How many books did Yuta and his friends collect at first?",
+     "Eighty.",
+     "Eighteen.",
+     "Three hundred.",
+     "3",
+     "最初は eighty books。300冊より多いのは今。"
+    ],
+    [
+     "本文の内容に合うものは？",
+     "ユウタは駅の近くにもう1つ図書館を作るつもりだ",
+     "友達は新しい本を買って集めた",
+     "Mrs. Mori は一度だけ本を借りに来た",
+     "5",
+     "is going to make another library near the station とある。本は古い本で、森さんは毎週来た。"
+    ]
+   ]
+  },
+  {
+   "t": "An E-mail from Hana",
+   "s": "ハナからのメール",
+   "x": [
+    [
+     "Hi Emma, How are you? Last week I went to Hokkaido with my family. It was my first trip to Hokkaido, so I was very excited.",
+     "こんにちは、エマ。元気ですか。先週、私は家族と北海道へ行きました。初めての北海道旅行だったので、とてもわくわくしました。"
+    ],
+    [
+     "On the first day, we went to a zoo. When we arrived, it was snowing. There were a lot of people there. They were waiting to see the penguins. The penguins walked slowly in the snow. They were very cute!",
+     "1日目は動物園へ行きました。着いたとき、雪が降っていました。たくさんの人がいました。その人たちはペンギンを見るために待っていました。ペンギンは雪の中をゆっくり歩きました。とてもかわいかったです！"
+    ],
+    [
+     "On the second day, I tried skiing. At first, I couldn't stand on the snow well. My father taught me for two hours. After that, I could ski a little. I was tired, but I enjoyed skiing very much.",
+     "2日目はスキーに挑戦しました。最初は、雪の上にうまく立てませんでした。父が2時間教えてくれました。そのあと、少しすべれるようになりました。疲れましたが、スキーをとても楽しみました。"
+    ],
+    [
+     "I took many pictures. I will show them to you when you come to Japan next month. What do you want to do in Japan? If you like hot springs, we can go to one near my house. Your friend, Hana",
+     "写真をたくさん撮りました。来月あなたが日本に来たとき、見せますね。日本で何がしたいですか。もし温泉が好きなら、私の家の近くの温泉に行けますよ。あなたの友達、ハナ"
+    ]
+   ],
+   "q": [
+    [
+     "ハナが北海道へ行ったのは何回目？",
+     "1回目",
+     "2回目",
+     "毎年行っている",
+     "1",
+     "my first trip to Hokkaido とある。"
+    ],
+    [
+     "How was the weather when they arrived at the zoo?",
+     "It was snowing.",
+     "It was sunny.",
+     "It was raining.",
+     "2",
+     "When we arrived, it was snowing. とある。"
+    ],
+    [
+     "Who taught skiing to Hana?",
+     "Her father did.",
+     "Emma did.",
+     "Her teacher did.",
+     "3",
+     "My father taught me for two hours. とある。"
+    ],
+    [
+     "I will show them to you の them は何を指す？",
+     "ハナが撮った写真",
+     "ペンギン",
+     "ハナの家族",
+     "4",
+     "前の文の many pictures を指す。"
+    ],
+    [
+     "When will Emma come to Japan?",
+     "Next month.",
+     "Next week.",
+     "Next year.",
+     "4",
+     "when you come to Japan next month とある。"
+    ]
+   ]
+  }
+ ],
+ "MO": [
+  {
+   "l": [
+    {
+     "s": [
+      [
+       "A",
+       "What are you going to do this weekend?"
+      ]
+     ],
+     "q": ""
+    },
+    {
+     "s": [
+      [
+       "A",
+       "Did you finish cleaning your room?"
+      ]
+     ],
+     "q": ""
+    },
+    {
+     "s": [
+      [
+       "A",
+       "Excuse me. Is there a park near here?"
+      ],
+      [
+       "B",
+       "Yes, there is. Go straight and turn left at the hospital. The park is next to a school."
+      ],
+      [
+       "A",
+       "Thank you."
+      ]
+     ],
+     "q": "What is next to the park?"
+    },
+    {
+     "s": [
+      [
+       "N",
+       "Hi, I'm Kana. I'm in the tennis club. Yesterday it was raining, so we couldn't play tennis outside."
+      ],
+      [
+       "N",
+       "We ran in the gym for thirty minutes. After that, our teacher talked about the next game."
+      ],
+      [
+       "N",
+       "We are going to have a game on January twentieth. I want to win, so I will practice hard."
+      ]
+     ],
+     "q": "What did Kana do yesterday?"
+    },
+    {
+     "s": [
+      [
+       "N",
+       "Hi, I'm Kana. I'm in the tennis club. Yesterday it was raining, so we couldn't play tennis outside."
+      ],
+      [
+       "N",
+       "We ran in the gym for thirty minutes. After that, our teacher talked about the next game."
+      ],
+      [
+       "N",
+       "We are going to have a game on January twentieth. I want to win, so I will practice hard."
+      ]
+     ],
+     "q": "When is the next game?"
+    }
+   ]
+  },
+  {
+   "l": [
+    {
+     "s": [
+      [
+       "A",
+       "What time did you go to bed last night?"
+      ]
+     ],
+     "q": ""
+    },
+    {
+     "s": [
+      [
+       "A",
+       "I'm hungry. Do you have anything to eat?"
+      ]
+     ],
+     "q": ""
+    },
+    {
+     "s": [
+      [
+       "A",
+       "Hi, Ryo. I called you at six yesterday, but you didn't answer."
+      ],
+      [
+       "B",
+       "Sorry, Lisa. I was walking my dog."
+      ],
+      [
+       "A",
+       "I see. I wanted to ask you about our homework."
+      ],
+      [
+       "B",
+       "OK. I'll help you after school."
+      ]
+     ],
+     "q": "What was Ryo doing at six yesterday?"
+    },
+    {
+     "s": [
+      [
+       "N",
+       "Good morning, everyone. Tomorrow we will go to the city museum. Please come to school by eight thirty."
+      ],
+      [
+       "N",
+       "We will go there by bus. There is a small restaurant in the museum, but it is closed tomorrow. So please bring your lunch."
+      ]
+     ],
+     "q": "How will they go to the museum?"
+    },
+    {
+     "s": [
+      [
+       "N",
+       "Good morning, everyone. Tomorrow we will go to the city museum. Please come to school by eight thirty."
+      ],
+      [
+       "N",
+       "We will go there by bus. There is a small restaurant in the museum, but it is closed tomorrow. So please bring your lunch."
+      ]
+     ],
+     "q": "What should the students bring?"
+    }
+   ]
+  }
+ ]
+};
+// UN: 文法単元（p 要点 / c 選択 / o 並べかえ / i 入力）  LS: リスニング  RD: 長文  MO: 模擬テストの放送
+const {UN,LS,RD,MO}=DATA,$=i=>document.getElementById(i),app=$('app'),KEY='grammar7';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let D={best:{}};try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY)))}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
+let S={tab:'g',u:null,r:null,slow:false,q:null};
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>(s||'').normalize('NFKC').replace(/[’‘`]/g,"'").replace(/\s+/g,' ').trim().replace(/[.?]$/,'').toLowerCase();
+const ICON='<svg class="i" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zm13-2v10a6 6 0 0 0 0-10z"/></svg>';
+let tm;const msg=t=>{$('msg').textContent=t;$('msg').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('msg').hidden=true,3500)};
+const play=(s,q)=>{if(!window.speechSynthesis)return msg('このブラウザは読み上げに対応していません');speechSynthesis.cancel();
+  const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]US/.test(v.lang));
+  for(const[w,t]of q?[...s,['Q','Question. '+q]]:s){const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=S.slow?.7:.9;u.pitch={A:1.25,B:.75}[w]||1;if(w==='B'&&vs[1])u.voice=vs[1];else if(vs[0])u.voice=vs[0];speechSynthesis.speak(u)}};
+const badge=id=>{const b=D.best[id];return`<span>${b==null?'まだ':b===1?'<b class="ok">一回で全問正解</b>':'最高 '+Math.round(b*100)+'%'}</span>`};
+const gap=t=>t.replace(/\(  \)/g,'（　　　）').replace('  B:','<br>B:');
+const slow=()=>`<button data-act="slow" aria-pressed="${S.slow}" class="${S.slow?'go':''}">ゆっくり</button><button data-act="stop">音を止める</button>`;
+
+const uq=u=>[...shuf(u.c).map(([q,a,b,c,w])=>({l:'（　）に入る語句は？',q:gap(q),en:1,oe:1,a,o:shuf([a,b,c]),w})),
+  ...shuf(u.o).map(([j,o,d])=>({l:'日本語に合うように並べよう',q:j,oe:1,ord:o,w:o.join(' ')+d})),
+  ...shuf(u.i).map(([j,e,a,n,w])=>({l:`${j}（${n}で入力）`,q:gap(e),en:1,inp:a,w:`答え：<b class="en">${a.join(' / ')}</b><br>${w}`}))];
+const make=k=>k[0]==='u'?uq(UN[k[1]]):k==='mix'?shuf(UN.flatMap(u=>shuf(uq(u)).slice(0,3))):k==='ls'?LS.map(x=>({l:x.q?'放送を聞いて、質問の答えを選ぼう':'放送を聞いて、次に続く答えを選ぼう',q:'',s:x.s,sq:x.q,oe:1,a:x.a,o:shuf(x.o),w:x.w}))
+  :RD[k[1]].q.map(([q,a,b,c,p,w])=>({l:'本文を読んで答えよう',q,en:1,oe:1,a,o:shuf([a,b,c]),w,p,r:+k[1]}));
+function begin(k){const q=make(k);S.q={k,q,n:q.length,miss:0,cur:null,ok:null,put:[],mix:null,v:''};nx();scrollTo(0,0)}
+function nx(){const z=S.q;Object.assign(z,{ok:null,cur:null,put:[],v:''});const c=z.q[0];if(c?.ord){do z.mix=shuf(c.ord.map((_,i)=>i));while(z.mix.every((x,i)=>x===i))}
+  if(!c){D.best[z.k]=Math.max(D.best[z.k]||0,(z.n-z.miss)/z.n);save()}draw()}
+const text=r=>`<div class="txt">${RD[r].x.map(([e,j])=>`<p class="en">${e}</p>${S.q?'':`<details><summary>和訳を見る</summary>${j}</details>`}`).join('')}</div>`;
+function quiz(){const z=S.q,c=z.q[0];
+  if(!c){app.innerHTML=`<div class="q"><h2>おわり！</h2><p><span class="sc">${z.n-z.miss}</span> / ${z.n} 問を一回で正解</p><div class="row"><button class="go" data-set="${z.k}">もう一度</button><button data-act="menu">一覧へもどる</button></div></div>`;return}
+  const d=z.ok!=null,left=z.q.length,e=c.oe?'en':'';let b='';
+  if(c.s)b+=`<div class="row"><button class="go play" data-act="ask">${ICON}放送を聞く</button>${slow()}</div>`;
+  if(c.ord)b+=`<div class="chips">${z.put.map((i,k)=>`<button class="en" data-off="${k}" ${d?'disabled':''}>${c.ord[i]}</button>`).join('')||'<span class="s">下から順に押そう。もう一度押すと外れます</span>'}</div><div class="chips f">${d?'':z.mix.filter(i=>!z.put.includes(i)).map(i=>`<button class="en" data-put="${i}">${c.ord[i]}</button>`).join('')}</div>${d?'':`<button class="go wide" data-act="chk" ${z.put.length<c.ord.length?'disabled':''}>答え合わせ</button>`}`;
+  else if(c.inp)b+=d?`<p style="margin-top:14px">きみの答え：<b class="en ${z.ok?'ok':'ng'}">${esc(z.v)}</b></p>`:`<form><input id="ans" value="${esc(z.v)}" aria-label="答え" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="go wide">答え合わせ</button></form>`;
+  else b+=`<div class="opt ${e}">${c.o.map((o,i)=>`<button data-o="${i}" ${d?'disabled':''} class="${d?(o===c.a?'r':i===z.cur?'x':''):''}">${o}</button>`).join('')}</div>`;
+  app.innerHTML=`<div class="q"><div class="row" style="justify-content:space-between;margin:0"><span class="s">残り ${left} 問</span><button data-act="menu">やめる</button></div><div class="bar"><i style="width:${(z.n-left)/z.n*100}%"></i></div>${c.r!=null?`<details open style="margin-bottom:14px"><summary>本文</summary>${text(c.r)}</details>`:''}<p class="s">${c.l}</p><p class="qt ${c.en?'en':''}">${c.q}</p>${b}
+  ${d?`<div class="why"><b class="${z.ok?'ok':'ng'}">${z.ok?'正解！':'ちがいます'}</b><p>${c.w}</p>${c.p?`<p class="s">根拠：第${c.p}段落</p>`:''}${c.s?`<p class="s" style="margin-top:8px">放送文</p><p class="en">${c.s.map(([w,t])=>(w==='N'?'':w+': ')+t).join('<br>')}${c.sq?'<br>Q: '+c.sq:''}</p>`:''}</div><button class="go wide" id="next" data-act="next">次へ</button>`:''}</div>`;
+  if(d)$('next').focus({preventScroll:!!c.s});else if(c.inp)$('ans').focus()}
+function done(ok){const z=S.q;z.ok=ok;if(!ok&&!z.q[0].m){z.q[0].m=1;z.miss++}draw()}
+function gram(){if(S.u==null){app.innerHTML=`<h2>文法7単元</h2><p class="s">1日1単元、15問ずつ。要点を読んでから問題へ進もう。</p><div class="menu">${UN.map((u,i)=>`<button data-u="${i}">${i+1}. ${u.t}${badge('u'+i)}</button>`).join('')}<button data-set="mix">まとめ（全単元から21問）${badge('mix')}</button></div>`;return}
+  const u=UN[S.u];app.innerHTML=`<button data-act="units">← 単元の一覧</button><h2 style="margin:14px 0 8px">${S.u+1}. ${u.t}</h2>${u.p.map(([h,t,e,j])=>`<div class="pt"><b>${h}</b><p>${t}</p><p class="en">${e}</p><p class="s">${j}</p></div>`).join('')}<button class="go wide" data-set="u${S.u}">問題を解く（15問）</button>`}
+function lis(){app.innerHTML=`<h2>リスニング</h2><p class="s">機械の音声です。本番のつもりで、まず2回だけ聞いて答えてみよう。放送文は答えたあとに出ます。</p><div class="menu"><button data-set="ls">応答・会話・スピーチ（10問）${badge('ls')}</button></div>`}
+function rd(){if(S.r==null){app.innerHTML=`<h2>初めて読む長文</h2><p class="s">先に問題を解いて、あとで和訳を確かめよう。</p><div class="menu">${RD.map((r,i)=>`<button data-r="${i}"><div><div class="en">${r.t}</div><div class="s">${r.s}</div></div>${badge('r'+i)}</button>`).join('')}</div>`;return}
+  app.innerHTML=`<button data-act="reads">← 長文の一覧</button><h2 class="en" style="margin:14px 0 8px">${RD[S.r].t}</h2><div class="row"><button class="go" data-set="r${S.r}">問題を解く（5問）</button><button data-act="rsay">読み上げる</button>${slow()}</div>${text(S.r)}`}
+function mock(){app.innerHTML=`<h2>模擬テストの放送</h2><p class="s">印刷した模擬テストの大問1で使います。番号ごとに2回ずつ聞こう。</p>${MO.map((m,i)=>`<h3 style="margin-top:20px">第${i+1}回</h3><div class="row">${[[0,'(1)'],[1,'(2)'],[2,'(3)'],[3,'(4)(5)']].map(([k,t])=>`<button class="go play" data-m="${i}-${k}">${ICON}${t}</button>`).join('')}</div>`).join('')}<div class="row">${slow()}</div>`}
+function draw(){$('nav').innerHTML=[['g','文法'],['l','聞く'],['r','読む'],['m','模試']].map(([k,t])=>`<button data-tab="${k}" aria-current="${S.tab===k}">${t}</button>`).join('');S.q?quiz():({g:gram,l:lis,r:rd,m:mock})[S.tab]()}
+const top=()=>{draw();scrollTo(0,0)},hush=()=>window.speechSynthesis?.cancel();
+const acts={stop:hush,slow(){S.slow=!S.slow;draw()},menu(){hush();S.q=null;S.u=null;S.r=null;top()},units(){S.u=null;top()},reads(){hush();S.r=null;top()},rsay(){play(RD[S.r].x.map(x=>['N',x[0]]))},
+  ask(){const c=S.q.q[0];play(c.s,c.sq)},next(){hush();const z=S.q,c=z.q.shift();if(!z.ok)z.q.push(c);nx();if(z.q[0]?.r==null)scrollTo(0,0)},chk(){const c=S.q.q[0];done(S.q.put.every((i,k)=>c.ord[i]===c.ord[k]))}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.tab){hush();S.tab=d.tab;S.q=S.u=S.r=null;top()}else if(d.u){S.u=+d.u;top()}else if(d.r){S.r=+d.r;top()}else if(d.set){hush();begin(d.set)}
+  else if(d.m){const[i,k]=d.m.split('-').map(Number),l=MO[i].l;play(k<3?l[k].s:[...l[3].s,['Q','Question 4. '+l[3].q],['Q','Question 5. '+l[4].q]],k<3?l[k].q:'')}
+  else if(d.o){S.q.cur=+d.o;done(S.q.q[0].o[d.o]===S.q.q[0].a)}
+  else if(d.put){S.q.put.push(+d.put);draw()}else if(d.off){S.q.put.splice(d.off,1);draw()}else if(d.act)acts[d.act]()});
+document.addEventListener('input',e=>{if(e.target.id==='ans')S.q.v=e.target.value});
+document.addEventListener('submit',e=>{e.preventDefault();if(!norm(S.q.v))return msg('答えを入力してね');done(S.q.q[0].inp.some(a=>norm(a)===norm(S.q.v)))});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);const boot=d=>{if(d?.tab)S={...S,...d};draw()};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>
