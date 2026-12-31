@@ -9,7 +9,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif}
 main{max-width:760px;margin:auto;padding:24px 16px 56px}h1{font-weight:900;font-size:clamp(32px,8vw,44px);line-height:1.1;margin:0}section{margin-top:30px}h2{font-weight:900;font-size:24px;line-height:1.3;margin:0}p{margin:0}
-.d{font-size:17px;font-weight:700;margin:2px 0 10px}.d b{font-size:44px;font-weight:900;line-height:1.1;padding:0 4px}
+.d{font-size:17px;font-weight:700;margin:2px 0 10px}.n{font-size:15px;color:var(--sub);margin:-4px 0 10px}.d b{font-size:44px;font-weight:900;line-height:1.1;padding:0 4px}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
 .g a{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:104px;padding:14px 16px;border-radius:10px;color:#fff;text-decoration:none;background:var(--c)}.g b{font-size:20px;line-height:1.3}.g span{font-size:15px}
 a:focus-visible{outline:3px solid #2f7de1;outline-offset:3px}.s{color:var(--sub);font-size:14px;margin-top:28px}
@@ -27,8 +27,11 @@ a:focus-visible{outline:3px solid #2f7de1;outline-offset:3px}.s{color:var(--sub)
 <a href="math.html" style="--c:#3b4f63"><b>数学 6単元</b><span id="ma"></span></a>
 <a href="kokugo.html" style="--c:#96205f"><b>国語 8単元</b><span id="ko"></span></a>
 <a href="science.html" style="--c:#b0430f"><b>理科 9単元</b><span id="sc"></span></a>
-<a href="social.html" style="--c:#5a378f"><b>社会 5単元</b><span id="so"></span></a>
-<a href="quest.html" style="--c:#24594a"><b>歴史の塔（RPG・ためし版）</b><span id="qu"></span></a></div></section>
+<a href="social.html" style="--c:#5a378f"><b>社会 5単元</b><span id="so"></span></a></div></section>
+<section><h2>冒険の塔</h2><p class="d" id="d3"></p><p class="n">上のアプリと同じ問題を、ゲームで解きます。レベルは3つの塔で共通です。</p><div class="g">
+<a href="quest_verbs.html" style="--c:#24594a"><b>不規則動詞の塔</b><span id="qv"></span></a>
+<a href="quest_science.html" style="--c:#24594a"><b>理科の塔</b><span id="qs"></span></a>
+<a href="quest.html" style="--c:#24594a"><b>歴史の塔</b><span id="qu"></span></a></div></section>
 <p class="s">進みぐあいは、この端末のこのブラウザに残っている記録です。</p>
 </main>
 <script>
@@ -53,7 +56,8 @@ $('ko').textContent=`${count('kokugo1',/^k\d/)} / 8単元に挑戦${weak('kokugo
 $('m4').textContent=`${count('math4',/^t\d/)} / 6単元に挑戦${weak('math4')}`;
 $('we').textContent=`${count('sci3',/^v\d$/)} / 5単元に挑戦${weak('sci3')}`;
 $('mu').textContent=`${count('music1',/^e\d/)} / 6単元に挑戦${weak('music1')}`;
-{const q=get('quest1');let x=q.xp||0,l=1;while(x>=30+15*(l-1)){x-=30+15*(l-1);l++}$('qu').textContent=q.xp?`Lv ${l}、${Object.keys(q.clear||{}).length} / 20階クリア`:'問題に答えて塔をのぼる'}
+{let x=get('quest1').xp||0,l=1;while(x>=30+15*(l-1)){x-=30+15*(l-1);l++}$('d3').innerHTML=`勇者 <b>Lv ${l}</b>`;
+for(const[i,k,n]of[['qv','quest_v',14],['qs','quest_s',47],['qu','quest1',20]])$(i).textContent=`${Object.keys(get(k).clear||{}).length} / ${n}階クリア`}
 $('so').textContent=`${count('social1',/^[gh]\d$/)} / 5単元に挑戦${weak('social1')}`;
 }
 </script></body></html>

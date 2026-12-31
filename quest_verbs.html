@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>不規則動詞の塔</title>
+<meta name="claude:search" content="英語の不規則動詞49語の過去形と過去分詞で敵をたおす、RPG風の学習ゲーム。選ぶ塔と、つづりを入力する塔がある。暗い緑の石の塔とドット絵の画面。irregular verbs RPG。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#12201b;--stone:#264036;--edge:#3f6455;--ink:#f6eed9;--sub:#b5c7bb;--red:#e2562d;--gold:#ffd166;--ok:#8be09b;--win:#0b1411}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 DotGothic16,"Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+main{max-width:640px;margin:auto;padding:14px 14px 48px}h1,h2,p{margin:0;font-weight:400}h1{font-size:30px;line-height:1.2}h2{font-size:22px;line-height:1.4}
+button{font:inherit;color:inherit;min-height:48px;padding:9px 14px;border:2px solid var(--edge);border-radius:6px;background:var(--stone);cursor:pointer}button:disabled{opacity:.4;cursor:default}
+.go{background:var(--red);border-color:#ffb39a;color:#fff;width:100%;font-size:19px}.win{background:var(--win);border:3px solid var(--ink);border-radius:8px;padding:12px 14px}
+a:focus-visible,button:focus-visible{outline:3px solid #7fc8ff;outline-offset:2px}.s{color:var(--sub);font-size:15px}.gold{color:var(--gold)}.ok{color:var(--ok)}.ng{color:#ff9d84}
+svg.hd{filter:hue-rotate(150deg) saturate(1.5)}svg.px{display:block;shape-rendering:crispEdges;height:100%;width:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.top a{color:var(--ink);text-decoration:none;border:2px solid var(--edge);border-radius:6px;padding:0 12px;min-height:44px;display:flex;align-items:center}
+.st{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 14px;align-items:center;margin-bottom:12px}.st b{font-weight:400;font-size:24px;color:var(--gold)}
+.bar{height:12px;background:#33443c;border:1px solid var(--edge);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);transition:width .5s}.bar.x i{background:var(--gold)}.st small{font-size:14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}.tabs button[aria-pressed=true]{background:var(--ink);color:#17241f;border-color:var(--ink)}
+.tower{margin-top:12px;background:#1b2f28;border:6px solid var(--edge);border-bottom-width:14px;border-radius:10px 10px 0 0;display:flex;flex-direction:column-reverse}
+.fl{display:grid;grid-template-columns:44px 1fr 62px;gap:10px;align-items:center;min-height:76px;padding:5px 12px;width:100%;border:0;border-radius:0;border-top:6px solid var(--edge);text-align:left;background:#0e1814;opacity:1!important}
+.fl:last-child{border-top:0}.fl.on{background:#4b3a1f}.fl.done{background:var(--stone)}.fl>span{height:52px;display:flex;justify-content:center}.fl .dk svg{filter:brightness(0) invert(.36)}.fl.done .en{opacity:.35}
+.arena{height:210px;display:flex;align-items:end;justify-content:center;position:relative;background:linear-gradient(#1b2f28 0 72%,#33544a 72%);border:3px solid var(--edge);border-radius:8px 8px 0 0;padding-bottom:16px}.arena .e{height:150px}.arena.b{height:246px}.arena.b .e{height:176px}
+.arena .nm{position:absolute;left:12px;top:8px;right:12px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}.nm .bar i{background:var(--red)}
+.hit .e{animation:h .4s steps(4)}@keyframes h{0%,60%{filter:brightness(4);transform:translateX(10px)}30%{transform:translateX(-10px)}}.ouch{animation:o .35s}@keyframes o{0%,60%{transform:translateX(-7px)}30%{transform:translateX(7px)}}
+.q{border-radius:0 0 8px 8px;margin-bottom:10px}.q p.t{font-size:20px;line-height:1.55}.op{display:grid;gap:8px}.op button{text-align:left;font-size:18px}.op .r{border-color:var(--ok);color:var(--ok);opacity:1}.op .x{border-color:#ff9d84;color:#ff9d84;opacity:1}
+.sk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.sk button{font-size:15px;padding:6px 8px}.msg{margin:10px 0}.nx{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center;margin:14px 0}.nx>span{height:90px;display:flex;justify-content:center}.nx svg{filter:brightness(0) invert(.42)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .go{grid-column:1/-1}.two input{display:block;width:100%;height:54px;margin-top:4px;font:22px Andika,"Comic Sans MS",sans-serif;color:var(--ink);background:var(--win);border:2px solid var(--ink);border-radius:6px;padding:4px 10px}.en{font:26px/1.4 Andika,"Comic Sans MS",sans-serif}
+.fig{background:#fff;border-radius:6px;padding:6px;max-width:340px;margin:0 auto 10px}.fig svg{display:block;width:100%;height:auto;font-family:"Hiragino Sans","Yu Gothic",sans-serif}sub{font-size:.7em;line-height:0}
+.lv{font-size:34px;color:var(--gold);text-align:center;line-height:1.3}
+</style>
+<main id="app"></main>
+<script>
+{
+const {Q,DG,SK,FIG,UF,KEY,NAME,SUB,DAYS}={
+"Q": {
+"v": [
+[
+"is（～がある、～がいる、～です）の、過去形 - 過去分詞は？",
+"was - been",
+"were - been",
+"was - be",
+"She has been busy since Monday.<br>彼女は月曜日からずっと忙しいです。",
+""
+],
+[
+"are（～がある、～がいる、～です）の、過去形 - 過去分詞は？",
+"were - been",
+"was - been",
+"were - be",
+"They have been friends for ten years.<br>彼らは10年間ずっと友達です。",
+""
+],
+[
+"become（～になる）の、過去形 - 過去分詞は？",
+"became - become",
+"became - became",
+"become - became",
+"He has become a good player.<br>彼は上手な選手になりました。",
+""
+],
+[
+"begin（始まる）の、過去形 - 過去分詞は？",
+"began - begun",
+"began - began",
+"begun - began",
+"The movie has already begun.<br>映画はもう始まっています。",
+""
+],
+[
+"break（壊す）の、過去形 - 過去分詞は？",
+"broke - broken",
+"broke - broke",
+"breaked - breaked",
+"This window was broken by the wind.<br>この窓は風で割られました。",
+""
+],
+[
+"bring（持ってくる）の、過去形 - 過去分詞は？",
+"brought - brought",
+"bought - bought",
+"brang - brung",
+"I have brought my lunch today.<br>私は今日、昼食を持ってきています。",
+""
+],
+[
+"build（建てる）の、過去形 - 過去分詞は？",
+"built - built",
+"builded - builded",
+"build - built",
+"This temple was built in 1950.<br>この寺は1950年に建てられました。",
+""
+],
+[
+"buy（買う）の、過去形 - 過去分詞は？",
+"bought - bought",
+"brought - brought",
+"buyed - buyed",
+"I have just bought a new bag.<br>私はちょうど新しいかばんを買ったところです。",
+""
+],
+[
+"catch（つかまえる）の、過去形 - 過去分詞は？",
+"caught - caught",
+"catched - catched",
+"cought - cought",
+"A big fish was caught here.<br>大きな魚がここでつかまえられました。",
+""
+],
+[
+"come（来る）の、過去形 - 過去分詞は？",
+"came - come",
+"came - came",
+"comed - comed",
+"Spring has come.<br>春が来ました。",
+""
+],
+[
+"cut（切る）の、過去形 - 過去分詞は？",
+"cut - cut",
+"cutted - cutted",
+"cut - cutten",
+"The cake was cut into eight pieces.<br>ケーキは8つに切られました。",
+""
+],
+[
+"do（～する、行う）の、過去形 - 過去分詞は？",
+"did - done",
+"did - did",
+"done - did",
+"I have already done my homework.<br>私はもう宿題をしました。",
+""
+],
+[
+"drink（飲む）の、過去形 - 過去分詞は？",
+"drank - drunk",
+"drank - drank",
+"drunk - drank",
+"I have never drunk coffee.<br>私はコーヒーを一度も飲んだことがありません。",
+""
+],
+[
+"eat（食べる）の、過去形 - 過去分詞は？",
+"ate - eaten",
+"ate - ate",
+"eated - eaten",
+"I have already eaten lunch.<br>私はもう昼食を食べました。",
+""
+],
+[
+"feel（感じる）の、過去形 - 過去分詞は？",
+"felt - felt",
+"feeled - feeled",
+"fell - fallen",
+"I have never felt so happy.<br>私はこんなに幸せに感じたことはありません。",
+""
+],
+[
+"find（見つける）の、過去形 - 過去分詞は？",
+"found - found",
+"finded - finded",
+"founded - founded",
+"The key was found under the desk.<br>かぎは机の下で見つけられました。",
+""
+],
+[
+"forget（忘れる）の、過去形 - 過去分詞は？",
+"forgot - forgot",
+"forgetted - forgetted",
+"forget - forgot",
+"forgotten も正しい英語だが、学校のプリントの答えは forgot。",
+""
+],
+[
+"get（手に入れる）の、過去形 - 過去分詞は？",
+"got - got",
+"getted - getted",
+"get - got",
+"gotten も使われるが、学校のプリントの答えは got。",
+""
+],
+[
+"give（与える）の、過去形 - 過去分詞は？",
+"gave - given",
+"gave - gave",
+"given - gave",
+"I was given this watch by my father.<br>私は父からこの腕時計をもらいました。",
+""
+],
+[
+"go（行く）の、過去形 - 過去分詞は？",
+"went - gone",
+"went - went",
+"gone - went",
+"He has gone to Canada.<br>彼はカナダへ行ってしまいました。",
+""
+],
+[
+"grow（成長する）の、過去形 - 過去分詞は？",
+"grew - grown",
+"grew - grew",
+"growed - grown",
+"My brother has grown tall.<br>私の弟は背が高くなりました。",
+""
+],
+[
+"have（持っている）の、過去形 - 過去分詞は？",
+"had - had",
+"haved - haved",
+"has - had",
+"I have had this bag for three years.<br>私はこのかばんを3年間持っています。",
+""
+],
+[
+"hear（聞こえる）の、過去形 - 過去分詞は？",
+"heard - heard",
+"heared - heared",
+"hard - hard",
+"I have heard this song before.<br>私は以前この歌を聞いたことがあります。",
+""
+],
+[
+"hold（持ちこたえる）の、過去形 - 過去分詞は？",
+"held - held",
+"holded - holded",
+"hold - held",
+"The festival is held every summer.<br>その祭りは毎年夏に開かれます。",
+""
+],
+[
+"keep（あずかる、～を続ける）の、過去形 - 過去分詞は？",
+"kept - kept",
+"keeped - keeped",
+"kept - keep",
+"I have kept a diary for two years.<br>私は2年間日記を続けています。",
+""
+],
+[
+"know（知る）の、過去形 - 過去分詞は？",
+"knew - known",
+"knew - knew",
+"knowed - known",
+"I have known him for five years.<br>私は彼を5年前から知っています。",
+""
+],
+[
+"leave（去る）の、過去形 - 過去分詞は？",
+"left - left",
+"leaved - leaved",
+"lived - lived",
+"The train has already left.<br>電車はもう出てしまいました。",
+""
+],
+[
+"make（作る）の、過去形 - 過去分詞は？",
+"made - made",
+"maked - maked",
+"made - maden",
+"This chair is made of wood.<br>このいすは木で作られています。",
+""
+],
+[
+"mean（意味する）の、過去形 - 過去分詞は？",
+"meant - meant",
+"meaned - meaned",
+"ment - ment",
+"This gift was meant for you.<br>このプレゼントはあなたのためのものでした。",
+""
+],
+[
+"meet（会う）の、過去形 - 過去分詞は？",
+"met - met",
+"meeted - meeted",
+"meet - met",
+"I have met her once.<br>私は彼女に一度会ったことがあります。",
+""
+],
+[
+"put（置く）の、過去形 - 過去分詞は？",
+"put - put",
+"putted - putted",
+"pat - put",
+"The books were put on the shelf.<br>本は棚に置かれました。",
+""
+],
+[
+"read（読む）の、過去形 - 過去分詞は？",
+"read - read",
+"readed - readed",
+"red - red",
+"つづりは同じで、過去形と過去分詞は「レッド」と読む。",
+""
+],
+[
+"run（走る）の、過去形 - 過去分詞は？",
+"ran - run",
+"ran - ran",
+"run - ran",
+"I have run five kilometers today.<br>私は今日5キロ走りました。",
+""
+],
+[
+"say（言う）の、過去形 - 過去分詞は？",
+"said - said",
+"sayed - sayed",
+"saw - seen",
+"She has said sorry to me.<br>彼女は私にごめんなさいと言ってくれました。",
+""
+],
+[
+"see（見る、見える）の、過去形 - 過去分詞は？",
+"saw - seen",
+"saw - saw",
+"seed - seen",
+"I have never seen snow.<br>私は雪を一度も見たことがありません。",
+""
+],
+[
+"sell（売る）の、過去形 - 過去分詞は？",
+"sold - sold",
+"selled - selled",
+"sold - sell",
+"Tickets are sold here.<br>チケットはここで売られています。",
+""
+],
+[
+"send（送る）の、過去形 - 過去分詞は？",
+"sent - sent",
+"sended - sended",
+"sent - send",
+"This letter was sent from Canada.<br>この手紙はカナダから送られました。",
+""
+],
+[
+"sing（歌う）の、過去形 - 過去分詞は？",
+"sang - sung",
+"sang - sang",
+"sung - sang",
+"This song is sung all over the world.<br>この歌は世界中で歌われています。",
+""
+],
+[
+"sit（座る）の、過去形 - 過去分詞は？",
+"sat - sat",
+"sitted - sitted",
+"sat - sit",
+"I have sat in this chair before.<br>私は以前このいすに座ったことがあります。",
+""
+],
+[
+"sleep（眠る）の、過去形 - 過去分詞は？",
+"slept - slept",
+"sleeped - sleeped",
+"slept - sleep",
+"The baby has slept for three hours.<br>赤ちゃんは3時間眠っています。",
+""
+],
+[
+"speak（話す）の、過去形 - 過去分詞は？",
+"spoke - spoken",
+"spoke - spoke",
+"spoken - spoke",
+"English is spoken in many countries.<br>英語は多くの国で話されています。",
+""
+],
+[
+"stand（立つ）の、過去形 - 過去分詞は？",
+"stood - stood",
+"standed - standed",
+"stood - stand",
+"This tree has stood here for 100 years.<br>この木はここに100年間立っています。",
+""
+],
+[
+"swim（泳ぐ）の、過去形 - 過去分詞は？",
+"swam - swum",
+"swam - swam",
+"swum - swam",
+"I have swum in this river before.<br>私は以前この川で泳いだことがあります。",
+""
+],
+[
+"take（取る、持っていく、連れて行く）の、過去形 - 過去分詞は？",
+"took - taken",
+"took - took",
+"taked - taken",
+"This picture was taken in Kyoto.<br>この写真は京都で撮られました。",
+""
+],
+[
+"teach（教える）の、過去形 - 過去分詞は？",
+"taught - taught",
+"teached - teached",
+"tought - tought",
+"She has taught English for ten years.<br>彼女は10年間英語を教えています。",
+""
+],
+[
+"tell（伝える）の、過去形 - 過去分詞は？",
+"told - told",
+"telled - telled",
+"talked - talked",
+"I was told the news by my mother.<br>私は母からその知らせを伝えられました。",
+""
+],
+[
+"think（考える、と思う）の、過去形 - 過去分詞は？",
+"thought - thought",
+"thinked - thinked",
+"taught - taught",
+"I have thought about it many times.<br>私はそれについて何度も考えたことがあります。",
+""
+],
+[
+"understand（理解する）の、過去形 - 過去分詞は？",
+"understood - understood",
+"understanded - understanded",
+"understood - understand",
+"I have finally understood this question.<br>私はやっとこの問題が分かりました。",
+""
+],
+[
+"wear（着る）の、過去形 - 過去分詞は？",
+"wore - worn",
+"wore - wore",
+"weared - weared",
+"I have never worn a kimono.<br>私は着物を一度も着たことがありません。",
+""
+],
+[
+"write（書く）の、過去形 - 過去分詞は？",
+"wrote - written",
+"wrote - wrote",
+"writed - written",
+"This book was written in 1990.<br>この本は1990年に書かれました。",
+""
+]
+],
+"w": [
+[
+"is（～がある、～がいる、～です）",
+[
+"was",
+"been"
+],
+"",
+"",
+"She has been busy since Monday.<br>彼女は月曜日からずっと忙しいです。",
+""
+],
+[
+"are（～がある、～がいる、～です）",
+[
+"were",
+"been"
+],
+"",
+"",
+"They have been friends for ten years.<br>彼らは10年間ずっと友達です。",
+""
+],
+[
+"become（～になる）",
+[
+"became",
+"become"
+],
+"",
+"",
+"He has become a good player.<br>彼は上手な選手になりました。",
+""
+],
+[
+"begin（始まる）",
+[
+"began",
+"begun"
+],
+"",
+"",
+"The movie has already begun.<br>映画はもう始まっています。",
+""
+],
+[
+"break（壊す）",
+[
+"broke",
+"broken"
+],
+"",
+"",
+"This window was broken by the wind.<br>この窓は風で割られました。",
+""
+],
+[
+"bring（持ってくる）",
+[
+"brought",
+"brought"
+],
+"",
+"",
+"I have brought my lunch today.<br>私は今日、昼食を持ってきています。",
+""
+],
+[
+"build（建てる）",
+[
+"built",
+"built"
+],
+"",
+"",
+"This temple was built in 1950.<br>この寺は1950年に建てられました。",
+""
+],
+[
+"buy（買う）",
+[
+"bought",
+"bought"
+],
+"",
+"",
+"I have just bought a new bag.<br>私はちょうど新しいかばんを買ったところです。",
+""
+],
+[
+"catch（つかまえる）",
+[
+"caught",
+"caught"
+],
+"",
+"",
+"A big fish was caught here.<br>大きな魚がここでつかまえられました。",
+""
+],
+[
+"come（来る）",
+[
+"came",
+"come"
+],
+"",
+"",
+"Spring has come.<br>春が来ました。",
+""
+],
+[
+"cut（切る）",
+[
+"cut",
+"cut"
+],
+"",
+"",
+"The cake was cut into eight pieces.<br>ケーキは8つに切られました。",
+""
+],
+[
+"do（～する、行う）",
+[
+"did",
+"done"
+],
+"",
+"",
+"I have already done my homework.<br>私はもう宿題をしました。",
+""
+],
+[
+"drink（飲む）",
+[
+"drank",
+"drunk"
+],
+"",
+"",
+"I have never drunk coffee.<br>私はコーヒーを一度も飲んだことがありません。",
+""
+],
+[
+"eat（食べる）",
+[
+"ate",
+"eaten"
+],
+"",
+"",
+"I have already eaten lunch.<br>私はもう昼食を食べました。",
+""
+],
+[
+"feel（感じる）",
+[
+"felt",
+"felt"
+],
+"",
+"",
+"I have never felt so happy.<br>私はこんなに幸せに感じたことはありません。",
+""
+],
+[
+"find（見つける）",
+[
+"found",
+"found"
+],
+"",
+"",
+"The key was found under the desk.<br>かぎは机の下で見つけられました。",
+""
+],
+[
+"forget（忘れる）",
+[
+"forgot",
+"forgot"
+],
+"",
+"",
+"forgotten も正しい英語だが、学校のプリントの答えは forgot。",
+""
+],
+[
+"get（手に入れる）",
+[
+"got",
+"got"
+],
+"",
+"",
+"gotten も使われるが、学校のプリントの答えは got。",
+""
+],
+[
+"give（与える）",
+[
+"gave",
+"given"
+],
+"",
+"",
+"I was given this watch by my father.<br>私は父からこの腕時計をもらいました。",
+""
+],
+[
+"go（行く）",
+[
+"went",
+"gone"
+],
+"",
+"",
+"He has gone to Canada.<br>彼はカナダへ行ってしまいました。",
+""
+],
+[
+"grow（成長する）",
+[
+"grew",
+"grown"
+],
+"",
+"",
+"My brother has grown tall.<br>私の弟は背が高くなりました。",
+""
+],
+[
+"have（持っている）",
+[
+"had",
+"had"
+],
+"",
+"",
+"I have had this bag for three years.<br>私はこのかばんを3年間持っています。",
+""
+],
+[
+"hear（聞こえる）",
+[
+"heard",
+"heard"
+],
+"",
+"",
+"I have heard this song before.<br>私は以前この歌を聞いたことがあります。",
+""
+],
+[
+"hold（持ちこたえる）",
+[
+"held",
+"held"
+],
+"",
+"",
+"The festival is held every summer.<br>その祭りは毎年夏に開かれます。",
+""
+],
+[
+"keep（あずかる、～を続ける）",
+[
+"kept",
+"kept"
+],
+"",
+"",
+"I have kept a diary for two years.<br>私は2年間日記を続けています。",
+""
+],
+[
+"know（知る）",
+[
+"knew",
+"known"
+],
+"",
+"",
+"I have known him for five years.<br>私は彼を5年前から知っています。",
+""
+],
+[
+"leave（去る）",
+[
+"left",
+"left"
+],
+"",
+"",
+"The train has already left.<br>電車はもう出てしまいました。",
+""
+],
+[
+"make（作る）",
+[
+"made",
+"made"
+],
+"",
+"",
+"This chair is made of wood.<br>このいすは木で作られています。",
+""
+],
+[
+"mean（意味する）",
+[
+"meant",
+"meant"
+],
+"",
+"",
+"This gift was meant for you.<br>このプレゼントはあなたのためのものでした。",
+""
+],
+[
+"meet（会う）",
+[
+"met",
+"met"
+],
+"",
+"",
+"I have met her once.<br>私は彼女に一度会ったことがあります。",
+""
+],
+[
+"put（置く）",
+[
+"put",
+"put"
+],
+"",
+"",
+"The books were put on the shelf.<br>本は棚に置かれました。",
+""
+],
+[
+"read（読む）",
+[
+"read",
+"read"
+],
+"",
+"",
+"つづりは同じで、過去形と過去分詞は「レッド」と読む。",
+""
+],
+[
+"run（走る）",
+[
+"ran",
+"run"
+],
+"",
+"",
+"I have run five kilometers today.<br>私は今日5キロ走りました。",
+""
+],
+[
+"say（言う）",
+[
+"said",
+"said"
+],
+"",
+"",
+"She has said sorry to me.<br>彼女は私にごめんなさいと言ってくれました。",
+""
+],
+[
+"see（見る、見える）",
+[
+"saw",
+"seen"
+],
+"",
+"",
+"I have never seen snow.<br>私は雪を一度も見たことがありません。",
+""
+],
+[
+"sell（売る）",
+[
+"sold",
+"sold"
+],
+"",
+"",
+"Tickets are sold here.<br>チケットはここで売られています。",
+""
+],
+[
+"send（送る）",
+[
+"sent",
+"sent"
+],
+"",
+"",
+"This letter was sent from Canada.<br>この手紙はカナダから送られました。",
+""
+],
+[
+"sing（歌う）",
+[
+"sang",
+"sung"
+],
+"",
+"",
+"This song is sung all over the world.<br>この歌は世界中で歌われています。",
+""
+],
+[
+"sit（座る）",
+[
+"sat",
+"sat"
+],
+"",
+"",
+"I have sat in this chair before.<br>私は以前このいすに座ったことがあります。",
+""
+],
+[
+"sleep（眠る）",
+[
+"slept",
+"slept"
+],
+"",
+"",
+"The baby has slept for three hours.<br>赤ちゃんは3時間眠っています。",
+""
+],
+[
+"speak（話す）",
+[
+"spoke",
+"spoken"
+],
+"",
+"",
+"English is spoken in many countries.<br>英語は多くの国で話されています。",
+""
+],
+[
+"stand（立つ）",
+[
+"stood",
+"stood"
+],
+"",
+"",
+"This tree has stood here for 100 years.<br>この木はここに100年間立っています。",
+""
+],
+[
+"swim（泳ぐ）",
+[
+"swam",
+"swum"
+],
+"",
+"",
+"I have swum in this river before.<br>私は以前この川で泳いだことがあります。",
+""
+],
+[
+"take（取る、持っていく、連れて行く）",
+[
+"took",
+"taken"
+],
+"",
+"",
+"This picture was taken in Kyoto.<br>この写真は京都で撮られました。",
+""
+],
+[
+"teach（教える）",
+[
+"taught",
+"taught"
+],
+"",
+"",
+"She has taught English for ten years.<br>彼女は10年間英語を教えています。",
+""
+],
+[
+"tell（伝える）",
+[
+"told",
+"told"
+],
+"",
+"",
+"I was told the news by my mother.<br>私は母からその知らせを伝えられました。",
+""
+],
+[
+"think（考える、と思う）",
+[
+"thought",
+"thought"
+],
+"",
+"",
+"I have thought about it many times.<br>私はそれについて何度も考えたことがあります。",
+""
+],
+[
+"understand（理解する）",
+[
+"understood",
+"understood"
+],
+"",
+"",
+"I have finally understood this question.<br>私はやっとこの問題が分かりました。",
+""
+],
+[
+"wear（着る）",
+[
+"wore",
+"worn"
+],
+"",
+"",
+"I have never worn a kimono.<br>私は着物を一度も着たことがありません。",
+""
+],
+[
+"write（書く）",
+[
+"wrote",
+"written"
+],
+"",
+"",
+"This book was written in 1990.<br>この本は1990年に書かれました。",
+""
+]
+]
+},
+"DG": [
+{
+"n": "えらぶ塔",
+"r": [
+[
+"かわらない動詞の階",
+"ものまねおばけ",
+20,
+[
+"v-10",
+"v-30",
+"v-31",
+"v-2",
+"v-9",
+"v-32"
+]
+],
+[
+"ought と t の階",
+"じしょ怪人",
+18,
+[
+"v-5",
+"v-7",
+"v-8",
+"v-44",
+"v-46",
+"v-6",
+"v-36",
+"v-26",
+"v-14"
+]
+],
+[
+"後ろ2つが同じ階",
+"えんぴつ兵",
+19,
+[
+"v-24",
+"v-39",
+"v-29",
+"v-28",
+"v-21",
+"v-22",
+"v-27",
+"v-33",
+"v-35"
+]
+],
+[
+"もっと同じ階",
+"ことばスライム",
+14,
+[
+"v-45",
+"v-15",
+"v-41",
+"v-47",
+"v-23",
+"v-38",
+"v-17",
+"v-16"
+]
+],
+[
+"3つとも違う階",
+"へんしんガエル",
+21,
+[
+"v-0",
+"v-1",
+"v-3",
+"v-12",
+"v-37",
+"v-42",
+"v-11",
+"v-19",
+"v-18"
+]
+],
+[
+"n で終わる階",
+"さまようよろい",
+9,
+[
+"v-4",
+"v-40",
+"v-13",
+"v-43",
+"v-48",
+"v-49",
+"v-34",
+"v-20",
+"v-25"
+]
+],
+[
+"最上階",
+"変化の竜",
+10,
+null
+]
+]
+},
+{
+"n": "書く塔",
+"b": 1,
+"r": [
+[
+"かわらない動詞の階",
+"強いものまねおばけ",
+20,
+[
+"w-10",
+"w-30",
+"w-31",
+"w-2",
+"w-9",
+"w-32"
+]
+],
+[
+"ought と t の階",
+"強いじしょ怪人",
+18,
+[
+"w-5",
+"w-7",
+"w-8",
+"w-44",
+"w-46",
+"w-6",
+"w-36",
+"w-26",
+"w-14"
+]
+],
+[
+"後ろ2つが同じ階",
+"強いえんぴつ兵",
+19,
+[
+"w-24",
+"w-39",
+"w-29",
+"w-28",
+"w-21",
+"w-22",
+"w-27",
+"w-33",
+"w-35"
+]
+],
+[
+"もっと同じ階",
+"強いことばスライム",
+14,
+[
+"w-45",
+"w-15",
+"w-41",
+"w-47",
+"w-23",
+"w-38",
+"w-17",
+"w-16"
+]
+],
+[
+"3つとも違う階",
+"強いへんしんガエル",
+21,
+[
+"w-0",
+"w-1",
+"w-3",
+"w-12",
+"w-37",
+"w-42",
+"w-11",
+"w-19",
+"w-18"
+]
+],
+[
+"n で終わる階",
+"強いさまようよろい",
+9,
+[
+"w-4",
+"w-40",
+"w-13",
+"w-43",
+"w-48",
+"w-49",
+"w-34",
+"w-20",
+"w-25"
+]
+],
+[
+"最上階",
+"真・変化の大おに",
+11,
+null
+]
+]
+}
+],
+"SK": {},
+"FIG": {},
+"UF": {},
+"KEY": "quest_v",
+"NAME": "不規則動詞の塔",
+"SUB": "「書く塔」は、学校のテストと同じ形",
+"DAYS": false
+};
+// Q: 問題（単元ごとに [問題,正解,誤,誤,解説,図]。w はつづり入力で正解が [過去形,過去分詞]。o1 などは並べかえ）
+// DG: 塔（r は [階,敵,絵,問題の番号]、from は開く条件、o は最後の並べかえ）  SK: 単元ごとの、苦手を記録する場所
+const C=[['#1a1410','#c9824a','#e9ae78','#8c4a22'],['#0c1f1a','#4fa07f','#8ed0b0','#ffd166'],['#2a2016','#9ab7d0','#a98a5a','#ffd166'],['#15181c','#8b97a3','#c3ced8','#ffd166'],['#1b1420','#7d6aa8','#e6cdb4','#ffd166'],['#2a1010','#d0463a','#f08a6a','#ffd166'],['#0d0f14','#4b5566','#8f9db3','#ff8a3d'],['#2b2008','#d9a93a','#f3d57c','#9a6d14'],['#17120f','#8e7a68','#cdb9a4','#ffd166'],['#12101a','#3c5aa8','#c94b3c','#ffd166'],['#08201c','#2f9e83','#a8ecd0','#ffd166'],['#210a0a','#c23a2c','#f0785a','#ffd166'],['#14202e','#3f7fc4','#f2c9a0','#e2562d'],['#14202e','#8fc7e8','#cfe9f7','#59c2a8'],['#1c1030','#9b6bd3','#cdb0f0','#e88fc0'],['#0e2410','#4fa24a','#a6dc7a','#ffd166'],['#1a2230','#8fa3bd','#dfe7f2','#6fb7ff'],['#17223a','#8fb4dd','#dfe7f2','#3f7fc4'],['#241208','#a8452f','#e0a060','#ffd166'],['#241a08','#e0a030','#f2d3a0','#f6c445'],['#1a1a30','#c8cbe8','#e8eaff','#8f93c8'],['#0e2410','#5fae3c','#d9efa8','#ffd166']];
+// ドット絵は左半分だけを書き、右は左右反転。1輪かく 2主 3明 4差し色 5白 6赤
+const SP=`
+....1111,...12222,...12333,..122222,..121122,..121122,..122211,...12222,.1112222,12212222,12212444,.1112222,...12222,...11111
+......11,.....121,....1122,..112333,..122222,.1244444,.1222222,.1255122,.1251122,.1222222,.1222666,12444444,12222222,11111111
+...11111,..155555,..153333,..155555,..151155,..151155,..155555,..155566,.1153333,1.155555,..153333,..155555,..115511,....11.1
+.1......,.11...11,.1211122,..122222,.1233322,.1255122,.1261122,.1222233,.1222222,.1211111,.1255151,..121111,..112222,....1111
+1.......,151..111,.1511222,..112222,11222222,12255122,.1261122,..122222,..123333,..133133,..133333,...13366,....1333,.....111
+.......1,......12,.....122,....1224,...12242,..122422,.1224222,12242222,11111111,....1555,....1511,....1555,.....166,......66
+......44,......41,.....111,...11222,..122333,.1223222,.1222222,.1255122,.1261122,.1222222,..122555,..122222,...11222,.....111
+....1111,..112222,.1224444,.1242222,12422222,12455122,12451122,12422111,12422155,12422111,.1242222,.1224444,..112222,....1111
+.111....,1331.111,13316666,.1166666,..122222,.1255122,.1251122,..122222,...12221,....1255,..114444,.1244442,.1222222,..111.11
+4.......,44...111,.4411222,..144222,.1222444,.1211111,.1255111,.1161111,..133333,.1122222,12214444,12212222,.1112442,...11.11
+4....1....,.4..121...,.41.122111,..11122222,..12223332,.122332222,.125552222,.125611222,.122222233,..12222221,..1222222.,.112151515,1221666666,1222151515,.112222222,...1111111
+.44.......,.544......,..544..111,...5411222,..11222222,.122211222,.125521122,.126511222,.122222211,..12221333,..12155222,..12151666,.111222222,1222133333,1222122222,.111111111
+....1111,...12222,..122222,..144444,...13333,...13133,...13333,....1333,..112222,.1322222,.1312244,..112222,...12211,...111..
+....1111,....1555,.....155,.....155,....1155,...15555,..155555,.1444444,.1445144,.1445144,.1444444,.1444466,..144444,...11111
+.....111,...11222,..122333,.1223222,.1222222,12255122,12251122,12222222,12222266,12242222,12222224,.1222222,..111111
+.......1,.....112,...11223,..122233,.1222233,.1255123,.1251123,.1222223,.1222266,..122223,...12223,....1123,......13,.......1
+....111.,...15551,.1155555,15555555,15551155,15551155,15555555,15555511,.1555555,..111111,...4..4.,..4..4..,...4..4.
+.....111,....1444,...14444,...11111,..155555,..155115,..155555,..155544,...15555,.1166666,.1555555,15555155,15555555,.1111111
+11111111,12222222,12333333,12355555,12351155,12351155,12355555,12355666,12355555,12333333,12222222,12244444,12555555,11111111
+.......1,......13,.....133,....1333,...13333,...14444,...14444,...14514,...14514,...14444,...14466,...14444,...16666,...11111
+....1111,..115555,.1555555,.1555555,15551155,15551155,15555555,15555511,15555511,15555555,15555555,15515551,1551.551,.11...11
+.111....,15551111,15152222,15552222,12222222,12222222,12211111,12266666,.1222222,..122333,.1223333,12223333,12213333,111.1111`.trim().split('\n').map(r=>r.split(','));
+const px=(i,h)=>{const g=SP[i],w=g[0].length*2,p=C[i];let s='';g.forEach((r,y)=>[...r,...[...r].reverse()].forEach((c,x)=>{if(c!=='.')s+=`<path d="M${x} ${y}h1.02v1.02h-1.02z" fill="${c==5?'#fff8e8':c==6?'#d93a2b':p[c-1]}"/>`}));return`<svg class="px${h?' hd':''}" viewBox="0 0 ${w} ${g.length}" aria-hidden="true">${s}</svg>`};
+const NF=d=>DG[d].r.length,open=d=>DG[d].from==null||!!D.clear[DG[d].from+'-'+(NF(DG[d].from)-1)],pool=d=>DG[d].r.flatMap(x=>x[3]||[]);
+const $=i=>document.getElementById(i),app=$('app'),get=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return{}}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const HERO=['xp','hp','bonus','day','snd'],pick=(o,f)=>Object.fromEntries(Object.entries(o).filter(([k])=>f===HERO.includes(k)));
+const D={xp:0,hp:20,bonus:0,day:'',snd:0,clear:{},m:{},d:0,b:null,...pick(get(KEY),false),...pick(get('quest1'),true)};
+const save=()=>{if(KEY==='quest1')put(KEY,D);else{put(KEY,pick(D,false));put('quest1',{...get('quest1'),...pick(D,true)})}};
+const typed=c=>c[0]==='w'&&!SK[c.split('-')[0]],un=c=>c.split('-')[0];
+// 不規則動詞の苦手は、不規則動詞アプリの記録 verbs49 と共通（2回続けて正しく書けたら消える）
+const isBad=c=>SK[un(c)]?!!(get(SK[un(c)]).bad||{})[c]:typed(c)&&!!(get('verbs49').st||{})[c.split('-')[1]]?.m;
+const note=(c,ok)=>{const k=SK[un(c)],i=c.split('-')[1];if(k){const s=get(k);s.bad=s.bad||{};if(ok)delete s.bad[c];else s.bad[c]=1;put(k,s)}
+  else if(typed(c)||!ok){const s=get('verbs49');s.st=s.st||{};const x=s.st[i]||{s:0,m:0};s.st[i]=ok?{s:x.s+1,m:x.s+1>1?0:x.m}:{s:0,m:1};put('verbs49',s)}};
+const norm=t=>(t||'').normalize('NFKC').trim().toLowerCase();
+const now=new Date(),ds=[now.getFullYear(),now.getMonth(),now.getDate()].join('-');if(D.day&&D.day!==ds)D.bonus=5;D.day=ds;save();
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const need=l=>30+15*(l-1),lvl=x=>{let l=1;while(x>=need(l)){x-=need(l);l++}return{l,x,n:need(l)}},max=()=>20+4*(lvl(D.xp).l-1);
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const qs=id=>{const[u,i]=id.split('-');return Q[u][i]};
+let ac;const beep=(...f)=>{if(!D.snd)return;try{ac=ac||new AudioContext();f.forEach((h,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='square';o.frequency.value=h;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.13)})}catch{}};
+let V='home',W=null;
+const stat=()=>{const v=lvl(D.xp);return`<div class="win st"><b>Lv ${v.l}</b><div><small>HP ${D.hp} / ${max()}</small><div class="bar"><i style="width:${D.hp/max()*100}%"></i></div></div><div><small>次のLvまで ${v.n-v.x}</small><div class="bar x"><i style="width:${v.x/v.n*100}%"></i></div></div></div>`};
+const top=()=>`<div class="top"><a href="index.html">← メニュー</a><button data-a="snd" aria-pressed="${!!D.snd}">音 ${D.snd?'あり':'なし'}</button></div>`;
+const late=()=>{const h=new Date().getHours();return h>=22||h<5};
+const at=d=>{const i=DG[d].r.findIndex((_,i)=>!D.clear[d+'-'+i]);return i<0?NF(d):i};
+const weak=()=>Object.keys(Q).filter(u=>u[0]!=='o'&&u!=='v').flatMap(u=>Q[u].map((_,i)=>u+'-'+i)).filter(isBad);
+
+function home(){const g=DG[D.d],n=at(D.d),left=Math.round((new Date(2027,0,8)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5),w=weak().length,b=D.b;
+  app.innerHTML=`${top()}<h1>${NAME}</h1><p class="s" style="margin:4px 0 12px">${DAYS&&left>0?`本当のラスボス「実力テスト」まで あと${left}日`:SUB}</p>${stat()}
+  ${D.bonus?`<p class="gold" style="margin-bottom:10px">よく休んだ！ 次の${D.bonus}問は経験値2倍</p>`:''}${late()?'<p class="gold" style="margin-bottom:10px">もう夜おそい。つづきは残っているので、今日は宿屋で休もう。</p>':''}
+  ${b?`<button class="go" data-a="cont">つづきから：${b.name}と戦う（残り${b.q.length}問）</button>`:!open(D.d)?`<p class="win gold">${DG[g.from].n}のボスをたおすと、扉が開く。強い敵がいる。</p>`:n<NF(D.d)?`<button class="go" data-r="${n}">${n+1}階へ：${n===NF(D.d)-1?'ボスに いどむ':g.r[n][0]}</button>`:`<p class="win gold">${g.n}を制覇した！ ボスには何度でもいどめる。</p>`}
+  <button data-a="train" style="width:100%;margin-top:8px" ${Object.keys(D.m).length||w?'':'disabled'}>修行の間${w?`（まだたおせていない問題 ${w}）経験値3倍`:'（覚えた問題の復習）'}</button>
+  <div class="tabs">${DG.map((x,i)=>`<button data-d="${i}" aria-pressed="${D.d===i}">${x.n} ${open(i)?at(i)+'/'+NF(i):'（とじている）'}</button>`).join('')}</div>
+  <div class="tower">${g.r.map((r,i)=>`<button class="fl ${i<n?'done':i===n&&open(D.d)?'on':''}" data-r="${i}" ${i>n||!open(D.d)?'disabled':''}><span>${i===n&&open(D.d)?px(12):''}</span><div>${i+1}階 ${r[0]}<br><span class="s">${i<n?r[1]+' クリア':i===n&&open(D.d)?r[1]+'がいる':'？？？'}</span></div><span class="en ${i>n||!open(D.d)?'dk':''}">${px(r[2],g.b)}</span></button>`).join('')}</div>`}
+
+function begin(name,sp,ids,key,boss){D.b={name,sp,key,boss,q:ids,n:ids.length,h:1+(lvl(D.xp).l/5|0),k:1+(lvl(D.xp).l/6|0),g:0,miss:[],hd:/^(強い|真・)/.test(name)?1:0};load();save();V='fight';draw()}
+function load(){const b=D.b,c=b.q[0];b.ans=null;b.cut=null;b.put=[];b.v=['',''];b.op=!c||typed(c)?[]:c[0]==='o'?shuf(Q[c].map((_,i)=>i)):shuf(qs(c).slice(1,4))}
+function room(i){const[f,n,s,l]=DG[D.d].r[i],o=DG[D.d].o;
+  if(l)return begin(n,s,shuf(l),D.d+'-'+i,0);
+  const ids=shuf(pool(D.d)).sort((a,b)=>isBad(b)-isBad(a)||(D.m[a]||0)-(D.m[b]||0)).slice(0,10);begin(n,s,o?[...shuf(ids),o]:shuf(ids),D.d+'-'+i,1)}
+function train(){const w=shuf(weak()),r=shuf(Object.keys(D.m).filter(k=>k[0]!=='v'&&qs(k)&&!w.includes(k))).sort((a,b)=>D.m[a]-D.m[b]);begin('かげぼうし',2+(Math.random()*7|0),[...w,...r].slice(0,8),'',0)}
+
+function fight(){const b=D.b,c=b.q[0],a=b.ans,l=lvl(D.xp).l,ord=c[0]==='o',ty=typed(c),q=ord?null:qs(c);let o;const ansT=ty?q[1].join(' - '):q?.[1],f=q&&(q[5]||(/図の/.test(q[0])?UF[un(c)]:''));
+  if(ord)o=`<div class="op">${b.put.map((i,k)=>`<button class="${a?(a.ok?'r':''):''}" data-off="${k}" ${a?'disabled':''}>${k+1}. ${Q[c][i][0]}</button>`).join('')}${b.op.filter(i=>!b.put.includes(i)).map(i=>`<button data-put="${i}">　 ${Q[c][i][0]}</button>`).join('')}${a?'':`<button class="go" data-a="ord" ${b.put.length<Q[c].length?'disabled':''}>とどめの一撃！</button>`}</div>`;
+  else if(ty)o=a?`<div class="win two">${[0,1].map(k=>`<div><small>${['過去形','過去分詞'][k]}</small><p class="${a.v[k]?'ok':'ng'} en">${q[1][k]}</p>${a.v[k]?'':`<s class="s">${esc(b.v[k])||'空らん'}</s>`}</div>`).join('')}</div>`:`<form id="f" class="two">${[0,1].map(k=>`<label>${['過去形','過去分詞'][k]}<input id="i${k}" value="${esc(b.v[k])}" placeholder="${b.cut!=null?q[1][k][0]+'…':''}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label>`).join('')}<button class="go">こうげき！</button></form>`;
+  else o=`<div class="op">${b.op.map((t,i)=>`<button data-o="${i}" class="${a?(t===q[1]?'r':i===a.i?'x':''):''}" ${a||b.cut===i?'disabled':''}>${t}</button>`).join('')}</div>`;
+  app.innerHTML=`${top()}${stat()}<div class="arena ${b.boss?'b':''} ${a?.ok?'hit':''}"><div class="nm"><span>${b.name}</span><div class="bar"><i style="width:${(b.q.length-(a?.ok?1:0))/b.n*100}%"></i></div></div><div class="e">${px(b.sp,b.hd)}</div></div>
+  <div class="win q ${a&&!a.ok?'ouch':''}">${f?`<div class="fig">${FIG[f]}</div>`:''}<p class="t">${ord?'最後の問題！ 古い順に押そう。':q[0]}</p>${a?`<div class="msg" role="status"><p class="${a.ok?'ok':'ng'}">${a.t}</p>${a.ok?'':`<p>答え：<b>${ord?Q[c].map(x=>x[1]+' '+x[0]).join('<br>'):ansT}</b></p>`}${!ord&&q[4]?`<p class="s">${q[4]}</p>`:''}</div><button class="go" id="nx" data-a="next">${D.hp<=0?'いったん退却':'つぎへ'}</button>`:''}</div>${o}
+  ${a?'':`<div class="sk"><button data-a="heal" ${l<2||!b.h||D.hp>=max()?'disabled':''}>${l<2?'Lv2で「回復」を習得':`回復（あと${b.h}回）`}</button><button data-a="cut" ${l<4||!b.k||ord||b.cut!=null?'disabled':''}>${l<4?'Lv4で「見破る」を習得':`見破る：${ty?'頭文字を見る':'1つ消す'}（あと${b.k}回）`}</button></div><button data-a="home" style="width:100%;margin-top:8px">セーブして塔の外へ</button>`}`;
+  $(a?'nx':'i0')?.focus({preventScroll:true})}
+function hit(ok,i){const b=D.b,c=b.q[0],ord=c[0]==='o',l=lvl(D.xp).l;let t;
+  if(ok){const w=!ord&&isBad(c),again=b.miss.includes(c),m=D.m[c]||0;let x=ord?40:again?5:w?30:m>1?3:m?8:b.hd?20:10;
+    if(D.bonus&&!ord){x*=2;D.bonus--}D.xp+=x;b.g+=x;t=`${w&&!again?'会心の一撃！ 苦手をたおした！':'命中！'} ${(8+l*3)*(w&&!again?2:1)}のダメージ。経験値 +${x}`;
+    if(!ord&&!again){D.m[c]=m+1;note(c,true)}
+    const l2=lvl(D.xp).l;if(l2>l){D.hp=max();t+=`<br><span class="gold">レベルアップ！ Lv ${l2} になった。HPが全回復した。${l2===2?'「回復」を覚えた！':l2===4?'「見破る」を覚えた！':''}</span>`;beep(523,659,784,1047)}else beep(660,880)}
+  else{const h=(b.boss?7:4+D.d%2)+(b.hd?3:0);D.hp=Math.max(0,D.hp-h);t=`${b.name}の反撃！ ${h}のダメージを受けた。`;if(!b.miss.includes(c))b.miss.push(c);if(!ord)note(c,false);beep(180,120)}
+  b.ans={ok,i,t,v:typed(c)?[0,1].map(k=>norm(b.v[k])===qs(c)[1][k]):null};save();draw()}
+function next(){const b=D.b,c=b.q.shift();if(!b.ans.ok)b.q.splice(Math.min(b.q[b.q.length-1]?.[0]==='o'?b.q.length-1:b.q.length,3),0,c);
+  if(D.hp<=0){D.hp=max();load();save();V='lose';return draw()}
+  if(!b.q.length){const first=b.key&&!D.clear[b.key],l=lvl(D.xp).l;if(first){D.clear[b.key]=1;D.xp+=b.boss?60:20;b.g+=b.boss?60:20}
+    const up=lvl(D.xp).l>l;D.hp=up?max():Math.min(max(),D.hp+(max()/2|0));W={...b,up};D.b=null;V='won';beep(523,659,784)}else load();save();draw()}
+function won(){const v=lvl(D.xp),n=at(D.d),g=DG[D.d],r=g.r[n];
+  app.innerHTML=`${top()}${stat()}<div class="win"><h2>${W.name}を たおした！</h2><p class="gold">経験値 合計 +${W.g}</p>${W.up?`<p class="lv">レベルアップ！ Lv ${v.l}</p>`:''}<p>${W.miss.length?`てこずった問題：${W.miss.length}問。修行の間でたおすと経験値3倍。`:'一度も間違えずに勝った！'}</p></div>
+  ${W.key&&r?`<div class="nx"><span>${px(r[2],g.b)}</span><p>${n+1}階の扉が少し開いている……<br>${n===NF(D.d)-1?'<span class="ng">ボスの気配がする！</span>':'何かがこちらを見ている。'}</p></div><p style="text-align:center;margin-bottom:10px">あと <span class="gold">${v.n-v.x}</span> で Lv ${v.l+1}</p>${late()?'':`<button class="go" data-r="${n}">${n+1}階へ進む</button>`}`:W.key&&W.boss?`<p class="win gold" style="margin-top:12px">${g.n}を制覇した！ ${!DG.some(x=>x.from===D.d)?'ここで覚えたことは、もうきみの力になっている。':`どこかで、${DG.find(x=>x.from===D.d).n}の扉が開く音がした……`}</p>${!DG.some(x=>x.from===D.d)?'':`<button class="go" style="margin-top:10px" data-d="${DG.findIndex(x=>x.from===D.d)}">裏塔を見に行く</button>`}`:''}
+  <button data-a="home" style="width:100%;margin-top:8px">${late()?'もう夜おそい。宿屋で休む':'セーブして休む'}</button><p class="s" style="margin-top:8px">日をあけて来ると、最初の5問は経験値2倍になる。</p>`}
+function lose(){app.innerHTML=`${top()}${stat()}<div class="win"><h2>いったん退却した</h2><p>休んでHPが全回復した。${D.b.name}へのダメージと経験値は、そのまま残っている。</p></div><button class="go" style="margin-top:12px" data-a="cont">もう一度いどむ（残り${D.b.q.length}問）</button><button data-a="home" style="width:100%;margin-top:8px">セーブして塔の外へ</button>`}
+function draw(){({home,fight,won,lose})[V]()}
+const A={snd(){D.snd=D.snd?0:1;save();draw();beep(660)},cont(){V='fight';draw()},train,home(){V='home';draw()},next,heal(){D.b.h--;D.hp=Math.min(max(),D.hp+(max()*.6|0));beep(440,660);save();draw()},cut(){const b=D.b,q=qs(b.q[0]);b.k--;b.cut=typed(b.q[0])?1:shuf([0,1,2].filter(i=>b.op[i]!==q[1]))[0];save();draw()},ord(){hit(D.b.put.every((x,k)=>x===k))}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,v0=V;
+  if(d.a){const v=V,q=D.b?.q[0];A[d.a]();if(d.a!=='snd'&&(v!==V||q!==D.b?.q[0]))scrollTo(0,0)}
+  else if(d.d){D.d=+d.d;V='home';save();draw();if(v0!=='home')scrollTo(0,0)}else if(d.r){room(+d.r);scrollTo(0,0)}
+  else if(d.o)hit(D.b.op[d.o]===qs(D.b.q[0])[1],+d.o);else if(d.put){D.b.put.push(+d.put);save();draw()}else if(d.off){D.b.put.splice(d.off,1);save();draw()}});
+document.addEventListener('input',e=>{if(/^i[01]$/.test(e.target.id))D.b.v[e.target.id[1]]=e.target.value});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.id==='i0'){e.preventDefault();$('i1').focus()}});
+document.addEventListener('submit',e=>{e.preventDefault();const b=D.b;hit([0,1].every(k=>norm(b.v[k])===qs(b.q[0])[1][k]))});
+if(D.b&&D.b.q.some(c=>c[0]!=='o'&&!qs(c)))D.b=null;
+if(D.b?.ans&&D.hp<=0)next();else draw();
+}
+</script></body></html>
