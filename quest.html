@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>歴史の塔</title>
+<meta name="claude:search" content="歴史の問題に答えて敵をたおし、塔をのぼるRPG風の学習ゲーム。古代と室町時代の一問一答45問、レベルアップ、技、ボス戦がある。暗い緑の石の塔とドット絵の画面。history quiz RPG。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#12201b;--stone:#264036;--edge:#3f6455;--ink:#f6eed9;--sub:#b5c7bb;--red:#e2562d;--gold:#ffd166;--ok:#8be09b;--win:#0b1411}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 DotGothic16,"Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+main{max-width:640px;margin:auto;padding:14px 14px 48px}h1,h2,p{margin:0;font-weight:400}h1{font-size:30px;line-height:1.2}h2{font-size:22px;line-height:1.4}
+button{font:inherit;color:inherit;min-height:48px;padding:9px 14px;border:2px solid var(--edge);border-radius:6px;background:var(--stone);cursor:pointer}button:disabled{opacity:.4;cursor:default}
+.go{background:var(--red);border-color:#ffb39a;color:#fff;width:100%;font-size:19px}.win{background:var(--win);border:3px solid var(--ink);border-radius:8px;padding:12px 14px}
+a:focus-visible,button:focus-visible{outline:3px solid #7fc8ff;outline-offset:2px}.s{color:var(--sub);font-size:15px}.gold{color:var(--gold)}.ok{color:var(--ok)}.ng{color:#ff9d84}
+svg.px{display:block;shape-rendering:crispEdges;height:100%;width:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.top a{color:var(--ink);text-decoration:none;border:2px solid var(--edge);border-radius:6px;padding:0 12px;min-height:44px;display:flex;align-items:center}
+.st{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 14px;align-items:center;margin-bottom:12px}.st b{font-weight:400;font-size:24px;color:var(--gold)}
+.bar{height:12px;background:#33443c;border:1px solid var(--edge);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);transition:width .5s}.bar.x i{background:var(--gold)}.st small{font-size:14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}.tabs button[aria-pressed=true]{background:var(--ink);color:#17241f;border-color:var(--ink)}
+.tower{margin-top:12px;background:#1b2f28;border:6px solid var(--edge);border-bottom-width:14px;border-radius:10px 10px 0 0;display:flex;flex-direction:column-reverse}
+.fl{display:grid;grid-template-columns:44px 1fr 62px;gap:10px;align-items:center;min-height:76px;padding:5px 12px;width:100%;border:0;border-radius:0;border-top:6px solid var(--edge);text-align:left;background:#0e1814;opacity:1!important}
+.fl:last-child{border-top:0}.fl.on{background:#4b3a1f}.fl.done{background:var(--stone)}.fl>span{height:52px;display:flex;justify-content:center}.fl .dk svg{filter:brightness(0) invert(.36)}.fl.done .en{opacity:.35}
+.arena{height:210px;display:flex;align-items:end;justify-content:center;position:relative;background:linear-gradient(#1b2f28 0 72%,#33544a 72%);border:3px solid var(--edge);border-radius:8px 8px 0 0;padding-bottom:16px}.arena .e{height:150px}.arena.b{height:246px}.arena.b .e{height:176px}
+.arena .nm{position:absolute;left:12px;top:8px;right:12px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}.nm .bar i{background:var(--red)}
+.hit .e{animation:h .4s steps(4)}@keyframes h{0%,60%{filter:brightness(4);transform:translateX(10px)}30%{transform:translateX(-10px)}}.ouch{animation:o .35s}@keyframes o{0%,60%{transform:translateX(-7px)}30%{transform:translateX(7px)}}
+.q{border-radius:0 0 8px 8px;margin-bottom:10px}.q p.t{font-size:20px;line-height:1.55}.op{display:grid;gap:8px}.op button{text-align:left;font-size:18px}.op .r{border-color:var(--ok);color:var(--ok);opacity:1}.op .x{border-color:#ff9d84;color:#ff9d84;opacity:1}
+.sk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.sk button{font-size:15px;padding:6px 8px}.msg{margin:10px 0}.nx{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center;margin:14px 0}.nx>span{height:90px;display:flex;justify-content:center}.nx svg{filter:brightness(0) invert(.42)}
+.lv{font-size:34px;color:var(--gold);text-align:center;line-height:1.3}
+</style>
+<main id="app"></main>
+<script>
+{
+const Q={
+"h1": [
+[
+"3世紀に中国の魏に使いを送った、邪馬台国の女王はだれか。",
+"卑弥呼",
+"推古天皇",
+"紫式部",
+"教科書では1つ前の節の内容。"
+],
+[
+"4〜7世紀ごろ、朝鮮半島や中国から日本に移り住み、すぐれた技術や文化を伝えた人々を何というか。",
+"渡来人",
+"防人",
+"倭寇",
+""
+],
+[
+"聖徳太子らが定めた、家がらにとらわれず、才能や功績のある人を役人に取り立てる制度は何か。",
+"冠位十二階",
+"班田収授法",
+"大宝律令",
+""
+],
+[
+"聖徳太子らが、役人の心構えを示すために定めたものは何か。",
+"十七条の憲法",
+"冠位十二階",
+"御成敗式目",
+""
+],
+[
+"607年に、遣隋使として隋に送られた人物はだれか。",
+"小野妹子",
+"鑑真",
+"菅原道真",
+""
+],
+[
+"645年に、中大兄皇子と中臣鎌足らが蘇我氏をたおして始めた政治の改革を何というか。",
+"大化の改新",
+"建武の新政",
+"壬申の乱",
+""
+],
+[
+"663年に、百済を助けようとした日本が、唐と新羅の連合軍に敗れた戦いを何というか。",
+"白村江の戦い",
+"壬申の乱",
+"応仁の乱",
+""
+],
+[
+"672年に、天智天皇のあとつぎをめぐって起こった戦いを何というか。",
+"壬申の乱",
+"白村江の戦い",
+"承久の乱",
+"勝った大海人皇子が天武天皇になった。"
+],
+[
+"701年に、唐の法律にならってつくられた律令を何というか。",
+"大宝律令",
+"御成敗式目",
+"十七条の憲法",
+""
+],
+[
+"710年に、唐の長安にならって奈良につくられた都を何というか。",
+"平城京",
+"平安京",
+"藤原京",
+""
+],
+[
+"戸籍にもとづいて、6歳以上の男女に口分田をあたえる制度を何というか。",
+"班田収授法",
+"墾田永年私財法",
+"冠位十二階",
+""
+],
+[
+"律令制の税のうち、収穫した稲の約3%を納めるものを何というか。",
+"租",
+"調",
+"庸",
+""
+],
+[
+"743年に出された、新しく開墾した土地の私有を認める法令を何というか。",
+"墾田永年私財法",
+"班田収授法",
+"徳政令",
+"のちの荘園につながる。"
+],
+[
+"仏教の力で国を守ろうとして、東大寺に大仏をつくらせた天皇はだれか。",
+"聖武天皇",
+"桓武天皇",
+"推古天皇",
+""
+],
+[
+"何度も渡航に失敗しながら来日し、唐招提寺を開いた唐の僧はだれか。",
+"鑑真",
+"空海",
+"最澄",
+""
+],
+[
+"聖武天皇のころに栄えた、国際色豊かな文化を何というか。",
+"天平文化",
+"飛鳥文化",
+"国風文化",
+"正倉院の宝物など。"
+],
+[
+"794年に、京都に平安京をつくって都を移した天皇はだれか。",
+"桓武天皇",
+"聖武天皇",
+"天武天皇",
+""
+],
+[
+"藤原氏が、天皇が幼いときは摂政、成長すると関白になって行った政治を何というか。",
+"摂関政治",
+"院政",
+"執権政治",
+""
+],
+[
+"894年に、遣唐使の停止を訴えた人物はだれか。",
+"菅原道真",
+"小野妹子",
+"藤原道長",
+""
+],
+[
+"かな文字を使って「源氏物語」を書いたのはだれか。",
+"紫式部",
+"清少納言",
+"紀貫之",
+"清少納言は「枕草子」。"
+]
+],
+"h2": [
+[
+"13世紀に、フビライ・ハンの軍が2度にわたって九州北部に攻めてきたできごとを何というか。",
+"モンゴルの襲来（元寇）",
+"応仁の乱",
+"白村江の戦い",
+""
+],
+[
+"元からの国書を無視し、元軍との戦いに対応した執権はだれか。",
+"北条時宗",
+"北条泰時",
+"北条政子",
+""
+],
+[
+"1297年に、御家人の借金を帳消しにするために出された法令を何というか。",
+"徳政令（永仁の徳政令）",
+"御成敗式目",
+"墾田永年私財法",
+""
+],
+[
+"鎌倉幕府がほろびたあとに始まった、天皇中心の新しい政治を何というか。",
+"建武の新政",
+"大化の改新",
+"摂関政治",
+"武士の不満が高まり、2年ほどでくずれた。"
+],
+[
+"1338年に征夷大将軍となり、京都に幕府を開いた人物はだれか。",
+"足利尊氏",
+"足利義満",
+"源頼朝",
+""
+],
+[
+"京都の北朝と吉野の南朝が対立した、約60年間の時代を何というか。",
+"南北朝時代",
+"戦国時代",
+"鎌倉時代",
+""
+],
+[
+"1392年に南北朝を統一した、室町幕府の3代将軍はだれか。",
+"足利義満",
+"足利尊氏",
+"足利義政",
+""
+],
+[
+"室町幕府で、将軍を補佐した役職を何というか。",
+"管領",
+"執権",
+"関白",
+"執権は鎌倉幕府の役職。"
+],
+[
+"船をおそったり、大陸の沿岸をあらして品物をうばったりした集団を何というか。",
+"倭寇",
+"防人",
+"馬借",
+""
+],
+[
+"日明貿易で、正式な貿易船が持った証明書を何というか。",
+"勘合",
+"木簡",
+"朱印状",
+"倭寇と区別するため。勘合貿易ともいう。"
+],
+[
+"室町幕府が明と始めた、朝貢の形をとった貿易を何というか。",
+"日明貿易（勘合貿易）",
+"南蛮貿易",
+"朱印船貿易",
+"日本は刀や銅、硫黄などを輸出し、銅銭や生糸、絹織物などを輸入した。"
+],
+[
+"15世紀初めに、尚氏が沖縄島を統一し、首里を都として建てた国を何というか。",
+"琉球王国",
+"高麗",
+"渤海",
+""
+],
+[
+"14世紀末に、李成桂が高麗をほろぼして建てた国を何というか。",
+"朝鮮国",
+"新羅",
+"百済",
+"ハングルがつくられた。"
+],
+[
+"蝦夷地（北海道）で、狩りや漁、交易をしていた民族を何というか。",
+"アイヌ民族（アイヌの人々）",
+"渡来人",
+"華人",
+"15世紀半ばに、首長コシャマインを中心に和人と戦った。"
+],
+[
+"農村で、有力な農民を中心につくられた自治組織を何というか。",
+"惣（惣村）",
+"座",
+"株仲間",
+"座は、商工業者の同業者の団体。"
+],
+[
+"1467年に始まり、戦国時代のきっかけとなった京都の戦乱を何というか。",
+"応仁の乱",
+"壬申の乱",
+"承久の乱",
+"8代将軍義政のあとつぎ問題などが原因。"
+],
+[
+"身分の下の者が、実力で上の者をたおす風潮を何というか。",
+"下剋上",
+"徳政",
+"摂関政治",
+""
+],
+[
+"観阿弥・世阿弥が大成した芸能を何というか。",
+"能",
+"歌舞伎",
+"人形浄瑠璃",
+""
+],
+[
+"足利義政が、京都の東山に建てた建物を何というか。",
+"銀閣",
+"金閣",
+"平等院鳳凰堂",
+""
+],
+[
+"日本の水墨画を大成した人物はだれか。",
+"雪舟",
+"世阿弥",
+"運慶",
+""
+],
+[
+"モンゴルの襲来のうち、1274年の1度目の戦いを何というか。",
+"文永の役",
+"弘安の役",
+"応仁の乱",
+"2度目は1281年の弘安の役。海岸に築いた石の防壁などで上陸を防いだ。"
+],
+[
+"鎌倉幕府をたおし、建武の新政を行った天皇はだれか。",
+"後醍醐天皇",
+"後鳥羽上皇",
+"桓武天皇",
+"のちに吉野（奈良県）にのがれ、南朝を開いた。"
+],
+[
+"領地を広げ、国内の武士を家来にして力を持つようになった守護を何というか。",
+"守護大名",
+"地頭",
+"御家人",
+""
+],
+[
+"室町幕府が、保護するかわりに税を取った、お金の貸し付けなどを行う業者は何か。",
+"土倉、酒屋",
+"惣、座",
+"馬借、問",
+""
+],
+[
+"琉球王国が栄えた、日本、中国、朝鮮、東南アジアの産物をやりとりする貿易を何というか。",
+"中継貿易",
+"朱印船貿易",
+"南蛮貿易",
+""
+]
+],
+"o1": [
+[
+"冠位十二階が定められる",
+"603年"
+],
+[
+"大化の改新が始まる",
+"645年"
+],
+[
+"大宝律令がつくられる",
+"701年"
+],
+[
+"都が平城京に移る",
+"710年"
+],
+[
+"墾田永年私財法が出される",
+"743年"
+],
+[
+"都が平安京に移る",
+"794年"
+]
+],
+"o2": [
+[
+"元軍が初めて日本に攻めてくる（文永の役）",
+"1274年"
+],
+[
+"鎌倉幕府がほろびる",
+"1333年"
+],
+[
+"足利尊氏が征夷大将軍になる",
+"1338年"
+],
+[
+"南北朝が統一される",
+"1392年"
+],
+[
+"琉球王国が成立する",
+"1429年"
+],
+[
+"応仁の乱が始まる",
+"1467年"
+]
+]
+};
+// Q: {h1:[[問題,正解,誤,誤,解説]...], h2:[...], o1/o2:[[できごと,年]...]}
+const C=[['#1a1410','#c9824a','#e9ae78','#8c4a22'],['#0c1f1a','#4fa07f','#8ed0b0','#ffd166'],['#2a2016','#9ab7d0','#a98a5a','#ffd166'],['#15181c','#8b97a3','#c3ced8','#ffd166'],['#1b1420','#7d6aa8','#e6cdb4','#ffd166'],['#2a1010','#d0463a','#f08a6a','#ffd166'],['#0d0f14','#4b5566','#8f9db3','#ff8a3d'],['#2b2008','#d9a93a','#f3d57c','#9a6d14'],['#17120f','#8e7a68','#cdb9a4','#ffd166'],['#12101a','#3c5aa8','#c94b3c','#ffd166'],['#08201c','#2f9e83','#a8ecd0','#ffd166'],['#210a0a','#c23a2c','#f0785a','#ffd166'],['#14202e','#3f7fc4','#f2c9a0','#e2562d']];
+// ドット絵は左半分だけを書き、右は左右反転。1輪かく 2主 3明 4差し色 5白 6赤
+const SP=`
+....1111,...12222,...12333,..122222,..121122,..121122,..122211,...12222,.1112222,12212222,12212444,.1112222,...12222,...11111
+......11,.....121,....1122,..112333,..122222,.1244444,.1222222,.1255122,.1251122,.1222222,.1222666,12444444,12222222,11111111
+...11111,..155555,..153333,..155555,..151155,..151155,..155555,..155566,.1153333,1.155555,..153333,..155555,..115511,....11.1
+.1......,.11...11,.1211122,..122222,.1233322,.1255122,.1261122,.1222233,.1222222,.1211111,.1255151,..121111,..112222,....1111
+1.......,151..111,.1511222,..112222,11222222,12255122,.1261122,..122222,..123333,..133133,..133333,...13366,....1333,.....111
+.......1,......12,.....122,....1224,...12242,..122422,.1224222,12242222,11111111,....1555,....1511,....1555,.....166,......66
+......44,......41,.....111,...11222,..122333,.1223222,.1222222,.1255122,.1261122,.1222222,..122555,..122222,...11222,.....111
+....1111,..112222,.1224444,.1242222,12422222,12455122,12451122,12422111,12422155,12422111,.1242222,.1224444,..112222,....1111
+.111....,1331.111,13316666,.1166666,..122222,.1255122,.1251122,..122222,...12221,....1255,..114444,.1244442,.1222222,..111.11
+4.......,44...111,.4411222,..144222,.1222444,.1211111,.1255111,.1161111,..133333,.1122222,12214444,12212222,.1112442,...11.11
+4....1....,.4..121...,.41.122111,..11122222,..12223332,.122332222,.125552222,.125611222,.122222233,..12222221,..1222222.,.112151515,1221666666,1222151515,.112222222,...1111111
+.44.......,.544......,..544..111,...5411222,..11222222,.122211222,.125521122,.126511222,.122222211,..12221333,..12155222,..12151666,.111222222,1222133333,1222122222,.111111111
+....1111,...12222,..122222,..144444,...13333,...13133,...13333,....1333,..112222,.1322222,.1312244,..112222,...12211,...111..`.trim().split('\n').map(r=>r.split(','));
+const px=(i)=>{const g=SP[i],w=g[0].length*2,p=C[i];let s='';g.forEach((r,y)=>[...r,...[...r].reverse()].forEach((c,x)=>{if(c!=='.')s+=`<path d="M${x} ${y}h1.02v1.02h-1.02z" fill="${c==5?'#fff8e8':c==6?'#d93a2b':p[c-1]}"/>`}));return`<svg class="px" viewBox="0 0 ${w} ${g.length}" aria-hidden="true">${s}</svg>`};
+const DG=[{n:'古代の塔',u:'h1',r:[['邪馬台国の階','はにわ兵',0,[0,1,2,3]],['改新の階','なりひびく銅鐸',1,[4,5,6,7]],['律令の階','木簡おばけ',2,[8,9,10,11]],['奈良の階','ほえる鬼がわら',3,[12,13,14,15]],['平安の階','牛車のあやかし',4,[16,17,18,19]],['最上階','時をくう竜',10,null]]},
+{n:'室町の塔',u:'h2',r:[['蒙古襲来の階','からかさ小僧',5,[0,1,20,2,3]],['幕府の階','てつはう玉',6,[21,4,5,6,7]],['守護大名の階','ころがる永楽銭',7,[22,23,8,9,10]],['海の道の階','大ねずみの船長',8,[11,24,12,13,14]],['戦乱の階','さまようよろい',9,[15,16,17,18,19]],['最上階','応仁の赤おに',11,null]]}];
+const $=i=>document.getElementById(i),app=$('app'),get=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return{}}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const D=Object.assign({xp:0,hp:20,clear:{},m:{},d:0,b:null,bonus:0,day:'',snd:0},get('quest1'));
+const save=()=>put('quest1',D),bad=()=>get('social1').bad||{},setBad=(id,on)=>{const s=get('social1');s.bad=s.bad||{};if(on)s.bad[id]=1;else delete s.bad[id];put('social1',s)};
+const now=new Date(),ds=[now.getFullYear(),now.getMonth(),now.getDate()].join('-');if(D.day&&D.day!==ds)D.bonus=5;D.day=ds;save();
+const need=l=>30+15*(l-1),lvl=x=>{let l=1;while(x>=need(l)){x-=need(l);l++}return{l,x,n:need(l)}},max=()=>20+4*(lvl(D.xp).l-1);
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const qs=id=>{const[u,i]=id.split('-');return Q[u][i]};
+let ac;const beep=(...f)=>{if(!D.snd)return;try{ac=ac||new AudioContext();f.forEach((h,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='square';o.frequency.value=h;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.13)})}catch{}};
+let V='home',W=null;
+const stat=()=>{const v=lvl(D.xp);return`<div class="win st"><b>Lv ${v.l}</b><div><small>HP ${D.hp} / ${max()}</small><div class="bar"><i style="width:${D.hp/max()*100}%"></i></div></div><div><small>次のLvまで ${v.n-v.x}</small><div class="bar x"><i style="width:${v.x/v.n*100}%"></i></div></div></div>`};
+const top=()=>`<div class="top"><a href="index.html">← メニュー</a><button data-a="snd" aria-pressed="${!!D.snd}">音 ${D.snd?'あり':'なし'}</button></div>`;
+const late=()=>{const h=new Date().getHours();return h>=22||h<5};
+const at=d=>{const i=DG[d].r.findIndex((_,i)=>!D.clear[d+'-'+i]);return i<0?6:i};
+const weak=()=>Object.keys(bad()).filter(k=>/^h[12]-/.test(k)&&qs(k));
+
+function home(){const g=DG[D.d],n=at(D.d),left=Math.round((new Date(2027,0,8)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5),w=weak().length,b=D.b;
+  app.innerHTML=`${top()}<h1>歴史の塔</h1><p class="s" style="margin:4px 0 12px">${left>0?`本当のラスボス「実力テスト」まで あと${left}日`:'問題に答えて、塔をのぼろう'}</p>${stat()}
+  ${D.bonus?`<p class="gold" style="margin-bottom:10px">よく休んだ！ 次の${D.bonus}問は経験値2倍</p>`:''}${late()?'<p class="gold" style="margin-bottom:10px">もう夜おそい。つづきは残っているので、今日は宿屋で休もう。</p>':''}
+  ${b?`<button class="go" data-a="cont">つづきから：${b.name}と戦う（残り${b.q.length}問）</button>`:n<6?`<button class="go" data-r="${n}">${n+1}階へ：${n===5?'ボスに いどむ':g.r[n][0]}</button>`:`<p class="win gold">${g.n}を制覇した！ ボスには何度でもいどめる。</p>`}
+  <button data-a="train" style="width:100%;margin-top:8px" ${Object.keys(D.m).length||w?'':'disabled'}>修行の間${w?`（まだたおせていない問題 ${w}）経験値3倍`:'（覚えた問題の復習）'}</button>
+  <div class="tabs">${DG.map((x,i)=>`<button data-d="${i}" aria-pressed="${D.d===i}">${x.n} ${Math.min(at(i),6)}/6</button>`).join('')}</div>
+  <div class="tower">${g.r.map((r,i)=>`<button class="fl ${i<n?'done':i===n?'on':''}" data-r="${i}" ${i>n?'disabled':''}><span>${i===n?px(12):''}</span><div>${i+1}階 ${r[0]}<br><span class="s">${i<n?r[1]+' クリア':i===n?r[1]+'がいる':'？？？'}</span></div><span class="en ${i>n?'dk':''}">${px(r[2])}</span></button>`).join('')}</div>`}
+
+function begin(name,sp,ids,key,boss){D.b={name,sp,key,boss,q:ids,n:ids.length,h:1+(lvl(D.xp).l/5|0),k:1+(lvl(D.xp).l/6|0),g:0,miss:[]};load();save();V='fight';draw()}
+function load(){const b=D.b,c=b.q[0];b.ans=null;b.cut=null;b.put=[];b.op=!c?[]:c[0]==='o'?shuf(Q[c].map((_,i)=>i)):shuf(qs(c).slice(1,4))}
+function room(i){const[f,n,s,l]=DG[D.d].r[i],u=DG[D.d].u;
+  if(l)return begin(n,s,shuf(l.map(x=>u+'-'+x)),D.d+'-'+i,0);
+  const B=bad(),ids=shuf(Q[u].map((_,k)=>u+'-'+k)).sort((a,b)=>(B[b]?1:0)-(B[a]?1:0)||(D.m[a]||0)-(D.m[b]||0)).slice(0,10);begin(n,s,[...shuf(ids),'o'+u[1]],D.d+'-'+i,1)}
+function train(){const w=shuf(weak()),r=shuf(Object.keys(D.m).filter(k=>!w.includes(k))).sort((a,b)=>D.m[a]-D.m[b]);begin('かげぼうし',2+(Math.random()*7|0),[...w,...r].slice(0,8),'',0)}
+
+function fight(){const b=D.b,c=b.q[0],a=b.ans,l=lvl(D.xp).l,ord=c[0]==='o',q=ord?null:qs(c);let o;
+  if(ord)o=`<div class="op">${b.put.map((i,k)=>`<button class="${a?(a.ok?'r':''):''}" data-off="${k}" ${a?'disabled':''}>${k+1}. ${Q[c][i][0]}</button>`).join('')}${b.op.filter(i=>!b.put.includes(i)).map(i=>`<button data-put="${i}">　 ${Q[c][i][0]}</button>`).join('')}${a?'':`<button class="go" data-a="ord" ${b.put.length<Q[c].length?'disabled':''}>とどめの一撃！</button>`}</div>`;
+  else o=`<div class="op">${b.op.map((t,i)=>`<button data-o="${i}" class="${a?(t===q[1]?'r':i===a.i?'x':''):''}" ${a||b.cut===i?'disabled':''}>${t}</button>`).join('')}</div>`;
+  app.innerHTML=`${top()}${stat()}<div class="arena ${b.boss?'b':''} ${a?.ok?'hit':''}"><div class="nm"><span>${b.name}</span><div class="bar"><i style="width:${(b.q.length-(a?.ok?1:0))/b.n*100}%"></i></div></div><div class="e">${px(b.sp)}</div></div>
+  <div class="win q ${a&&!a.ok?'ouch':''}"><p class="t">${ord?'最後の問題！ 古い順に押そう。':q[0]}</p>${a?`<div class="msg" role="status"><p class="${a.ok?'ok':'ng'}">${a.t}</p>${a.ok?'':`<p>答え：<b>${ord?Q[c].map(x=>x[1]+' '+x[0]).join('<br>'):q[1]}</b></p>`}${!ord&&q[4]?`<p class="s">${q[4]}</p>`:''}</div><button class="go" id="nx" data-a="next">${D.hp<=0?'いったん退却':'つぎへ'}</button>`:''}</div>${o}
+  ${a?'':`<div class="sk"><button data-a="heal" ${l<2||!b.h||D.hp>=max()?'disabled':''}>${l<2?'Lv2で「回復」を習得':`回復（あと${b.h}回）`}</button><button data-a="cut" ${l<4||!b.k||ord||b.cut!=null?'disabled':''}>${l<4?'Lv4で「見破る」を習得':`見破る：1つ消す（あと${b.k}回）`}</button></div><button data-a="home" style="width:100%;margin-top:8px">セーブして塔の外へ</button>`}`;
+  $('nx')?.focus({preventScroll:true})}
+function hit(ok,i){const b=D.b,c=b.q[0],ord=c[0]==='o',l=lvl(D.xp).l;let t;
+  if(ok){const w=!ord&&bad()[c],again=b.miss.includes(c),m=D.m[c]||0;let x=ord?40:again?5:w?30:m>1?3:m?8:10;
+    if(D.bonus&&!ord){x*=2;D.bonus--}D.xp+=x;b.g+=x;t=`${w&&!again?'会心の一撃！ 苦手をたおした！':'命中！'} ${(8+l*3)*(w&&!again?2:1)}のダメージ。経験値 +${x}`;
+    if(!ord&&!again){D.m[c]=m+1;if(w)setBad(c,0)}
+    const l2=lvl(D.xp).l;if(l2>l){D.hp=max();t+=`<br><span class="gold">レベルアップ！ Lv ${l2} になった。HPが全回復した。${l2===2?'「回復」を覚えた！':l2===4?'「見破る」を覚えた！':''}</span>`;beep(523,659,784,1047)}else beep(660,880)}
+  else{const h=b.boss?7:4+D.d;D.hp=Math.max(0,D.hp-h);t=`${b.name}の反撃！ ${h}のダメージを受けた。`;if(!b.miss.includes(c))b.miss.push(c);if(!ord)setBad(c,1);beep(180,120)}
+  b.ans={ok,i,t};save();draw()}
+function next(){const b=D.b,c=b.q.shift();if(!b.ans.ok)b.q.splice(Math.min(b.q[b.q.length-1]?.[0]==='o'?b.q.length-1:b.q.length,3),0,c);
+  if(D.hp<=0){D.hp=max();load();save();V='lose';return draw()}
+  if(!b.q.length){const first=b.key&&!D.clear[b.key],l=lvl(D.xp).l;if(first){D.clear[b.key]=1;D.xp+=b.boss?60:20;b.g+=b.boss?60:20}
+    const up=lvl(D.xp).l>l;D.hp=up?max():Math.min(max(),D.hp+(max()/2|0));W={...b,up};D.b=null;V='won';beep(523,659,784)}else load();save();draw()}
+function won(){const v=lvl(D.xp),n=at(D.d),g=DG[D.d],r=g.r[n];
+  app.innerHTML=`${top()}${stat()}<div class="win"><h2>${W.name}を たおした！</h2><p class="gold">経験値 合計 +${W.g}</p>${W.up?`<p class="lv">レベルアップ！ Lv ${v.l}</p>`:''}<p>${W.miss.length?`てこずった問題：${W.miss.length}問。修行の間でたおすと経験値3倍。`:'一度も間違えずに勝った！'}</p></div>
+  ${W.key&&r?`<div class="nx"><span>${px(r[2])}</span><p>${n+1}階の扉が少し開いている……<br>${n===5?'<span class="ng">ボスの気配がする！</span>':'何かがこちらを見ている。'}</p></div><p style="text-align:center;margin-bottom:10px">あと <span class="gold">${v.n-v.x}</span> で Lv ${v.l+1}</p>${late()?'':`<button class="go" data-r="${n}">${n+1}階へ進む</button>`}`:W.key&&W.boss?`<p class="win gold" style="margin-top:12px">${g.n}を制覇した！ この時代は、もうきみの力になっている。</p>`:''}
+  <button data-a="home" style="width:100%;margin-top:8px">${late()?'もう夜おそい。宿屋で休む':'セーブして休む'}</button><p class="s" style="margin-top:8px">日をあけて来ると、最初の5問は経験値2倍になる。</p>`}
+function lose(){app.innerHTML=`${top()}${stat()}<div class="win"><h2>いったん退却した</h2><p>休んでHPが全回復した。${D.b.name}へのダメージと経験値は、そのまま残っている。</p></div><button class="go" style="margin-top:12px" data-a="cont">もう一度いどむ（残り${D.b.q.length}問）</button><button data-a="home" style="width:100%;margin-top:8px">セーブして塔の外へ</button>`}
+function draw(){({home,fight,won,lose})[V]()}
+const A={snd(){D.snd=D.snd?0:1;save();draw();beep(660)},cont(){V='fight';draw()},train,home(){V='home';draw()},next,heal(){D.b.h--;D.hp=Math.min(max(),D.hp+(max()*.6|0));beep(440,660);save();draw()},cut(){const b=D.b,q=qs(b.q[0]);b.k--;b.cut=shuf([0,1,2].filter(i=>b.op[i]!==q[1]))[0];save();draw()},ord(){hit(D.b.put.every((x,k)=>x===k))}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.a){const v=V,q=D.b?.q[0];A[d.a]();if(d.a!=='snd'&&(v!==V||q!==D.b?.q[0]))scrollTo(0,0)}
+  else if(d.d){D.d=+d.d;save();draw()}else if(d.r){room(+d.r);scrollTo(0,0)}
+  else if(d.o)hit(D.b.op[d.o]===qs(D.b.q[0])[1],+d.o);else if(d.put){D.b.put.push(+d.put);save();draw()}else if(d.off){D.b.put.splice(d.off,1);save();draw()}});
+if(D.b?.ans&&D.hp<=0)next();else draw();
+}
+</script></body></html>

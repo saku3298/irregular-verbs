@@ -27,7 +27,8 @@ a:focus-visible{outline:3px solid #2f7de1;outline-offset:3px}.s{color:var(--sub)
 <a href="math.html" style="--c:#3b4f63"><b>数学 6単元</b><span id="ma"></span></a>
 <a href="kokugo.html" style="--c:#96205f"><b>国語 8単元</b><span id="ko"></span></a>
 <a href="science.html" style="--c:#b0430f"><b>理科 9単元</b><span id="sc"></span></a>
-<a href="social.html" style="--c:#5a378f"><b>社会 5単元</b><span id="so"></span></a></div></section>
+<a href="social.html" style="--c:#5a378f"><b>社会 5単元</b><span id="so"></span></a>
+<a href="quest.html" style="--c:#24594a"><b>歴史の塔（RPG・ためし版）</b><span id="qu"></span></a></div></section>
 <p class="s">進みぐあいは、この端末のこのブラウザに残っている記録です。</p>
 </main>
 <script>
@@ -52,6 +53,7 @@ $('ko').textContent=`${count('kokugo1',/^k\d/)} / 8単元に挑戦${weak('kokugo
 $('m4').textContent=`${count('math4',/^t\d/)} / 6単元に挑戦${weak('math4')}`;
 $('we').textContent=`${count('sci3',/^v\d/)} / 5単元に挑戦${weak('sci3')}`;
 $('mu').textContent=`${count('music1',/^e\d/)} / 6単元に挑戦${weak('music1')}`;
+{const q=get('quest1');let x=q.xp||0,l=1;while(x>=30+15*(l-1)){x-=30+15*(l-1);l++}$('qu').textContent=q.xp?`Lv ${l}、${Object.keys(q.clear||{}).length} / 12階クリア`:'問題に答えて塔をのぼる'}
 $('so').textContent=`${count('social1',/^[gh]\d/)} / 5単元に挑戦${weak('social1')}`;
 }
 </script></body></html>
