@@ -17,10 +17,11 @@ button.go{background:var(--main);color:#fff;border-color:var(--main)}button:disa
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{background:var(--main);color:#fff;padding-block:14px 16px}h1{font-weight:900;font-size:clamp(26px,6vw,36px);line-height:1.1;margin-top:12px}
+header{background:var(--main);color:#fff;padding-block:14px 16px}h1{font-weight:900;font-size:clamp(26px,6vw,36px);line-height:1.2;margin-top:12px;word-break:auto-phrase}
 .bk{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;font-size:15px;text-decoration:none;border:2px solid #fff;border-radius:8px;padding:0 14px}
 .pt{border-top:1px solid var(--line);padding:12px 0}.pt b{color:var(--acc)}.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;max-width:460px;margin:12px auto}.fig svg{display:block;width:100%;height:auto;font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
-sub{font-size:.7em;line-height:0}h2+.s{margin-top:4px}
+sub{font-size:.7em;line-height:0}.v{font-family:"Times New Roman",serif;font-size:1.08em}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 2px;font-size:.86em}.fr span:first-child{border-bottom:1.5px solid;padding:0 3px}.fr span:last-child{padding:0 3px}
+.px{background:var(--pale);border-radius:8px;padding:12px 16px;margin-bottom:16px}.px h3{margin:4px 0 0}.pas{text-indent:1em;line-height:1.9;margin-top:8px}.px u{text-decoration-thickness:2px;text-underline-offset:4px}summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:30px}h2+.s{margin-top:4px}
 </style>
 <header><div class="w"><a class="bk" href="index.html">← メニュー</a><h1>理科</h1></div></header>
 <style>
@@ -65,6 +66,14 @@ const UN=[
    [
     "気体や水の確認",
     "石灰水が白くにごる→二酸化炭素。線香が激しく燃える→酸素。マッチの火でポンと燃える→水素。塩化コバルト紙が青→赤（桃）→水。"
+   ],
+   [
+    "反応式を覚える",
+    "2NaHCO<sub>3</sub> → Na<sub>2</sub>CO<sub>3</sub> + CO<sub>2</sub> + H<sub>2</sub>O　　2Ag<sub>2</sub>O → 4Ag + O<sub>2</sub>　　2H<sub>2</sub>O → 2H<sub>2</sub> + O<sub>2</sub>"
+   ],
+   [
+    "金属の性質",
+    "みがくと光る。たたくと広がる。電気や熱をよく通す。"
    ]
   ],
   "q": [
@@ -165,10 +174,68 @@ const UN=[
     "水の温度を上げるため",
     "気体に色をつけるため",
     "純粋な水は電流が流れにくい。"
+   ],
+   [
+    "炭酸水素ナトリウムの熱分解を、化学反応式で書きなさい。",
+    "2NaHCO<sub>3</sub> → Na<sub>2</sub>CO<sub>3</sub> + CO<sub>2</sub> + H<sub>2</sub>O",
+    "NaHCO<sub>3</sub> → Na<sub>2</sub>CO<sub>3</sub> + CO<sub>2</sub> + H<sub>2</sub>O",
+    "2NaHCO<sub>3</sub> → Na<sub>2</sub>CO<sub>3</sub> + CO<sub>2</sub>",
+    "左右とも Na 2個、H 2個、C 2個、O 6個。",
+    ""
+   ],
+   [
+    "酸化銀の熱分解を、化学反応式で書きなさい。",
+    "2Ag<sub>2</sub>O → 4Ag + O<sub>2</sub>",
+    "Ag<sub>2</sub>O → 2Ag + O<sub>2</sub>",
+    "Ag<sub>2</sub>O → Ag + O",
+    "左右とも Ag 4個、O 2個。",
+    ""
+   ],
+   [
+    "水の電気分解を、化学反応式で書きなさい。",
+    "2H<sub>2</sub>O → 2H<sub>2</sub> + O<sub>2</sub>",
+    "H<sub>2</sub>O → H<sub>2</sub> + O<sub>2</sub>",
+    "H<sub>2</sub>O → H<sub>2</sub> + O",
+    "",
+    ""
+   ],
+   [
+    "水の電気分解で水素が12 cm³ 集まったとき、酸素は約何 cm³ 集まるか。",
+    "6 cm³",
+    "12 cm³",
+    "24 cm³",
+    "体積の比は 水素：酸素＝2：1。",
+    ""
+   ],
+   [
+    "炭酸水素ナトリウムを入れて焼いたホットケーキがふくらむのはなぜか。",
+    "二酸化炭素が発生するから",
+    "酸素が発生するから",
+    "水素が発生するから",
+    "熱分解で気体ができる。",
+    ""
+   ],
+   [
+    "酸化銀を加熱したあとの物質が金属だと確かめるには、どうすればよいか。",
+    "みがいて光るか、電気を通すかを調べる",
+    "水にとけるかを調べる",
+    "においがあるかを調べる",
+    "たたいて広がるかを調べてもよい。",
+    ""
+   ],
+   [
+    "発生した気体を集めるとき、はじめに出てくる気体を使わないのはなぜか。",
+    "試験管の中にあった空気が多くふくまれるから",
+    "気体の温度が低すぎるから",
+    "気体が水にとけてしまうから",
+    "",
+    ""
    ]
   ],
   "f": null,
-  "o": null
+  "o": null,
+  "n": 14,
+  "px": 2
  },
  {
   "id": "c2",
@@ -193,6 +260,14 @@ const UN=[
    [
     "化学反応式",
     "矢印の左と右で、原子の種類と数を同じにする。"
+   ],
+   [
+    "原子の3つの性質",
+    "①それ以上分けられない。②種類ごとに質量と大きさが決まっている。③なくなったり、新しくできたり、別の種類に変わったりしない。"
+   ],
+   [
+    "分子をつくらない物質",
+    "銅、銀、マグネシウムなどの金属や、塩化ナトリウム、酸化銅など。"
    ]
   ],
   "q": [
@@ -293,10 +368,68 @@ const UN=[
     "H<sub>2</sub> + O<sub>2</sub> → H<sub>2</sub>O",
     "H<sub>2</sub> + O → H<sub>2</sub>O",
     "左右とも H が4個、O が2個。"
+   ],
+   [
+    "化学変化が起こるとき、原子はどうなるか。",
+    "結びつき方が変わるだけで、種類は変わらない",
+    "別の種類の原子に変わる",
+    "新しい原子ができる",
+    "",
+    ""
+   ],
+   [
+    "銀の元素記号を書きなさい。",
+    "Ag",
+    "Au",
+    "Al",
+    "Au は金、Al はアルミニウム。",
+    ""
+   ],
+   [
+    "マグネシウムの元素記号を書きなさい。",
+    "Mg",
+    "Na",
+    "Mn",
+    "",
+    ""
+   ],
+   [
+    "水、二酸化炭素、銅のうち、分子をつくらない物質はどれか。",
+    "銅",
+    "水",
+    "二酸化炭素",
+    "金属は、1種類の原子がたくさん集まってできている。",
+    ""
+   ],
+   [
+    "酸素、水、塩化ナトリウムのうち、単体はどれか。",
+    "酸素",
+    "水",
+    "塩化ナトリウム",
+    "水と塩化ナトリウムは化合物。",
+    ""
+   ],
+   [
+    "「3H<sub>2</sub>O」にふくまれる水素原子は、全部で何個か。",
+    "6個",
+    "3個",
+    "5個",
+    "水分子が3個。1個の水分子に水素原子が2個。",
+    ""
+   ],
+   [
+    "化学反応式で、左右で必ず同じにするものは何か。",
+    "原子の種類と数",
+    "分子の数",
+    "物質の種類",
+    "",
+    ""
    ]
   ],
   "f": null,
-  "o": null
+  "o": null,
+  "n": 14,
+  "px": 2
  },
  {
   "id": "c3",
@@ -321,6 +454,18 @@ const UN=[
    [
     "熱の出入り",
     "熱を出して温度が上がる→発熱反応。熱をうばって温度が下がる→吸熱反応。"
+   ],
+   [
+    "銅の酸化",
+    "2Cu + O<sub>2</sub> → 2CuO（赤色の銅が、黒色の酸化銅になる）"
+   ],
+   [
+    "水素による還元",
+    "CuO + H<sub>2</sub> → Cu + H<sub>2</sub>O。銅と水ができる。"
+   ],
+   [
+    "有機物の燃焼",
+    "炭素と水素をふくむので、二酸化炭素と水ができる。"
    ]
   ],
   "q": [
@@ -421,10 +566,68 @@ const UN=[
     "発熱反応",
     "燃焼",
     ""
+   ],
+   [
+    "銅を加熱して酸化銅ができる変化を、化学反応式で書きなさい。",
+    "2Cu + O<sub>2</sub> → 2CuO",
+    "Cu + O<sub>2</sub> → CuO",
+    "Cu + O → CuO",
+    "",
+    ""
+   ],
+   [
+    "鉄と硫黄の混合物は、一部が赤くなったら加熱をやめても反応が続く。なぜか。",
+    "反応で発生した熱によって、反応が次々に進むから",
+    "まわりの空気から熱をうばうから",
+    "硫黄が磁石に引きつけられるから",
+    "発熱反応だから。",
+    ""
+   ],
+   [
+    "鉄と硫黄の反応でできた物質が、鉄とは別の物質だと確かめる方法を答えなさい。",
+    "磁石に近づけて、引きつけられないことを見る",
+    "質量をはかって、重いことを見る",
+    "手でさわって、かたいことを見る",
+    "うすい塩酸を加えて、発生する気体のにおいを比べる方法もある。",
+    ""
+   ],
+   [
+    "酸化銅を水素の中で加熱すると、銅のほかに何ができるか。",
+    "水",
+    "二酸化炭素",
+    "酸素",
+    "CuO + H<sub>2</sub> → Cu + H<sub>2</sub>O",
+    ""
+   ],
+   [
+    "酸化銅と炭素を加熱する実験で、火を消す前にガラス管を石灰水からぬくのはなぜか。",
+    "石灰水が逆流するのを防ぐため",
+    "石灰水がにごるのを防ぐため",
+    "二酸化炭素をふやすため",
+    "逆流すると、試験管が割れることがある。",
+    ""
+   ],
+   [
+    "酸化銅と炭素の実験で、火を消したあとゴム管を閉じるのはなぜか。",
+    "空気が入って、銅が再び酸化されるのを防ぐため",
+    "銅がとけるのを防ぐため",
+    "二酸化炭素が出るのを防ぐため",
+    "",
+    ""
+   ],
+   [
+    "ろうやエタノールなどの有機物を燃やすと、二酸化炭素のほかに何ができるか。",
+    "水",
+    "酸素",
+    "水素",
+    "有機物にふくまれる水素が酸素と結びつく。",
+    ""
    ]
   ],
   "f": null,
-  "o": null
+  "o": null,
+  "n": 14,
+  "px": 3
  },
  {
   "id": "c4",
@@ -449,6 +652,10 @@ const UN=[
    [
     "マグネシウム",
     "マグネシウム：酸素＝3：2　　マグネシウム：酸化マグネシウム＝3：5"
+   ],
+   [
+    "反応しきれないとき",
+    "ふえた質量＝結びついた酸素の質量。そこから、反応した金属の質量を求める。"
    ]
   ],
   "q": [
@@ -549,10 +756,60 @@ const UN=[
     "空気中の酸素がなくなるから",
     "金属が蒸発するから",
     ""
+   ],
+   [
+    "図のグラフで、銅1.2 g を完全に酸化させると、酸化銅は何 g できるか。",
+    "1.5 g",
+    "1.2 g",
+    "2.0 g",
+    "銅：酸化銅＝4：5。1.2×5÷4＝1.5",
+    "mg"
+   ],
+   [
+    "図のグラフで、マグネシウム0.9 g と結びつく酸素は何 g か。",
+    "0.6 g",
+    "1.5 g",
+    "0.9 g",
+    "酸化マグネシウムは1.5 g。1.5−0.9＝0.6",
+    "mg"
+   ],
+   [
+    "銅2.4 g を加熱すると、全体の質量が2.8 g になった。反応せずに残っている銅は何 g か。",
+    "0.8 g",
+    "1.6 g",
+    "0.4 g",
+    "結びついた酸素は0.4 g。反応した銅は 0.4×4＝1.6 g。2.4−1.6＝0.8",
+    ""
+   ],
+   [
+    "同じ質量の酸素と結びつく、銅とマグネシウムの質量の比は何対何か。",
+    "8：3",
+    "4：3",
+    "3：8",
+    "銅：酸素＝4：1＝8：2、マグネシウム：酸素＝3：2。",
+    ""
+   ],
+   [
+    "密閉した容器で石灰石とうすい塩酸を反応させたあと、ふたをゆるめると質量はどうなるか。",
+    "小さくなる",
+    "大きくなる",
+    "変わらない",
+    "中の二酸化炭素が外へ出るから。",
+    ""
+   ],
+   [
+    "うすい硫酸と水酸化バリウム水溶液を混ぜて沈殿ができても、全体の質量が変わらないのはなぜか。",
+    "容器の外へ出ていく物質がないから",
+    "沈殿には質量がないから",
+    "原子の数がふえるから",
+    "",
+    ""
    ]
   ],
   "f": null,
-  "o": null
+  "o": null,
+  "n": 14,
+  "px": 1
  },
  {
   "id": "b1",
@@ -577,6 +834,14 @@ const UN=[
    [
     "細胞の呼吸",
     "細胞が酸素を使い、養分からエネルギーを取り出す。二酸化炭素と水ができる。"
+   ],
+   [
+    "細胞質",
+    "細胞膜と、その内側の部分（核はのぞく）。"
+   ],
+   [
+    "顕微鏡の操作",
+    "横から見ながら対物レンズをプレパラートに近づけ、遠ざけながらピントを合わせる。"
    ]
   ],
   "q": [
@@ -677,10 +942,60 @@ const UN=[
     "広くなり、明るくなる",
     "せまくなり、明るくなる",
     ""
+   ],
+   [
+    "細胞の、核のまわりにある部分をまとめて何というか。",
+    "細胞質",
+    "細胞壁",
+    "組織",
+    "",
+    ""
+   ],
+   [
+    "動物の細胞には見られないつくりを、すべて選んだものはどれか。",
+    "葉緑体、細胞壁、大きな液胞",
+    "核、細胞膜",
+    "葉緑体、核、細胞壁",
+    "",
+    ""
+   ],
+   [
+    "細胞の呼吸で、養分が分解されてエネルギーが取り出されるとき、何ができるか。",
+    "二酸化炭素と水",
+    "酸素と水",
+    "酸素とデンプン",
+    "",
+    ""
+   ],
+   [
+    "植物の葉や根、動物の胃や心臓は、次のどれにあたるか。",
+    "器官",
+    "組織",
+    "個体",
+    "",
+    ""
+   ],
+   [
+    "カバーガラスを、はしからゆっくり下ろすのはなぜか。",
+    "空気の泡が入らないようにするため",
+    "細胞を染めるため",
+    "細胞をふやすため",
+    "",
+    ""
+   ],
+   [
+    "顕微鏡で、対物レンズを遠ざけながらピントを合わせるのはなぜか。",
+    "プレパラートとぶつかるのを防ぐため",
+    "視野を明るくするため",
+    "倍率を高くするため",
+    "",
+    ""
    ]
   ],
   "f": "cell",
-  "o": null
+  "o": null,
+  "n": 14,
+  "px": 2
  },
  {
   "id": "b2",
@@ -705,6 +1020,18 @@ const UN=[
    [
     "根毛",
     "根の表面積を広げ、水や養分を吸収しやすくする。"
+   ],
+   [
+    "光合成の確かめ方",
+    "BTB溶液は、二酸化炭素がふえると黄色、減ると青色になる。"
+   ],
+   [
+    "蒸散の実験",
+    "ワセリンをぬった所からは蒸散しない。ぬらないものとの差で、その部分の蒸散量が分かる。"
+   ],
+   [
+    "茎の維管束",
+    "双子葉類は輪のように並ぶ。単子葉類は散らばっている。"
    ]
   ],
   "q": [
@@ -805,10 +1132,76 @@ const UN=[
     "予備実験",
     "分解実験",
     ""
+   ],
+   [
+    "図の表から、葉の裏側からの蒸散量を求めなさい。",
+    "4.2 g",
+    "1.8 g",
+    "4.6 g",
+    "A−C＝6.0−1.8。Cは裏側だけ蒸散できない。",
+    "js"
+   ],
+   [
+    "図の表から、葉のつくりについてどのようなことが分かるか。",
+    "気孔は、葉の裏側に多い",
+    "気孔は、葉の表側に多い",
+    "気孔は、茎だけにある",
+    "表側からは 6.0−4.6＝1.4 g、裏側からは4.2 g。",
+    "js"
+   ],
+   [
+    "蒸散の実験で、試験管の水面に油をたらすのはなぜか。",
+    "水面から水が蒸発するのを防ぐため",
+    "植物に養分をあたえるため",
+    "水の温度を上げるため",
+    "",
+    ""
+   ],
+   [
+    "赤インクをとかした水に茎をさしておくと、赤く染まる部分はどこか。",
+    "道管",
+    "師管",
+    "葉緑体",
+    "水の通り道だから。",
+    ""
+   ],
+   [
+    "緑色のBTB溶液に水草を入れて光を当てると、青色になった。なぜか。",
+    "光合成で二酸化炭素が使われたから",
+    "呼吸で二酸化炭素が出されたから",
+    "蒸散で水が減ったから",
+    "",
+    ""
+   ],
+   [
+    "ふ（白い部分）のある葉で光合成を調べると、ふの部分はヨウ素液で色が変わらない。このことから何が分かるか。",
+    "光合成には葉緑体が必要であること",
+    "光合成には光が必要であること",
+    "光合成には水が必要であること",
+    "",
+    ""
+   ],
+   [
+    "多くの植物の葉が、上から見て重ならないようについている利点は何か。",
+    "多くの葉に日光が当たる",
+    "葉が落ちにくくなる",
+    "根が短くてすむ",
+    "",
+    ""
+   ],
+   [
+    "茎の横断面で、維管束が輪のように並んでいるのは、何類か。",
+    "双子葉類",
+    "単子葉類",
+    "シダ植物とコケ植物",
+    "",
+    ""
    ]
   ],
   "f": "leaf",
-  "o": null
+  "o": null,
+  "n": 14,
+  "px": 3
  },
  {
   "id": "b3",
@@ -833,6 +1226,18 @@ const UN=[
    [
     "排出",
     "有害なアンモニアを肝臓で尿素に変え、じん臓でこし出して尿にする。"
+   ],
+   [
+    "消化酵素の続き",
+    "すい液のリパーゼは、脂肪を分解する。"
+   ],
+   [
+    "血液と血管",
+    "動脈血：酸素が多い。静脈血：二酸化炭素が多い。動脈：心臓から出る血液、かべが厚い。静脈：心臓にもどる血液、弁がある。"
+   ],
+   [
+    "呼吸運動",
+    "息を吸うとき、横隔膜が下がり、ろっ骨が上がって、肺がふくらむ。"
    ]
   ],
   "q": [
@@ -933,10 +1338,84 @@ const UN=[
     "肝臓",
     "小腸",
     ""
+   ],
+   [
+    "図の表で、試験管Aのデンプンがなくなったことは、どの結果から分かるか。",
+    "ヨウ素液の色が変化しなかったこと",
+    "ベネジクト液で沈殿ができたこと",
+    "試験管Bが青紫色になったこと",
+    "",
+    "da"
+   ],
+   [
+    "図の表で、試験管Aにベネジクト液を加えて加熱すると赤褐色の沈殿ができた。何ができたと分かるか。",
+    "麦芽糖などの糖",
+    "デンプン",
+    "アミノ酸",
+    "",
+    "da"
+   ],
+   [
+    "図の表で、だ液のかわりに水を入れた試験管Bを用意するのはなぜか。",
+    "デンプンの変化が、だ液のはたらきだと確かめるため",
+    "実験を早く終わらせるため",
+    "デンプンの量をふやすため",
+    "対照実験という。",
+    "da"
+   ],
+   [
+    "だ液の実験を、約40℃の湯の中で行うのはなぜか。",
+    "体温に近い温度で、消化酵素がよくはたらくから",
+    "デンプンが水にとけるから",
+    "細菌がふえるから",
+    "",
+    ""
+   ],
+   [
+    "胃液にふくまれ、タンパク質を分解する消化酵素は何か。",
+    "ペプシン",
+    "アミラーゼ",
+    "リパーゼ",
+    "",
+    ""
+   ],
+   [
+    "脂肪は、何と何に分解されて吸収されるか。",
+    "脂肪酸とモノグリセリド",
+    "ブドウ糖とアミノ酸",
+    "尿素とアンモニア",
+    "柔毛で吸収されたあと、再び脂肪になってリンパ管に入る。",
+    ""
+   ],
+   [
+    "酸素を多くふくむ、あざやかな赤色の血液を何というか。",
+    "動脈血",
+    "静脈血",
+    "血しょう",
+    "",
+    ""
+   ],
+   [
+    "静脈にある弁は、どのようなはたらきをしているか。",
+    "血液の逆流を防ぐ",
+    "血液を固める",
+    "酸素を運ぶ",
+    "",
+    ""
+   ],
+   [
+    "息を吸うとき、横隔膜はどのように動くか。",
+    "下がる",
+    "上がる",
+    "動かない",
+    "胸の中の空間が広がり、肺に空気が入る。",
+    ""
    ]
   ],
   "f": "blood",
-  "o": null
+  "o": null,
+  "n": 14,
+  "px": 3
  },
  {
   "id": "b4",
@@ -961,6 +1440,14 @@ const UN=[
    [
     "反射",
     "意識せずに起こる。脳を通らず、せきずいなどから命令が出るので、反応が速い。"
+   ],
+   [
+    "うでの動き",
+    "骨の両側の筋肉が、一方は縮み、もう一方はゆるむことで動く。"
+   ],
+   [
+    "ひとみ",
+    "明るい所では小さく、暗い所では大きくなる（反射）。"
    ]
   ],
   "q": [
@@ -1061,10 +1548,60 @@ const UN=[
     "0.42秒",
     "0.18秒",
     "3.6÷15＝0.24"
+   ],
+   [
+    "暗い所から明るい所へ出ると、ひとみの大きさはどうなるか。",
+    "小さくなる",
+    "大きくなる",
+    "変わらない",
+    "目に入る光の量を減らす。反射の1つ。",
+    ""
+   ],
+   [
+    "うでを曲げるとき、うでの内側と外側の筋肉はどうなるか。",
+    "内側が縮み、外側がゆるむ",
+    "内側がゆるみ、外側が縮む",
+    "両方とも縮む",
+    "",
+    ""
+   ],
+   [
+    "耳で、鼓膜の振動をうずまき管に伝える小さな骨を何というか。",
+    "耳小骨",
+    "ろっ骨",
+    "けん",
+    "",
+    ""
+   ],
+   [
+    "後ろの人に手をにぎられて、となりの人の手をにぎる反応で、信号が伝わる順はどれか。",
+    "皮ふ → せきずい → 脳 → せきずい → 筋肉",
+    "皮ふ → せきずい → 筋肉",
+    "皮ふ → 脳 → 筋肉",
+    "意識して起こす反応なので、脳を通る。",
+    ""
+   ],
+   [
+    "反射の反応時間が短いのはなぜか。",
+    "信号が脳に伝わる前に、せきずいなどから命令が出るから",
+    "感覚神経を通らないから",
+    "筋肉だけで判断するから",
+    "",
+    ""
+   ],
+   [
+    "次のうち、反射はどれか。",
+    "食べ物を口に入れると、だ液が出る",
+    "信号が赤なので止まる",
+    "名前を呼ばれて返事をする",
+    "",
+    ""
    ]
   ],
   "f": null,
-  "o": null
+  "o": null,
+  "n": 14,
+  "px": 2
  },
  {
   "id": "w1",
@@ -1089,6 +1626,10 @@ const UN=[
    [
     "気温と湿度",
     "晴れた日は、気温が上がると湿度は下がる。くもりや雨の日は変化が小さい。"
+   ],
+   [
+    "面積の単位",
+    "1 m² ＝ 10000 cm²。圧力を Pa で求めるときは、面積を m² に直す。"
    ]
   ],
   "q": [
@@ -1189,16 +1730,61 @@ const UN=[
     "弱くなる",
     "変わらない",
     ""
+   ],
+   [
+    "質量6 kg の物体を、面積200 cm² の面を下にして床に置いた。床が受ける圧力は何 Pa か（100 g の物体にはたらく重力を1 N とする）。",
+    "3000 Pa",
+    "300 Pa",
+    "30 Pa",
+    "重力は60 N、200 cm²＝0.02 m²。60÷0.02",
+    ""
+   ],
+   [
+    "吸ばんがかべにはりつくのはなぜか。",
+    "大気圧でかべにおしつけられるから",
+    "吸ばんがかべより重いから",
+    "かべが吸ばんを引っぱるから",
+    "",
+    ""
+   ],
+   [
+    "ふもとで買った菓子の袋が、山頂でふくらんだのはなぜか。",
+    "まわりの気圧が低くなったから",
+    "まわりの気圧が高くなったから",
+    "袋の中の空気の量がふえたから",
+    "",
+    ""
+   ],
+   [
+    "乾湿計で、乾球と湿球の示す温度が同じとき、湿度は何%か。",
+    "100%",
+    "50%",
+    "0%",
+    "水が蒸発しないので、湿球の温度が下がらない。",
+    ""
+   ],
+   [
+    "はばの広いスキー板をはくと、雪にしずみにくいのはなぜか。",
+    "力がはたらく面積が大きくなり、圧力が小さくなるから",
+    "体重が軽くなるから",
+    "力がはたらく面積が小さくなり、圧力が大きくなるから",
+    "",
+    ""
    ]
   ],
   "f": "wx",
-  "o": null
+  "o": null,
+  "n": 14,
+  "px": 1
  }
 ];
 const FIG={
+ "mg": "<svg viewBox=\"0 0 350 298\" role=\"img\" aria-label=\"金属の質量と酸化物の質量のグラフ\"><line x1=\"56.0\" y1=\"250.0\" x2=\"56.0\" y2=\"37.5\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"56.0\" y=\"268.7\" text-anchor=\"middle\" font-size=\"13\" fill=\"#222\">0.0<\/text><line x1=\"95.0\" y1=\"250.0\" x2=\"95.0\" y2=\"37.5\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"95.0\" y=\"268.7\" text-anchor=\"middle\" font-size=\"13\" fill=\"#222\">0.3<\/text><line x1=\"134.0\" y1=\"250.0\" x2=\"134.0\" y2=\"37.5\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"134.0\" y=\"268.7\" text-anchor=\"middle\" font-size=\"13\" fill=\"#222\">0.6<\/text><line x1=\"173.0\" y1=\"250.0\" x2=\"173.0\" y2=\"37.5\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"173.0\" y=\"268.7\" text-anchor=\"middle\" font-size=\"13\" fill=\"#222\">0.9<\/text><line x1=\"212.0\" y1=\"250.0\" x2=\"212.0\" y2=\"37.5\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"212.0\" y=\"268.7\" text-anchor=\"middle\" font-size=\"13\" fill=\"#222\">1.2<\/text><line x1=\"251.0\" y1=\"250.0\" x2=\"251.0\" y2=\"37.5\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"251.0\" y=\"268.7\" text-anchor=\"middle\" font-size=\"13\" fill=\"#222\">1.5<\/text><line x1=\"290.0\" y1=\"250.0\" x2=\"290.0\" y2=\"37.5\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"290.0\" y=\"268.7\" text-anchor=\"middle\" font-size=\"13\" fill=\"#222\">1.8<\/text><line x1=\"56.0\" y1=\"250.0\" x2=\"290.0\" y2=\"250.0\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"38\" y=\"254.7\" text-anchor=\"middle\" font-size=\"13\" fill=\"#222\">0.0<\/text><line x1=\"56.0\" y1=\"207.5\" x2=\"290.0\" y2=\"207.5\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"38\" y=\"212.2\" text-anchor=\"middle\" font-size=\"13\" fill=\"#222\">0.5<\/text><line x1=\"56.0\" y1=\"165.0\" x2=\"290.0\" y2=\"165.0\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"38\" y=\"169.7\" text-anchor=\"middle\" font-size=\"13\" fill=\"#222\">1.0<\/text><line x1=\"56.0\" y1=\"122.5\" x2=\"290.0\" y2=\"122.5\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"38\" y=\"127.2\" text-anchor=\"middle\" font-size=\"13\" fill=\"#222\">1.5<\/text><line x1=\"56.0\" y1=\"80.0\" x2=\"290.0\" y2=\"80.0\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"38\" y=\"84.7\" text-anchor=\"middle\" font-size=\"13\" fill=\"#222\">2.0<\/text><line x1=\"56.0\" y1=\"37.5\" x2=\"290.0\" y2=\"37.5\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"38\" y=\"42.2\" text-anchor=\"middle\" font-size=\"13\" fill=\"#222\">2.5<\/text><line x1=\"56.0\" y1=\"250.0\" x2=\"303.0\" y2=\"250.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"56.0\" y1=\"250.0\" x2=\"56.0\" y2=\"29.0\" stroke=\"#222\" stroke-width=\"2\"/><line x1=\"56.0\" y1=\"250.0\" x2=\"290.0\" y2=\"58.8\" stroke=\"#b45309\" stroke-width=\"3\"/><line x1=\"56.0\" y1=\"250.0\" x2=\"251.0\" y2=\"37.5\" stroke=\"#1d4ed8\" stroke-width=\"3\"/><text x=\"297.8\" y=\"75.6\" text-anchor=\"start\" font-size=\"16\" fill=\"#b45309\">銅<\/text><text x=\"186.0\" y=\"55.6\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1d4ed8\">マグネシウム<\/text><text x=\"173.0\" y=\"289.0\" text-anchor=\"middle\" font-size=\"14\" fill=\"#222\">金属の質量（g）<\/text><text x=\"6\" y=\"19.0\" text-anchor=\"start\" font-size=\"14\" fill=\"#222\">酸化物の質量（g）<\/text><\/svg>",
  "cell": "<svg viewBox=\"0 0 470 232\" role=\"img\" aria-label=\"植物の細胞の図\"><rect x=\"110\" y=\"20\" width=\"250\" height=\"180\" rx=\"10\" fill=\"#cfe3b4\" stroke=\"#4c7a2a\" stroke-width=\"7\"/><rect x=\"118\" y=\"28\" width=\"234\" height=\"164\" rx=\"8\" fill=\"#f3f9e8\" stroke=\"#b04a4a\" stroke-width=\"2\"/><rect x=\"150\" y=\"62\" width=\"130\" height=\"92\" rx=\"34\" fill=\"#d3e8f7\" stroke=\"#5a8fb5\" stroke-width=\"1.6\"/><circle cx=\"318\" cy=\"70\" r=\"21\" fill=\"#d77fa0\" stroke=\"#8d3357\" stroke-width=\"1.6\"/><ellipse cx=\"160\" cy=\"46\" rx=\"13\" ry=\"7\" fill=\"#58a13c\" stroke=\"#2f6a1d\"/><ellipse cx=\"220\" cy=\"44\" rx=\"13\" ry=\"7\" fill=\"#58a13c\" stroke=\"#2f6a1d\"/><ellipse cx=\"145\" cy=\"172\" rx=\"13\" ry=\"7\" fill=\"#58a13c\" stroke=\"#2f6a1d\"/><ellipse cx=\"205\" cy=\"174\" rx=\"13\" ry=\"7\" fill=\"#58a13c\" stroke=\"#2f6a1d\"/><ellipse cx=\"265\" cy=\"176\" rx=\"13\" ry=\"7\" fill=\"#58a13c\" stroke=\"#2f6a1d\"/><ellipse cx=\"320\" cy=\"130\" rx=\"13\" ry=\"7\" fill=\"#58a13c\" stroke=\"#2f6a1d\"/><ellipse cx=\"325\" cy=\"166\" rx=\"13\" ry=\"7\" fill=\"#58a13c\" stroke=\"#2f6a1d\"/><line x1=\"318\" y1=\"70\" x2=\"408\" y2=\"42\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"420\" cy=\"40\" r=\"13\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.6\"/><text x=\"420\" y=\"45.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#222\">1<\/text><line x1=\"352\" y1=\"100\" x2=\"408\" y2=\"92\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"420\" cy=\"92\" r=\"13\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.6\"/><text x=\"420\" y=\"97.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#222\">2<\/text><line x1=\"110\" y1=\"60\" x2=\"62\" y2=\"48\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"50\" cy=\"46\" r=\"13\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.6\"/><text x=\"50\" y=\"51.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#222\">3<\/text><line x1=\"145\" y1=\"172\" x2=\"62\" y2=\"176\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"50\" cy=\"176\" r=\"13\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.6\"/><text x=\"50\" y=\"181.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#222\">4<\/text><line x1=\"180\" y1=\"110\" x2=\"62\" y2=\"112\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"50\" cy=\"112\" r=\"13\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.6\"/><text x=\"50\" y=\"117.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#222\">5<\/text><text x=\"235\" y=\"222\" text-anchor=\"middle\" font-size=\"15\" fill=\"#222\">植物の細胞<\/text><\/svg>",
  "leaf": "<svg viewBox=\"0 0 460 240\" role=\"img\" aria-label=\"葉の断面の図\"><rect x=\"60\" y=\"24\" width=\"330\" height=\"16\" fill=\"#eef4dc\" stroke=\"#6d8a3f\"/><rect x=\"62\" y=\"41\" width=\"23\" height=\"50\" rx=\"9\" fill=\"#a9d184\" stroke=\"#4c7a2a\"/><rect x=\"87\" y=\"41\" width=\"23\" height=\"50\" rx=\"9\" fill=\"#a9d184\" stroke=\"#4c7a2a\"/><rect x=\"112\" y=\"41\" width=\"23\" height=\"50\" rx=\"9\" fill=\"#a9d184\" stroke=\"#4c7a2a\"/><rect x=\"138\" y=\"41\" width=\"23\" height=\"50\" rx=\"9\" fill=\"#a9d184\" stroke=\"#4c7a2a\"/><rect x=\"163\" y=\"41\" width=\"23\" height=\"50\" rx=\"9\" fill=\"#a9d184\" stroke=\"#4c7a2a\"/><rect x=\"188\" y=\"41\" width=\"23\" height=\"50\" rx=\"9\" fill=\"#a9d184\" stroke=\"#4c7a2a\"/><rect x=\"213\" y=\"41\" width=\"23\" height=\"50\" rx=\"9\" fill=\"#a9d184\" stroke=\"#4c7a2a\"/><rect x=\"238\" y=\"41\" width=\"23\" height=\"50\" rx=\"9\" fill=\"#a9d184\" stroke=\"#4c7a2a\"/><rect x=\"264\" y=\"41\" width=\"23\" height=\"50\" rx=\"9\" fill=\"#a9d184\" stroke=\"#4c7a2a\"/><rect x=\"289\" y=\"41\" width=\"23\" height=\"50\" rx=\"9\" fill=\"#a9d184\" stroke=\"#4c7a2a\"/><rect x=\"314\" y=\"41\" width=\"23\" height=\"50\" rx=\"9\" fill=\"#a9d184\" stroke=\"#4c7a2a\"/><rect x=\"339\" y=\"41\" width=\"23\" height=\"50\" rx=\"9\" fill=\"#a9d184\" stroke=\"#4c7a2a\"/><rect x=\"364\" y=\"41\" width=\"23\" height=\"50\" rx=\"9\" fill=\"#a9d184\" stroke=\"#4c7a2a\"/><circle cx=\"80\" cy=\"110\" r=\"13\" fill=\"#bfe09e\" stroke=\"#4c7a2a\"/><circle cx=\"112\" cy=\"128\" r=\"13\" fill=\"#bfe09e\" stroke=\"#4c7a2a\"/><circle cx=\"84\" cy=\"146\" r=\"13\" fill=\"#bfe09e\" stroke=\"#4c7a2a\"/><circle cx=\"140\" cy=\"108\" r=\"13\" fill=\"#bfe09e\" stroke=\"#4c7a2a\"/><circle cx=\"145\" cy=\"150\" r=\"13\" fill=\"#bfe09e\" stroke=\"#4c7a2a\"/><circle cx=\"118\" cy=\"166\" r=\"13\" fill=\"#bfe09e\" stroke=\"#4c7a2a\"/><circle cx=\"80\" cy=\"170\" r=\"13\" fill=\"#bfe09e\" stroke=\"#4c7a2a\"/><circle cx=\"300\" cy=\"112\" r=\"13\" fill=\"#bfe09e\" stroke=\"#4c7a2a\"/><circle cx=\"330\" cy=\"130\" r=\"13\" fill=\"#bfe09e\" stroke=\"#4c7a2a\"/><circle cx=\"300\" cy=\"148\" r=\"13\" fill=\"#bfe09e\" stroke=\"#4c7a2a\"/><circle cx=\"362\" cy=\"108\" r=\"13\" fill=\"#bfe09e\" stroke=\"#4c7a2a\"/><circle cx=\"368\" cy=\"144\" r=\"13\" fill=\"#bfe09e\" stroke=\"#4c7a2a\"/><circle cx=\"340\" cy=\"164\" r=\"13\" fill=\"#bfe09e\" stroke=\"#4c7a2a\"/><circle cx=\"370\" cy=\"170\" r=\"13\" fill=\"#bfe09e\" stroke=\"#4c7a2a\"/><ellipse cx=\"222\" cy=\"130\" rx=\"50\" ry=\"42\" fill=\"#fff8e4\" stroke=\"#8a7440\" stroke-width=\"1.6\"/><circle cx=\"200\" cy=\"114\" r=\"9\" fill=\"#9cc4e4\" stroke=\"#2f5f86\"/><circle cx=\"222\" cy=\"108\" r=\"9\" fill=\"#9cc4e4\" stroke=\"#2f5f86\"/><circle cx=\"244\" cy=\"114\" r=\"9\" fill=\"#9cc4e4\" stroke=\"#2f5f86\"/><circle cx=\"200\" cy=\"146\" r=\"6.5\" fill=\"#f0b27a\" stroke=\"#a05a1c\"/><circle cx=\"214\" cy=\"152\" r=\"6.5\" fill=\"#f0b27a\" stroke=\"#a05a1c\"/><circle cx=\"230\" cy=\"152\" r=\"6.5\" fill=\"#f0b27a\" stroke=\"#a05a1c\"/><circle cx=\"245\" cy=\"146\" r=\"6.5\" fill=\"#f0b27a\" stroke=\"#a05a1c\"/><rect x=\"60\" y=\"186\" width=\"190\" height=\"16\" fill=\"#eef4dc\" stroke=\"#6d8a3f\"/><rect x=\"292\" y=\"186\" width=\"98\" height=\"16\" fill=\"#eef4dc\" stroke=\"#6d8a3f\"/><ellipse cx=\"258\" cy=\"194\" rx=\"8\" ry=\"12\" fill=\"#7cb756\" stroke=\"#2f6a1d\"/><ellipse cx=\"284\" cy=\"194\" rx=\"8\" ry=\"12\" fill=\"#7cb756\" stroke=\"#2f6a1d\"/><line x1=\"244\" y1=\"114\" x2=\"420\" y2=\"70\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"432\" cy=\"66\" r=\"13\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.6\"/><text x=\"432\" y=\"71.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#222\">1<\/text><line x1=\"245\" y1=\"146\" x2=\"420\" y2=\"128\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"432\" cy=\"126\" r=\"13\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.6\"/><text x=\"432\" y=\"131.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#222\">2<\/text><line x1=\"271\" y1=\"196\" x2=\"320\" y2=\"222\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"320\" y1=\"222\" x2=\"420\" y2=\"222\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"432\" cy=\"222\" r=\"13\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.6\"/><text x=\"432\" y=\"227.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#222\">3<\/text><text x=\"24\" y=\"36\" text-anchor=\"middle\" font-size=\"14\" fill=\"#222\">表側<\/text><text x=\"24\" y=\"200\" text-anchor=\"middle\" font-size=\"14\" fill=\"#222\">裏側<\/text><text x=\"180\" y=\"230\" text-anchor=\"middle\" font-size=\"15\" fill=\"#222\">葉の断面<\/text><\/svg>",
+ "js": "<svg viewBox=\"0 0 328 176\" role=\"img\" aria-label=\"蒸散の実験の表\"><rect x=\"4\" y=\"4\" width=\"190\" height=\"36\" fill=\"#eef2f6\" stroke=\"#666\"/><text x=\"99.0\" y=\"27.4\" text-anchor=\"middle\" font-size=\"15\" fill=\"#222\">条件<\/text><rect x=\"194\" y=\"4\" width=\"130\" height=\"36\" fill=\"#eef2f6\" stroke=\"#666\"/><text x=\"259.0\" y=\"27.4\" text-anchor=\"middle\" font-size=\"15\" fill=\"#222\">水の減った量<\/text><rect x=\"4\" y=\"40\" width=\"190\" height=\"36\" fill=\"#eef2f6\" stroke=\"#666\"/><text x=\"99.0\" y=\"63.4\" text-anchor=\"middle\" font-size=\"15\" fill=\"#222\">A 何もぬらない<\/text><rect x=\"194\" y=\"40\" width=\"130\" height=\"36\" fill=\"#fff\" stroke=\"#666\"/><text x=\"259.0\" y=\"63.4\" text-anchor=\"middle\" font-size=\"15\" fill=\"#222\">6.0 g<\/text><rect x=\"4\" y=\"76\" width=\"190\" height=\"36\" fill=\"#eef2f6\" stroke=\"#666\"/><text x=\"99.0\" y=\"99.4\" text-anchor=\"middle\" font-size=\"15\" fill=\"#222\">B 葉の表にワセリン<\/text><rect x=\"194\" y=\"76\" width=\"130\" height=\"36\" fill=\"#fff\" stroke=\"#666\"/><text x=\"259.0\" y=\"99.4\" text-anchor=\"middle\" font-size=\"15\" fill=\"#222\">4.6 g<\/text><rect x=\"4\" y=\"112\" width=\"190\" height=\"36\" fill=\"#eef2f6\" stroke=\"#666\"/><text x=\"99.0\" y=\"135.4\" text-anchor=\"middle\" font-size=\"15\" fill=\"#222\">C 葉の裏にワセリン<\/text><rect x=\"194\" y=\"112\" width=\"130\" height=\"36\" fill=\"#fff\" stroke=\"#666\"/><text x=\"259.0\" y=\"135.4\" text-anchor=\"middle\" font-size=\"15\" fill=\"#222\">1.8 g<\/text><text x=\"324\" y=\"168.7\" text-anchor=\"end\" font-size=\"13\" fill=\"#222\">葉の数や大きさは同じ<\/text><\/svg>",
  "blood": "<svg viewBox=\"0 0 460 354\" role=\"img\" aria-label=\"血液の循環の図\"><path d=\"M186 296 H112 V151 H186\" fill=\"none\" stroke=\"#4a74c9\" stroke-width=\"11\" stroke-linejoin=\"round\"/><path d=\"M150 170 V130\" fill=\"none\" stroke=\"#fff\" stroke-width=\"17\"/><path d=\"M186 188 H150 V40 H192\" fill=\"none\" stroke=\"#4a74c9\" stroke-width=\"11\" stroke-linejoin=\"round\"/><path d=\"M268 40 H312 V151 H274\" fill=\"none\" stroke=\"#d9534f\" stroke-width=\"11\" stroke-linejoin=\"round\"/><path d=\"M274 190 H334 V296 H272\" fill=\"none\" stroke=\"#d9534f\" stroke-width=\"11\" stroke-linejoin=\"round\"/><rect x=\"190\" y=\"18\" width=\"80\" height=\"46\" rx=\"16\" fill=\"#f7d7dc\" stroke=\"#a5606c\" stroke-width=\"1.6\"/><text x=\"230\" y=\"46\" text-anchor=\"middle\" font-size=\"17\" fill=\"#222\">肺<\/text><rect x=\"186\" y=\"274\" width=\"90\" height=\"44\" rx=\"14\" fill=\"#f3e6cf\" stroke=\"#9a7a42\" stroke-width=\"1.6\"/><text x=\"231\" y=\"302\" text-anchor=\"middle\" font-size=\"16\" fill=\"#222\">全身<\/text><rect x=\"184\" y=\"136\" width=\"46\" height=\"30\" fill=\"#b9caf0\" stroke=\"#333\"/><rect x=\"230\" y=\"136\" width=\"46\" height=\"30\" fill=\"#f4bcb9\" stroke=\"#333\"/><rect x=\"184\" y=\"166\" width=\"46\" height=\"40\" fill=\"#b9caf0\" stroke=\"#333\"/><rect x=\"230\" y=\"166\" width=\"46\" height=\"40\" fill=\"#f4bcb9\" stroke=\"#333\"/><text x=\"207\" y=\"156\" text-anchor=\"middle\" font-size=\"12\" fill=\"#222\">右心房<\/text><text x=\"253\" y=\"156\" text-anchor=\"middle\" font-size=\"12\" fill=\"#222\">左心房<\/text><text x=\"207\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" fill=\"#222\">右心室<\/text><text x=\"253\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" fill=\"#222\">左心室<\/text><polygon points=\"145,104 155,104 150,94\" fill=\"#fff\"/><polygon points=\"307,96 317,96 312,106\" fill=\"#fff\"/><polygon points=\"329,242 339,242 334,252\" fill=\"#fff\"/><polygon points=\"107,234 117,234 112,224\" fill=\"#fff\"/><line x1=\"150\" y1=\"76\" x2=\"82\" y2=\"60\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"70\" cy=\"56\" r=\"13\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.6\"/><text x=\"70\" y=\"61.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#222\">1<\/text><line x1=\"312\" y1=\"76\" x2=\"380\" y2=\"60\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"392\" cy=\"56\" r=\"13\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.6\"/><text x=\"392\" y=\"61.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#222\">2<\/text><line x1=\"334\" y1=\"262\" x2=\"392\" y2=\"262\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"405\" cy=\"262\" r=\"13\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.6\"/><text x=\"405\" y=\"267.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#222\">3<\/text><line x1=\"112\" y1=\"262\" x2=\"62\" y2=\"262\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"50\" cy=\"262\" r=\"13\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.6\"/><text x=\"50\" y=\"267.5\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#222\">4<\/text><text x=\"230\" y=\"344\" text-anchor=\"middle\" font-size=\"14\" fill=\"#222\">血液の循環（体を正面から見た図）<\/text><\/svg>",
+ "da": "<svg viewBox=\"0 0 444 140\" role=\"img\" aria-label=\"だ液の実験の表\"><rect x=\"4\" y=\"4\" width=\"152\" height=\"36\" fill=\"#eef2f6\" stroke=\"#666\"/><text x=\"80.0\" y=\"27.0\" text-anchor=\"middle\" font-size=\"14\" fill=\"#222\">試験管<\/text><rect x=\"156\" y=\"4\" width=\"132\" height=\"36\" fill=\"#eef2f6\" stroke=\"#666\"/><text x=\"222.0\" y=\"27.0\" text-anchor=\"middle\" font-size=\"14\" fill=\"#222\">ヨウ素液<\/text><rect x=\"288\" y=\"4\" width=\"152\" height=\"36\" fill=\"#eef2f6\" stroke=\"#666\"/><text x=\"364.0\" y=\"27.0\" text-anchor=\"middle\" font-size=\"14\" fill=\"#222\">ベネジクト液（加熱）<\/text><rect x=\"4\" y=\"40\" width=\"152\" height=\"36\" fill=\"#eef2f6\" stroke=\"#666\"/><text x=\"80.0\" y=\"63.0\" text-anchor=\"middle\" font-size=\"14\" fill=\"#222\">A デンプン＋だ液<\/text><rect x=\"156\" y=\"40\" width=\"132\" height=\"36\" fill=\"#fff\" stroke=\"#666\"/><text x=\"222.0\" y=\"63.0\" text-anchor=\"middle\" font-size=\"14\" fill=\"#222\">変化なし<\/text><rect x=\"288\" y=\"40\" width=\"152\" height=\"36\" fill=\"#fff\" stroke=\"#666\"/><text x=\"364.0\" y=\"63.0\" text-anchor=\"middle\" font-size=\"14\" fill=\"#222\">赤褐色の沈殿<\/text><rect x=\"4\" y=\"76\" width=\"152\" height=\"36\" fill=\"#eef2f6\" stroke=\"#666\"/><text x=\"80.0\" y=\"99.0\" text-anchor=\"middle\" font-size=\"14\" fill=\"#222\">B デンプン＋水<\/text><rect x=\"156\" y=\"76\" width=\"132\" height=\"36\" fill=\"#fff\" stroke=\"#666\"/><text x=\"222.0\" y=\"99.0\" text-anchor=\"middle\" font-size=\"14\" fill=\"#222\">青紫色<\/text><rect x=\"288\" y=\"76\" width=\"152\" height=\"36\" fill=\"#fff\" stroke=\"#666\"/><text x=\"364.0\" y=\"99.0\" text-anchor=\"middle\" font-size=\"14\" fill=\"#222\">変化なし<\/text><text x=\"440\" y=\"132.7\" text-anchor=\"end\" font-size=\"13\" fill=\"#222\">約40℃で10分間あたためた<\/text><\/svg>",
  "wx": "<svg viewBox=\"0 0 470 226\" role=\"img\" aria-label=\"天気図の記号\"><line x1=\"168.4\" y1=\"131.6\" x2=\"234.9\" y2=\"65.1\" stroke=\"#222\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"234.9\" y1=\"65.1\" x2=\"267.7\" y2=\"73.9\" stroke=\"#222\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"222.1\" y1=\"77.9\" x2=\"255.0\" y2=\"86.7\" stroke=\"#222\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"209.4\" y1=\"90.6\" x2=\"242.2\" y2=\"99.4\" stroke=\"#222\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"150\" cy=\"150\" r=\"26\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"4\"/><line x1=\"150.0\" y1=\"124.0\" x2=\"150.0\" y2=\"176.0\" stroke=\"#222\" stroke-width=\"4\" stroke-linecap=\"round\"/><g transform=\"translate(360 110)\"><line x1=\"0\" y1=\"48\" x2=\"0\" y2=\"-48\" stroke=\"#222\" stroke-width=\"1.6\"/><line x1=\"-48\" y1=\"0\" x2=\"48\" y2=\"0\" stroke=\"#222\" stroke-width=\"1.6\"/><polygon points=\"-5,-40 5,-40 0,-52\" fill=\"#222\"/><\/g><text x=\"360\" y=\"52\" text-anchor=\"middle\" font-size=\"15\" fill=\"#222\">北<\/text><text x=\"360\" y=\"176\" text-anchor=\"middle\" font-size=\"15\" fill=\"#222\">南<\/text><text x=\"420\" y=\"115\" text-anchor=\"middle\" font-size=\"15\" fill=\"#222\">東<\/text><text x=\"300\" y=\"115\" text-anchor=\"middle\" font-size=\"15\" fill=\"#222\">西<\/text><text x=\"235\" y=\"215\" text-anchor=\"middle\" font-size=\"15\" fill=\"#222\">天気図の記号<\/text><\/svg>"
 };
 // UN: 単元（p 要点 / q [問題, 正解, 誤, 誤, 解説] / f 図 / o 年代順）
@@ -1207,11 +1793,12 @@ let D={best:{},bad:{}};try{D=Object.assign(D,JSON.parse(localStorage.getItem(KEY
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
 let S={u:null,q:null};
 const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const item=(u,i)=>{const[q,a,b,c,w]=u.q[i];return{id:u.id+'-'+i,q,a,o:shuf([a,b,c]),w,f:/図の/.test(q)?u.f:null}};
+const item=(u,i)=>{const[q,a,b,c,w,g]=u.q[i];return{id:u.id+'-'+i,q,a,o:shuf([a,b,c]),w,f:g||(/図の/.test(q)?u.f:null),x:u.x?u.id:null}};
 const all=()=>UN.flatMap(u=>u.q.map((_,i)=>item(u,i)));
 const uni=id=>UN.find(u=>u.id===id);
-const make=k=>k==='mix'?shuf(all()).slice(0,20):k==='bad'?shuf(all().filter(x=>D.bad[x.id])):k[0]==='o'?[{q:'古い順に並べよう',ord:uni(k.slice(1)).o.map(x=>x[0]),w:uni(k.slice(1)).o.map(x=>`${x[1]}　${x[0]}`).join('<br>')}]:shuf(uni(k).q.map((_,i)=>item(uni(k),i)));
+const make=k=>k==='mix'?shuf(all()).slice(0,20):k==='bad'?shuf(all().filter(x=>D.bad[x.id])):k[0]==='o'?[{q:uni(k.slice(1)).ol||'古い順に並べよう',ord:uni(k.slice(1)).o.map(x=>x[0]),w:uni(k.slice(1)).o.map(x=>`${x[1]}　${x[0]}`).join('<br>')}]:k.endsWith('x')?shuf(uni(k.slice(0,-1)).q.map((_,i)=>item(uni(k.slice(0,-1)),i)).slice(uni(k.slice(0,-1)).n)):shuf(uni(k).q.map((_,i)=>item(uni(k),i)).slice(0,uni(k).n||999));
 const badge=id=>{const b=D.best[id];return`<span>${b==null?'まだ':b===1?'<b class="ok">一回で全問正解</b>':'最高 '+Math.round(b*100)+'%'}</span>`};
+const pas=x=>`<h3 class="pt2">${x.t}</h3><p class="s">${x.n}</p>${x.p.map(t=>`<p class="pas">${t}</p>`).join('')}`;
 const fig=f=>f?`<div class="fig">${FIG[f]}</div>`:'';
 function begin(k){const q=make(k);if(!q.length)return;S.q={k,q,n:q.length,miss:0,cur:null,ok:null,put:[],mix:null};nx();scrollTo(0,0)}
 function nx(){const z=S.q;Object.assign(z,{ok:null,cur:null,put:[]});const c=z.q[0];if(c?.ord){do z.mix=shuf(c.ord.map((_,i)=>i));while(z.mix.every((x,i)=>x===i))}
@@ -1219,16 +1806,16 @@ function nx(){const z=S.q;Object.assign(z,{ok:null,cur:null,put:[]});const c=z.q
 function quiz(){const z=S.q,c=z.q[0];
   if(!c){app.innerHTML=`<div class="q"><h2>おわり！</h2><p><span class="sc">${z.n-z.miss}</span> / ${z.n} 問を一回で正解</p><div class="row">${z.k==='bad'?'':`<button class="go" data-set="${z.k}">もう一度</button>`}<button data-act="menu">単元の一覧へ</button></div></div>`;return}
   const d=z.ok!=null,left=z.q.length;let b;
-  if(c.ord)b=`<div class="chips col">${z.put.map((i,k)=>`<button data-off="${k}" ${d?'disabled':''}>${k+1}. ${c.ord[i]}</button>`).join('')||'<span class="s">古いものから順に押そう。もう一度押すと外れます</span>'}</div><div class="chips f col">${d?'':z.mix.filter(i=>!z.put.includes(i)).map(i=>`<button data-put="${i}">${c.ord[i]}</button>`).join('')}</div>${d?'':`<button class="go wide" data-act="chk" ${z.put.length<c.ord.length?'disabled':''}>答え合わせ</button>`}`;
+  if(c.ord)b=`<div class="chips col">${z.put.map((i,k)=>`<button data-off="${k}" ${d?'disabled':''}>${k+1}. ${c.ord[i]}</button>`).join('')||'<span class="s">順に押そう。もう一度押すと外れます</span>'}</div><div class="chips f col">${d?'':z.mix.filter(i=>!z.put.includes(i)).map(i=>`<button data-put="${i}">${c.ord[i]}</button>`).join('')}</div>${d?'':`<button class="go wide" data-act="chk" ${z.put.length<c.ord.length?'disabled':''}>答え合わせ</button>`}`;
   else b=`<div class="opt">${c.o.map((o,i)=>`<button data-o="${i}" ${d?'disabled':''} class="${d?(o===c.a?'r':i===z.cur?'x':''):''}">${o}</button>`).join('')}</div>`;
-  app.innerHTML=`<div class="q"><div class="row" style="justify-content:space-between;margin:0"><span class="s">残り ${left} 問</span><button data-act="menu">やめる</button></div><div class="bar"><i style="width:${(z.n-left)/z.n*100}%"></i></div>${fig(c.f)}<p class="qt">${c.q}</p>${b}
+  app.innerHTML=`<div class="q"><div class="row" style="justify-content:space-between;margin:0"><span class="s">残り ${left} 問</span><button data-act="menu">やめる</button></div><div class="bar"><i style="width:${(z.n-left)/z.n*100}%"></i></div>${c.x?`<details open class="px"><summary>本文</summary>${pas(uni(c.x).x)}</details>`:''}${fig(c.f)}<p class="qt">${c.q}</p>${b}
   ${d?`<div class="why"><b class="${z.ok?'ok':'ng'}">${z.ok?'正解！':'ちがいます'}</b><p>${c.ord?'':`答え：<b>${c.a}</b>`}${c.w?(c.ord?'':'<br>')+c.w:''}</p></div><button class="go wide" id="next" data-act="next">次へ</button>`:''}</div>`;
   if(d)$('next').focus()}
 function done(ok){const z=S.q,c=z.q[0];z.ok=ok;if(!ok){if(!c.m){c.m=1;z.miss++}if(c.id)D.bad[c.id]=1}else if(c.id&&!c.m)delete D.bad[c.id];save();draw()}
 function home(){const n=Object.keys(D.bad).length;
   app.innerHTML=`<h2>範囲の${UN.length}単元</h2><p class="s">要点を読んでから問題へ。間違えた問題は「苦手だけ」にたまり、次に一回で正解すると消えます。</p><div class="row"><button class="go" data-set="bad" ${n?'':'disabled'}>苦手だけ（${n}）</button><button data-set="mix">全範囲から20問</button></div>
-  <div class="menu">${UN.map((u,i)=>`<button data-u="${i}">${i+1}. ${u.t}${badge(u.id)}</button>`).join('')}</div>`}
-function unit(){const u=UN[S.u];app.innerHTML=`<button data-act="menu">← 単元の一覧</button><h2 style="margin:14px 0 8px">${S.u+1}. ${u.t}</h2><div class="row"><button class="go" data-set="${u.id}">問題を解く（${u.q.length}問）</button>${u.o?`<button data-set="o${u.id}">年代順に並べる</button>`:''}</div>${u.p.map(([h,t])=>`<div class="pt"><b>${h}</b><p>${t}</p></div>`).join('')}`}
+  <div class="menu">${UN.map((u,i)=>`<button data-u="${i}">${i+1}. <span style="flex:1;color:inherit;font-size:17px">${u.t}</span>${u.n?`<span style="text-align:right">基本 ${badge(u.id)}<br>考える ${badge(u.id+'x')}</span>`:badge(u.id)}</button>`).join('')}</div>`}
+function unit(){const u=UN[S.u];app.innerHTML=`<button data-act="menu">← 単元の一覧</button><h2 style="margin:14px 0 8px">${S.u+1}. ${u.t}</h2><div class="row"><button class="go" data-set="${u.id}">${u.n?'基本の問題':'問題を解く'}（${u.n||u.q.length}問）</button>${u.n?`<button class="go" data-set="${u.id}x">考える問題（${u.q.length-u.n}問）</button>`:''}${u.o?`<button data-set="o${u.id}">${u.ol?'順番に並べる':'年代順に並べる'}</button>`:''}</div>${u.p.map(([h,t])=>`<div class="pt"><b>${h}</b><p>${t}</p></div>`).join('')}${u.x?`<div class="px" style="margin-top:20px">${pas(u.x)}</div>`:''}`}
 function draw(){S.q?quiz():S.u!=null?unit():home()}
 const acts={menu(){S.q=S.u=null;draw();scrollTo(0,0)},next(){const z=S.q,c=z.q.shift();if(!z.ok)z.q.push(c);nx();scrollTo(0,0)},chk(){done(S.q.put.every((i,k)=>i===k))}};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;

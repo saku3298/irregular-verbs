@@ -47,13 +47,13 @@ const count=(k,re)=>Object.keys(get(k).best||{}).filter(x=>re.test(x)).length;
 $('r').textContent=`問題 ${count('reading2',/^[01]/)} / 14セットに挑戦`;
 $('g').textContent=`文法 ${count('grammar7',/^u/)} / 7単元に挑戦`;
 const weak=k=>{const b=Object.keys(get(k).bad||{}).length;return b?`、苦手 ${b}問`:''};
-$('sc').textContent=`${count('science1',/^[cbw]\d/)} / 9単元に挑戦${weak('science1')}`;
+$('sc').textContent=`${count('science1',/^[cbw]\d$/)} / 9単元に挑戦${weak('science1')}`;
 $('ma').textContent=`${count('math1',/^m\d/)} / 6単元に挑戦${weak('math1')}`;
 $('ko').textContent=`${count('kokugo1',/^k\d/)} / 8単元に挑戦${weak('kokugo1')}`;
 $('m4').textContent=`${count('math4',/^t\d/)} / 6単元に挑戦${weak('math4')}`;
-$('we').textContent=`${count('sci3',/^v\d/)} / 5単元に挑戦${weak('sci3')}`;
+$('we').textContent=`${count('sci3',/^v\d$/)} / 5単元に挑戦${weak('sci3')}`;
 $('mu').textContent=`${count('music1',/^e\d/)} / 6単元に挑戦${weak('music1')}`;
-{const q=get('quest1');let x=q.xp||0,l=1;while(x>=30+15*(l-1)){x-=30+15*(l-1);l++}$('qu').textContent=q.xp?`Lv ${l}、${Object.keys(q.clear||{}).length} / 12階クリア`:'問題に答えて塔をのぼる'}
-$('so').textContent=`${count('social1',/^[gh]\d/)} / 5単元に挑戦${weak('social1')}`;
+{const q=get('quest1');let x=q.xp||0,l=1;while(x>=30+15*(l-1)){x-=30+15*(l-1);l++}$('qu').textContent=q.xp?`Lv ${l}、${Object.keys(q.clear||{}).length} / 20階クリア`:'問題に答えて塔をのぼる'}
+$('so').textContent=`${count('social1',/^[gh]\d$/)} / 5単元に挑戦${weak('social1')}`;
 }
 </script></body></html>

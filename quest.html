@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>歴史の塔</title>
-<meta name="claude:search" content="歴史の問題に答えて敵をたおし、塔をのぼるRPG風の学習ゲーム。古代と室町時代の一問一答45問、レベルアップ、技、ボス戦がある。暗い緑の石の塔とドット絵の画面。history quiz RPG。">
+<meta name="claude:search" content="歴史の問題に答えて敵をたおし、塔をのぼるRPG風の学習ゲーム。古代と室町時代の75問、レベルアップ、技、ボス戦がある。暗い緑の石の塔とドット絵の画面。history quiz RPG。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#12201b;--stone:#264036;--edge:#3f6455;--ink:#f6eed9;--sub:#b5c7bb;--red:#e2562d;--gold:#ffd166;--ok:#8be09b;--win:#0b1411}
@@ -11,7 +11,7 @@ main{max-width:640px;margin:auto;padding:14px 14px 48px}h1,h2,p{margin:0;font-we
 button{font:inherit;color:inherit;min-height:48px;padding:9px 14px;border:2px solid var(--edge);border-radius:6px;background:var(--stone);cursor:pointer}button:disabled{opacity:.4;cursor:default}
 .go{background:var(--red);border-color:#ffb39a;color:#fff;width:100%;font-size:19px}.win{background:var(--win);border:3px solid var(--ink);border-radius:8px;padding:12px 14px}
 a:focus-visible,button:focus-visible{outline:3px solid #7fc8ff;outline-offset:2px}.s{color:var(--sub);font-size:15px}.gold{color:var(--gold)}.ok{color:var(--ok)}.ng{color:#ff9d84}
-svg.px{display:block;shape-rendering:crispEdges;height:100%;width:auto}
+svg.hd{filter:hue-rotate(150deg) saturate(1.5)}svg.px{display:block;shape-rendering:crispEdges;height:100%;width:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
@@ -173,6 +173,126 @@ const Q={
 "清少納言",
 "紀貫之",
 "清少納言は「枕草子」。"
+],
+[
+"律令制の税のうち、地方の特産物を納めるものを何というか。",
+"調",
+"租",
+"庸",
+"",
+""
+],
+[
+"律令制の税のうち、都での労役のかわりに布を納めるものを何というか。",
+"庸",
+"調",
+"租",
+"",
+""
+],
+[
+"律令制のもとで、九州北部の守りについた兵士を何というか。",
+"防人",
+"国司",
+"地頭",
+"国司は、都から派遣されて国を治めた役人。",
+""
+],
+[
+"聖徳太子が建てたとされ、現存する世界最古の木造建築として知られる寺は何か。",
+"法隆寺",
+"東大寺",
+"唐招提寺",
+"",
+""
+],
+[
+"白村江の戦いに敗れたあと、九州北部に水城や山城が築かれたのはなぜか。",
+"唐や新羅の攻撃に備えるため",
+"蝦夷の攻撃に備えるため",
+"元の攻撃に備えるため",
+"",
+""
+],
+[
+"墾田永年私財法が出されたのはなぜか。",
+"人口がふえるなどして、口分田が不足したから",
+"稲作がおとろえ、口分田が余ったから",
+"貴族が、土地をすべて手放したから",
+"",
+""
+],
+[
+"貴族や寺社が、開墾などによって広げた私有地は、のちに何と呼ばれるようになったか。",
+"荘園",
+"口分田",
+"惣",
+"",
+""
+],
+[
+"奈良時代に、天皇や貴族から農民や防人までの歌を集めてつくられた歌集を何というか。",
+"万葉集",
+"古今和歌集",
+"枕草子",
+"古今和歌集は平安時代。",
+""
+],
+[
+"桓武天皇が、平城京から都を移した理由の1つは何か。",
+"仏教勢力の影響をはなれて、政治を立て直すため",
+"仏教を広めるため、寺の多い所へ移るため",
+"遣唐使を送りやすくするため",
+"",
+""
+],
+[
+"平安時代の初めに、征夷大将軍として蝦夷と戦った人物はだれか。",
+"坂上田村麻呂",
+"足利尊氏",
+"小野妹子",
+"",
+""
+],
+[
+"比叡山に延暦寺を建て、天台宗を広めた人物はだれか。",
+"最澄",
+"空海",
+"鑑真",
+"空海は高野山に金剛峯寺を建て、真言宗を広めた。",
+""
+],
+[
+"藤原氏は、どのようにして政治の実権をにぎったか。",
+"娘を天皇のきさきにし、その子を次の天皇に立てた",
+"武士団を率いて、天皇をたおした",
+"中国の皇帝から、日本国王と認められた",
+"",
+""
+],
+[
+"「この世をば…」とよみ、摂関政治の全盛期を築いた人物はだれか。",
+"藤原道長",
+"中臣鎌足",
+"菅原道真",
+"その子の頼通は、平等院鳳凰堂を建てた。",
+""
+],
+[
+"随筆「枕草子」を書いた人物はだれか。",
+"清少納言",
+"紫式部",
+"紀貫之",
+"",
+""
+],
+[
+"国風文化とは、どのような文化か。",
+"唐の文化をもとに、日本の風土や生活に合わせてつくられた文化",
+"仏教の影響をまったく受けていない文化",
+"武士の力強さを表した文化",
+"かな文字、寝殿造など。",
+""
 ]
 ],
 "h2": [
@@ -350,6 +470,126 @@ const Q={
 "朱印船貿易",
 "南蛮貿易",
 ""
+],
+[
+"元軍との戦いで、日本の武士が苦戦した理由は何か。",
+"集団で戦う戦法や、火薬を使った武器になれていなかったから",
+"海の上だけで戦ったから",
+"騎馬の武士が1人もいなかったから",
+"",
+""
+],
+[
+"モンゴルの襲来のあと、御家人が幕府に不満を持ったのはなぜか。",
+"新しい領地が得られず、十分な恩賞がもらえなかったから",
+"元に領地をうばわれたから",
+"戦いに参加させてもらえなかったから",
+"",
+""
+],
+[
+"永仁の徳政令は、どのような法令か。",
+"御家人が手放した土地を、ただで取りもどさせる法令",
+"新しく開墾した土地の私有を認める法令",
+"戦国大名が領国を治めるための法令",
+"",
+""
+],
+[
+"建武の新政が、2年ほどでくずれたのはなぜか。",
+"公家（貴族）を重んじ、武士の不満が高まったから",
+"武士を重んじ、民衆の不満が高まったから",
+"元軍が再び攻めてきたから",
+"",
+""
+],
+[
+"日明貿易で勘合が使われたのはなぜか。",
+"正式な貿易船と倭寇を区別するため",
+"船の大きさをそろえるため",
+"キリスト教の布教を防ぐため",
+"",
+""
+],
+[
+"琉球王国が貿易で栄えた理由は何か。",
+"日本、中国、東南アジアなどを結ぶ位置にあり、産物をやりとりできたから",
+"国内で金や銀がたくさんとれたから",
+"外国との貿易を禁止していたから",
+"",
+""
+],
+[
+"足利義満が、京都の北山に建てた建物は何か。",
+"金閣",
+"銀閣",
+"平等院鳳凰堂",
+"",
+""
+],
+[
+"畳をしき、ふすまや床の間を設けた、東山文化のころに広まった住居の様式を何というか。",
+"書院造",
+"寝殿造",
+"高床の家",
+"現在の和室のもとになった。",
+""
+],
+[
+"商人や手工業者が、同業者ごとにつくった団体を何というか。",
+"座",
+"惣",
+"町衆",
+"貴族や寺社に税を納めて、営業を独占する権利を認められた。",
+""
+],
+[
+"同じ田畑で、米をつくったあとに麦などをつくることを何というか。",
+"二毛作",
+"二期作",
+"輪中",
+"",
+""
+],
+[
+"馬を使って、物資を運んだ運送業者を何というか。",
+"馬借",
+"土倉",
+"倭寇",
+"",
+""
+],
+[
+"農民などが団結して土倉や酒屋をおそい、借金の帳消しを求めた動きを何というか。",
+"土一揆",
+"元寇",
+"下剋上",
+"",
+""
+],
+[
+"応仁の乱のあと、世の中はどのように変わったか。",
+"幕府の力がおとろえ、戦国大名が各地を支配するようになった",
+"幕府の力が強まり、全国が統一された",
+"天皇中心の政治が始まった",
+"",
+""
+],
+[
+"戦国大名が、領国を治めるために定めた法を何というか。",
+"分国法",
+"大宝律令",
+"御成敗式目",
+"",
+""
+],
+[
+"浄土真宗（一向宗）の信仰で結びついた武士や農民が起こした一揆を何というか。",
+"一向一揆",
+"土一揆",
+"国一揆",
+"加賀（石川県）では、約100年にわたって自治を行った。",
+""
 ]
 ],
 "o1": [
@@ -422,9 +662,12 @@ const SP=`
 4....1....,.4..121...,.41.122111,..11122222,..12223332,.122332222,.125552222,.125611222,.122222233,..12222221,..1222222.,.112151515,1221666666,1222151515,.112222222,...1111111
 .44.......,.544......,..544..111,...5411222,..11222222,.122211222,.125521122,.126511222,.122222211,..12221333,..12155222,..12151666,.111222222,1222133333,1222122222,.111111111
 ....1111,...12222,..122222,..144444,...13333,...13133,...13333,....1333,..112222,.1322222,.1312244,..112222,...12211,...111..`.trim().split('\n').map(r=>r.split(','));
-const px=(i)=>{const g=SP[i],w=g[0].length*2,p=C[i];let s='';g.forEach((r,y)=>[...r,...[...r].reverse()].forEach((c,x)=>{if(c!=='.')s+=`<path d="M${x} ${y}h1.02v1.02h-1.02z" fill="${c==5?'#fff8e8':c==6?'#d93a2b':p[c-1]}"/>`}));return`<svg class="px" viewBox="0 0 ${w} ${g.length}" aria-hidden="true">${s}</svg>`};
+const px=(i,h)=>{const g=SP[i],w=g[0].length*2,p=C[i];let s='';g.forEach((r,y)=>[...r,...[...r].reverse()].forEach((c,x)=>{if(c!=='.')s+=`<path d="M${x} ${y}h1.02v1.02h-1.02z" fill="${c==5?'#fff8e8':c==6?'#d93a2b':p[c-1]}"/>`}));return`<svg class="px${h?' hd':''}" viewBox="0 0 ${w} ${g.length}" aria-hidden="true">${s}</svg>`};
 const DG=[{n:'古代の塔',u:'h1',r:[['邪馬台国の階','はにわ兵',0,[0,1,2,3]],['改新の階','なりひびく銅鐸',1,[4,5,6,7]],['律令の階','木簡おばけ',2,[8,9,10,11]],['奈良の階','ほえる鬼がわら',3,[12,13,14,15]],['平安の階','牛車のあやかし',4,[16,17,18,19]],['最上階','時をくう竜',10,null]]},
-{n:'室町の塔',u:'h2',r:[['蒙古襲来の階','からかさ小僧',5,[0,1,20,2,3]],['幕府の階','てつはう玉',6,[21,4,5,6,7]],['守護大名の階','ころがる永楽銭',7,[22,23,8,9,10]],['海の道の階','大ねずみの船長',8,[11,24,12,13,14]],['戦乱の階','さまようよろい',9,[15,16,17,18,19]],['最上階','応仁の赤おに',11,null]]}];
+{n:'室町の塔',u:'h2',r:[['蒙古襲来の階','からかさ小僧',5,[0,1,20,2,3]],['幕府の階','てつはう玉',6,[21,4,5,6,7]],['守護大名の階','ころがる永楽銭',7,[22,23,8,9,10]],['海の道の階','大ねずみの船長',8,[11,24,12,13,14]],['戦乱の階','さまようよろい',9,[15,16,17,18,19]],['最上階','応仁の赤おに',11,null]]},
+{n:'古代の裏塔',u:'h1',b:20,from:0,r:[['税と兵役の階','強いはにわ兵',0,[20,21,22,23,24]],['土地と都の階','強い木簡おばけ',2,[25,26,27,28,29]],['平安の謎の階','強い牛車のあやかし',4,[30,31,32,33,34]],['最上階','真・時をくう竜',10,null]]},
+{n:'室町の裏塔',u:'h2',b:25,from:1,r:[['元と武士の階','強いてつはう玉',6,[25,26,27,28,29]],['貿易と文化の階','強い大ねずみの船長',8,[30,31,32,33,34]],['一揆と戦乱の階','強いさまようよろい',9,[35,36,37,38,39]],['最上階','真・応仁の赤おに',11,null]]}];
+const BASE={h1:20,h2:25},NF=d=>DG[d].r.length,open=d=>DG[d].from==null||!!D.clear[DG[d].from+'-5'];
 const $=i=>document.getElementById(i),app=$('app'),get=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return{}}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const D=Object.assign({xp:0,hp:20,clear:{},m:{},d:0,b:null,bonus:0,day:'',snd:0},get('quest1'));
 const save=()=>put('quest1',D),bad=()=>get('social1').bad||{},setBad=(id,on)=>{const s=get('social1');s.bad=s.bad||{};if(on)s.bad[id]=1;else delete s.bad[id];put('social1',s)};
@@ -437,37 +680,37 @@ let V='home',W=null;
 const stat=()=>{const v=lvl(D.xp);return`<div class="win st"><b>Lv ${v.l}</b><div><small>HP ${D.hp} / ${max()}</small><div class="bar"><i style="width:${D.hp/max()*100}%"></i></div></div><div><small>次のLvまで ${v.n-v.x}</small><div class="bar x"><i style="width:${v.x/v.n*100}%"></i></div></div></div>`};
 const top=()=>`<div class="top"><a href="index.html">← メニュー</a><button data-a="snd" aria-pressed="${!!D.snd}">音 ${D.snd?'あり':'なし'}</button></div>`;
 const late=()=>{const h=new Date().getHours();return h>=22||h<5};
-const at=d=>{const i=DG[d].r.findIndex((_,i)=>!D.clear[d+'-'+i]);return i<0?6:i};
+const at=d=>{const i=DG[d].r.findIndex((_,i)=>!D.clear[d+'-'+i]);return i<0?NF(d):i};
 const weak=()=>Object.keys(bad()).filter(k=>/^h[12]-/.test(k)&&qs(k));
 
 function home(){const g=DG[D.d],n=at(D.d),left=Math.round((new Date(2027,0,8)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5),w=weak().length,b=D.b;
   app.innerHTML=`${top()}<h1>歴史の塔</h1><p class="s" style="margin:4px 0 12px">${left>0?`本当のラスボス「実力テスト」まで あと${left}日`:'問題に答えて、塔をのぼろう'}</p>${stat()}
   ${D.bonus?`<p class="gold" style="margin-bottom:10px">よく休んだ！ 次の${D.bonus}問は経験値2倍</p>`:''}${late()?'<p class="gold" style="margin-bottom:10px">もう夜おそい。つづきは残っているので、今日は宿屋で休もう。</p>':''}
-  ${b?`<button class="go" data-a="cont">つづきから：${b.name}と戦う（残り${b.q.length}問）</button>`:n<6?`<button class="go" data-r="${n}">${n+1}階へ：${n===5?'ボスに いどむ':g.r[n][0]}</button>`:`<p class="win gold">${g.n}を制覇した！ ボスには何度でもいどめる。</p>`}
+  ${b?`<button class="go" data-a="cont">つづきから：${b.name}と戦う（残り${b.q.length}問）</button>`:!open(D.d)?`<p class="win gold">${DG[g.from].n}のボスをたおすと、扉が開く。「なぜ？」を問う強い敵がいる。</p>`:n<NF(D.d)?`<button class="go" data-r="${n}">${n+1}階へ：${n===NF(D.d)-1?'ボスに いどむ':g.r[n][0]}</button>`:`<p class="win gold">${g.n}を制覇した！ ボスには何度でもいどめる。</p>`}
   <button data-a="train" style="width:100%;margin-top:8px" ${Object.keys(D.m).length||w?'':'disabled'}>修行の間${w?`（まだたおせていない問題 ${w}）経験値3倍`:'（覚えた問題の復習）'}</button>
-  <div class="tabs">${DG.map((x,i)=>`<button data-d="${i}" aria-pressed="${D.d===i}">${x.n} ${Math.min(at(i),6)}/6</button>`).join('')}</div>
-  <div class="tower">${g.r.map((r,i)=>`<button class="fl ${i<n?'done':i===n?'on':''}" data-r="${i}" ${i>n?'disabled':''}><span>${i===n?px(12):''}</span><div>${i+1}階 ${r[0]}<br><span class="s">${i<n?r[1]+' クリア':i===n?r[1]+'がいる':'？？？'}</span></div><span class="en ${i>n?'dk':''}">${px(r[2])}</span></button>`).join('')}</div>`}
+  <div class="tabs">${DG.map((x,i)=>`<button data-d="${i}" aria-pressed="${D.d===i}">${x.n} ${open(i)?at(i)+'/'+NF(i):'（とじている）'}</button>`).join('')}</div>
+  <div class="tower">${g.r.map((r,i)=>`<button class="fl ${i<n?'done':i===n&&open(D.d)?'on':''}" data-r="${i}" ${i>n||!open(D.d)?'disabled':''}><span>${i===n&&open(D.d)?px(12):''}</span><div>${i+1}階 ${r[0]}<br><span class="s">${i<n?r[1]+' クリア':i===n&&open(D.d)?r[1]+'がいる':'？？？'}</span></div><span class="en ${i>n||!open(D.d)?'dk':''}">${px(r[2],g.b)}</span></button>`).join('')}</div>`}
 
-function begin(name,sp,ids,key,boss){D.b={name,sp,key,boss,q:ids,n:ids.length,h:1+(lvl(D.xp).l/5|0),k:1+(lvl(D.xp).l/6|0),g:0,miss:[]};load();save();V='fight';draw()}
+function begin(name,sp,ids,key,boss){D.b={name,sp,key,boss,q:ids,n:ids.length,h:1+(lvl(D.xp).l/5|0),k:1+(lvl(D.xp).l/6|0),g:0,miss:[],hd:/^(強い|真・)/.test(name)?1:0};load();save();V='fight';draw()}
 function load(){const b=D.b,c=b.q[0];b.ans=null;b.cut=null;b.put=[];b.op=!c?[]:c[0]==='o'?shuf(Q[c].map((_,i)=>i)):shuf(qs(c).slice(1,4))}
 function room(i){const[f,n,s,l]=DG[D.d].r[i],u=DG[D.d].u;
   if(l)return begin(n,s,shuf(l.map(x=>u+'-'+x)),D.d+'-'+i,0);
-  const B=bad(),ids=shuf(Q[u].map((_,k)=>u+'-'+k)).sort((a,b)=>(B[b]?1:0)-(B[a]?1:0)||(D.m[a]||0)-(D.m[b]||0)).slice(0,10);begin(n,s,[...shuf(ids),'o'+u[1]],D.d+'-'+i,1)}
+  const B=bad(),b0=DG[D.d].b||0,ids=shuf((b0?Q[u].slice(b0):Q[u].slice(0,BASE[u])).map((_,k)=>u+'-'+(k+b0))).sort((a,b)=>(B[b]?1:0)-(B[a]?1:0)||(D.m[a]||0)-(D.m[b]||0)).slice(0,10);begin(n,s,[...shuf(ids),'o'+u[1]],D.d+'-'+i,1)}
 function train(){const w=shuf(weak()),r=shuf(Object.keys(D.m).filter(k=>!w.includes(k))).sort((a,b)=>D.m[a]-D.m[b]);begin('かげぼうし',2+(Math.random()*7|0),[...w,...r].slice(0,8),'',0)}
 
 function fight(){const b=D.b,c=b.q[0],a=b.ans,l=lvl(D.xp).l,ord=c[0]==='o',q=ord?null:qs(c);let o;
   if(ord)o=`<div class="op">${b.put.map((i,k)=>`<button class="${a?(a.ok?'r':''):''}" data-off="${k}" ${a?'disabled':''}>${k+1}. ${Q[c][i][0]}</button>`).join('')}${b.op.filter(i=>!b.put.includes(i)).map(i=>`<button data-put="${i}">　 ${Q[c][i][0]}</button>`).join('')}${a?'':`<button class="go" data-a="ord" ${b.put.length<Q[c].length?'disabled':''}>とどめの一撃！</button>`}</div>`;
   else o=`<div class="op">${b.op.map((t,i)=>`<button data-o="${i}" class="${a?(t===q[1]?'r':i===a.i?'x':''):''}" ${a||b.cut===i?'disabled':''}>${t}</button>`).join('')}</div>`;
-  app.innerHTML=`${top()}${stat()}<div class="arena ${b.boss?'b':''} ${a?.ok?'hit':''}"><div class="nm"><span>${b.name}</span><div class="bar"><i style="width:${(b.q.length-(a?.ok?1:0))/b.n*100}%"></i></div></div><div class="e">${px(b.sp)}</div></div>
+  app.innerHTML=`${top()}${stat()}<div class="arena ${b.boss?'b':''} ${a?.ok?'hit':''}"><div class="nm"><span>${b.name}</span><div class="bar"><i style="width:${(b.q.length-(a?.ok?1:0))/b.n*100}%"></i></div></div><div class="e">${px(b.sp,b.hd)}</div></div>
   <div class="win q ${a&&!a.ok?'ouch':''}"><p class="t">${ord?'最後の問題！ 古い順に押そう。':q[0]}</p>${a?`<div class="msg" role="status"><p class="${a.ok?'ok':'ng'}">${a.t}</p>${a.ok?'':`<p>答え：<b>${ord?Q[c].map(x=>x[1]+' '+x[0]).join('<br>'):q[1]}</b></p>`}${!ord&&q[4]?`<p class="s">${q[4]}</p>`:''}</div><button class="go" id="nx" data-a="next">${D.hp<=0?'いったん退却':'つぎへ'}</button>`:''}</div>${o}
   ${a?'':`<div class="sk"><button data-a="heal" ${l<2||!b.h||D.hp>=max()?'disabled':''}>${l<2?'Lv2で「回復」を習得':`回復（あと${b.h}回）`}</button><button data-a="cut" ${l<4||!b.k||ord||b.cut!=null?'disabled':''}>${l<4?'Lv4で「見破る」を習得':`見破る：1つ消す（あと${b.k}回）`}</button></div><button data-a="home" style="width:100%;margin-top:8px">セーブして塔の外へ</button>`}`;
   $('nx')?.focus({preventScroll:true})}
 function hit(ok,i){const b=D.b,c=b.q[0],ord=c[0]==='o',l=lvl(D.xp).l;let t;
-  if(ok){const w=!ord&&bad()[c],again=b.miss.includes(c),m=D.m[c]||0;let x=ord?40:again?5:w?30:m>1?3:m?8:10;
+  if(ok){const w=!ord&&bad()[c],again=b.miss.includes(c),m=D.m[c]||0;let x=ord?40:again?5:w?30:m>1?3:m?8:b.hd?20:10;
     if(D.bonus&&!ord){x*=2;D.bonus--}D.xp+=x;b.g+=x;t=`${w&&!again?'会心の一撃！ 苦手をたおした！':'命中！'} ${(8+l*3)*(w&&!again?2:1)}のダメージ。経験値 +${x}`;
     if(!ord&&!again){D.m[c]=m+1;if(w)setBad(c,0)}
     const l2=lvl(D.xp).l;if(l2>l){D.hp=max();t+=`<br><span class="gold">レベルアップ！ Lv ${l2} になった。HPが全回復した。${l2===2?'「回復」を覚えた！':l2===4?'「見破る」を覚えた！':''}</span>`;beep(523,659,784,1047)}else beep(660,880)}
-  else{const h=b.boss?7:4+D.d;D.hp=Math.max(0,D.hp-h);t=`${b.name}の反撃！ ${h}のダメージを受けた。`;if(!b.miss.includes(c))b.miss.push(c);if(!ord)setBad(c,1);beep(180,120)}
+  else{const h=(b.boss?7:4+D.d%2)+(b.hd?3:0);D.hp=Math.max(0,D.hp-h);t=`${b.name}の反撃！ ${h}のダメージを受けた。`;if(!b.miss.includes(c))b.miss.push(c);if(!ord)setBad(c,1);beep(180,120)}
   b.ans={ok,i,t};save();draw()}
 function next(){const b=D.b,c=b.q.shift();if(!b.ans.ok)b.q.splice(Math.min(b.q[b.q.length-1]?.[0]==='o'?b.q.length-1:b.q.length,3),0,c);
   if(D.hp<=0){D.hp=max();load();save();V='lose';return draw()}
@@ -475,14 +718,14 @@ function next(){const b=D.b,c=b.q.shift();if(!b.ans.ok)b.q.splice(Math.min(b.q[b
     const up=lvl(D.xp).l>l;D.hp=up?max():Math.min(max(),D.hp+(max()/2|0));W={...b,up};D.b=null;V='won';beep(523,659,784)}else load();save();draw()}
 function won(){const v=lvl(D.xp),n=at(D.d),g=DG[D.d],r=g.r[n];
   app.innerHTML=`${top()}${stat()}<div class="win"><h2>${W.name}を たおした！</h2><p class="gold">経験値 合計 +${W.g}</p>${W.up?`<p class="lv">レベルアップ！ Lv ${v.l}</p>`:''}<p>${W.miss.length?`てこずった問題：${W.miss.length}問。修行の間でたおすと経験値3倍。`:'一度も間違えずに勝った！'}</p></div>
-  ${W.key&&r?`<div class="nx"><span>${px(r[2])}</span><p>${n+1}階の扉が少し開いている……<br>${n===5?'<span class="ng">ボスの気配がする！</span>':'何かがこちらを見ている。'}</p></div><p style="text-align:center;margin-bottom:10px">あと <span class="gold">${v.n-v.x}</span> で Lv ${v.l+1}</p>${late()?'':`<button class="go" data-r="${n}">${n+1}階へ進む</button>`}`:W.key&&W.boss?`<p class="win gold" style="margin-top:12px">${g.n}を制覇した！ この時代は、もうきみの力になっている。</p>`:''}
+  ${W.key&&r?`<div class="nx"><span>${px(r[2],g.b)}</span><p>${n+1}階の扉が少し開いている……<br>${n===NF(D.d)-1?'<span class="ng">ボスの気配がする！</span>':'何かがこちらを見ている。'}</p></div><p style="text-align:center;margin-bottom:10px">あと <span class="gold">${v.n-v.x}</span> で Lv ${v.l+1}</p>${late()?'':`<button class="go" data-r="${n}">${n+1}階へ進む</button>`}`:W.key&&W.boss?`<p class="win gold" style="margin-top:12px">${g.n}を制覇した！ ${g.b?'この時代は、もうきみの力になっている。':`どこかで、${DG[D.d+2].n}の扉が開く音がした……`}</p>${g.b?'':`<button class="go" style="margin-top:10px" data-d="${D.d+2}">裏塔を見に行く</button>`}`:''}
   <button data-a="home" style="width:100%;margin-top:8px">${late()?'もう夜おそい。宿屋で休む':'セーブして休む'}</button><p class="s" style="margin-top:8px">日をあけて来ると、最初の5問は経験値2倍になる。</p>`}
 function lose(){app.innerHTML=`${top()}${stat()}<div class="win"><h2>いったん退却した</h2><p>休んでHPが全回復した。${D.b.name}へのダメージと経験値は、そのまま残っている。</p></div><button class="go" style="margin-top:12px" data-a="cont">もう一度いどむ（残り${D.b.q.length}問）</button><button data-a="home" style="width:100%;margin-top:8px">セーブして塔の外へ</button>`}
 function draw(){({home,fight,won,lose})[V]()}
 const A={snd(){D.snd=D.snd?0:1;save();draw();beep(660)},cont(){V='fight';draw()},train,home(){V='home';draw()},next,heal(){D.b.h--;D.hp=Math.min(max(),D.hp+(max()*.6|0));beep(440,660);save();draw()},cut(){const b=D.b,q=qs(b.q[0]);b.k--;b.cut=shuf([0,1,2].filter(i=>b.op[i]!==q[1]))[0];save();draw()},ord(){hit(D.b.put.every((x,k)=>x===k))}};
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,v0=V;
   if(d.a){const v=V,q=D.b?.q[0];A[d.a]();if(d.a!=='snd'&&(v!==V||q!==D.b?.q[0]))scrollTo(0,0)}
-  else if(d.d){D.d=+d.d;save();draw()}else if(d.r){room(+d.r);scrollTo(0,0)}
+  else if(d.d){D.d=+d.d;V='home';save();draw();if(v0!=='home')scrollTo(0,0)}else if(d.r){room(+d.r);scrollTo(0,0)}
   else if(d.o)hit(D.b.op[d.o]===qs(D.b.q[0])[1],+d.o);else if(d.put){D.b.put.push(+d.put);save();draw()}else if(d.off){D.b.put.splice(d.off,1);save();draw()}});
 if(D.b?.ans&&D.hp<=0)next();else draw();
 }
