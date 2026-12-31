@@ -6,8 +6,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#12201b;--stone:#264036;--edge:#3f6455;--ink:#f6eed9;--sub:#b5c7bb;--red:#e2562d;--gold:#ffd166;--ok:#8be09b;--win:#0b1411}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 DotGothic16,"Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
-main{max-width:640px;margin:auto;padding:14px 14px 48px}h1,h2,p{margin:0;font-weight:400}h1{font-size:30px;line-height:1.2}h2{font-size:22px;line-height:1.4}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP",sans-serif;overflow-x:clip}
+main{max-width:640px;margin:auto;padding:14px 14px 48px}h1,h2,p{margin:0;font-weight:400}h1{font-size:30px;line-height:1.2}h1,h2,.st b,.hud,.lv{font-family:DotGothic16,"Hiragino Sans","Yu Gothic",sans-serif}h2{font-size:22px;line-height:1.4}
 button{font:inherit;color:inherit;min-height:48px;padding:9px 14px;border:2px solid var(--edge);border-radius:6px;background:var(--stone);cursor:pointer}button:disabled{opacity:.4;cursor:default}
 .go{background:var(--red);border-color:#ffb39a;color:#fff;width:100%;font-size:19px}.win{background:var(--win);border:3px solid var(--ink);border-radius:8px;padding:12px 14px}
 a:focus-visible,button:focus-visible{outline:3px solid #7fc8ff;outline-offset:2px}.s{color:var(--sub);font-size:15px}.gold{color:var(--gold)}.ok{color:var(--ok)}.ng{color:#ff9d84}
@@ -22,13 +22,14 @@ svg.hd{filter:hue-rotate(150deg) saturate(1.5)}svg.px{display:block;shape-render
 .tower{margin-top:12px;background:#1b2f28;border:6px solid var(--edge);border-bottom-width:14px;border-radius:10px 10px 0 0;display:flex;flex-direction:column-reverse}
 .fl{display:grid;grid-template-columns:44px 1fr 62px;gap:10px;align-items:center;min-height:76px;padding:5px 12px;width:100%;border:0;border-radius:0;border-top:6px solid var(--edge);text-align:left;background:#0e1814;opacity:1!important}
 .fl:last-child{border-top:0}.fl.on{background:#4b3a1f}.fl.done{background:var(--stone)}.fl>span{height:52px;display:flex;justify-content:center}.fl .dk svg{filter:brightness(0) invert(.36)}.fl.done .en{opacity:.35}
-.arena{height:210px;display:flex;align-items:end;justify-content:center;position:relative;background:linear-gradient(#1b2f28 0 72%,#33544a 72%);border:3px solid var(--edge);border-radius:8px 8px 0 0;padding-bottom:16px}.arena .e{height:150px}.arena.b{height:246px}.arena.b .e{height:176px}
-.arena .nm{position:absolute;left:12px;top:8px;right:12px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}.nm .bar i{background:var(--red)}
-.hit .e{animation:h .4s steps(4)}@keyframes h{0%,60%{filter:brightness(4);transform:translateX(10px)}30%{transform:translateX(-10px)}}.ouch{animation:o .35s}@keyframes o{0%,60%{transform:translateX(-7px)}30%{transform:translateX(7px)}}
-.q{border-radius:0 0 8px 8px;margin-bottom:10px}.q p.t{font-size:20px;line-height:1.55}.op{display:grid;gap:8px}.op button{text-align:left;font-size:18px}.op .r{border-color:var(--ok);color:var(--ok);opacity:1}.op .x{border-color:#ff9d84;color:#ff9d84;opacity:1}
-.sk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.sk button{font-size:15px;padding:6px 8px}.msg{margin:10px 0}.nx{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center;margin:14px 0}.nx>span{height:90px;display:flex;justify-content:center}.nx svg{filter:brightness(0) invert(.42)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .go{grid-column:1/-1}.two input{display:block;width:100%;height:54px;margin-top:4px;font:22px Andika,"Comic Sans MS",sans-serif;color:var(--ink);background:var(--win);border:2px solid var(--ink);border-radius:6px;padding:4px 10px}.en{font:26px/1.4 Andika,"Comic Sans MS",sans-serif}
-.fig{background:#fff;border-radius:6px;padding:6px;max-width:340px;margin:0 auto 10px}.fig svg{display:block;width:100%;height:auto;font-family:"Hiragino Sans","Yu Gothic",sans-serif}sub{font-size:.7em;line-height:0}
+.hud{display:grid;grid-template-columns:84px 1fr;gap:4px 14px;align-items:center;background:linear-gradient(#1b2f28 0 74%,#33544a 74%);border:3px solid var(--edge);border-bottom:0;border-radius:10px 10px 0 0;padding:8px 12px}.hud .e{height:74px;display:flex;justify-content:center}.hud .bar{height:10px}.hud .en1 i{background:var(--red)}.hud p{font-size:15px;line-height:1.5;display:flex;justify-content:space-between;gap:8px}.life{color:#ff7d5c;letter-spacing:2px}
+.hit .e{animation:h .4s steps(4)}@keyframes h{0%,60%{filter:brightness(4);transform:translateX(8px)}30%{transform:translateX(-8px)}}.ouch{animation:o .35s}@keyframes o{0%,60%{transform:translateX(-6px)}30%{transform:translateX(6px)}}
+.card{--ok:#0b7a4b;--sub:#5b5f5c;background:#fffdf7;color:#1d2421;border:3px solid var(--edge);border-top:0;border-radius:0 0 10px 10px;padding:16px 14px}.card .t{font-size:20px;line-height:1.55;font-weight:700;margin-bottom:14px}.card .ng{color:#b8281a}.card .gold{color:#8a5a00;font-weight:700}
+.op{display:grid;gap:8px}.op button{text-align:left;font-size:18px;min-height:52px;background:#fff;border-color:#b9c6bf;color:inherit}.op .go{background:var(--red);color:#fff;text-align:center}.op button:disabled{opacity:.5}.op .r{border-color:var(--ok);color:var(--ok);font-weight:700;opacity:1!important}.op .x{border-color:#b8281a;color:#b8281a;opacity:1!important}
+.msg{background:#eef3ef;border-radius:8px;padding:10px 12px;margin:12px 0}.chest{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;margin-top:12px;border-color:var(--gold)}.chest svg{width:64px;shape-rendering:crispEdges}details{margin-top:14px}summary{cursor:pointer;min-height:44px;padding-top:8px;color:var(--gold)}details p{margin-bottom:10px}
+.sk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.sk button{font-size:15px;padding:6px 8px}.nx{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center;margin:14px 0}.nx>span{height:90px;display:flex;justify-content:center}.nx svg{filter:brightness(0) invert(.42)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .go{grid-column:1/-1}.two input{display:block;width:100%;height:54px;margin-top:4px;font:22px Andika,"Comic Sans MS",sans-serif;color:inherit;background:#fff;border:2px solid #7d8f86;border-radius:6px;padding:4px 10px}.en{font:26px/1.4 Andika,"Comic Sans MS",sans-serif}
+.fig{max-width:340px;margin:0 auto 10px}.fig svg{display:block;width:100%;height:auto;font-family:"Hiragino Sans","Yu Gothic",sans-serif}sub{font-size:.7em;line-height:0}
 .lv{font-size:34px;color:var(--gold);text-align:center;line-height:1.3}
 </style>
 <main id="app"></main>
@@ -1093,7 +1094,8 @@ const {Q,DG,SK,FIG,UF,KEY,NAME,SUB,DAYS}={
 10,
 null
 ]
-]
+],
+"c": "もとの形に a がある catch と teach は aught。bring、buy、think は ought。"
 },
 {
 "n": "書く塔",
@@ -1197,7 +1199,8 @@ null
 11,
 null
 ]
-]
+],
+"c": "まちがえやすいつづりは、written（t が2つ）、meant（a を忘れない）、begun、swum。氏名の2点も忘れずに、ローマ字のフルネームで。"
 }
 ],
 "SK": {},
@@ -1239,8 +1242,9 @@ const px=(i,h)=>{const g=SP[i],w=g[0].length*2,p=C[i];let s='';g.forEach((r,y)=>
 const NF=d=>DG[d].r.length,open=d=>DG[d].from==null||!!D.clear[DG[d].from+'-'+(NF(DG[d].from)-1)],pool=d=>DG[d].r.flatMap(x=>x[3]||[]);
 const $=i=>document.getElementById(i),app=$('app'),get=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return{}}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const HERO=['xp','hp','bonus','day','snd'],pick=(o,f)=>Object.fromEntries(Object.entries(o).filter(([k])=>f===HERO.includes(k)));
-const D={xp:0,hp:20,bonus:0,day:'',snd:0,clear:{},m:{},d:0,b:null,...pick(get(KEY),false),...pick(get('quest1'),true)};
+const D={xp:0,hp:20,bonus:0,day:'',snd:0,clear:{},star:{},lost:null,m:{},d:0,b:null,...pick(get(KEY),false),...pick(get('quest1'),true)};
 const save=()=>{if(KEY==='quest1')put(KEY,D);else{put(KEY,pick(D,false));put('quest1',{...get('quest1'),...pick(D,true)})}};
+const LIFE=3,CH='<svg viewBox="0 0 16 13" aria-hidden="true"><path d="M1 1h14v11H1z" fill="#3a2208"/><path d="M2 2h12v3H2zM2 7h12v4H2z" fill="#b8742a"/><path d="M2 2h12v1H2z" fill="#e2a552"/><path d="M1 5h14v2H1z" fill="#ffd166"/><path d="M7 5h2v4H7z" fill="#fff3c4"/></svg>';
 const typed=c=>c[0]==='w'&&!SK[c.split('-')[0]],un=c=>c.split('-')[0];
 // 不規則動詞の苦手は、不規則動詞アプリの記録 verbs49 と共通（2回続けて正しく書けたら消える）
 const isBad=c=>SK[un(c)]?!!(get(SK[un(c)]).bad||{})[c]:typed(c)&&!!(get('verbs49').st||{})[c.split('-')[1]]?.m;
@@ -1260,45 +1264,50 @@ const late=()=>{const h=new Date().getHours();return h>=22||h<5};
 const at=d=>{const i=DG[d].r.findIndex((_,i)=>!D.clear[d+'-'+i]);return i<0?NF(d):i};
 const weak=()=>Object.keys(Q).filter(u=>u[0]!=='o'&&u!=='v').flatMap(u=>Q[u].map((_,i)=>u+'-'+i)).filter(isBad);
 
-function home(){const g=DG[D.d],n=at(D.d),left=Math.round((new Date(2027,0,8)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5),w=weak().length,b=D.b;
+function home(){const g=DG[D.d],n=at(D.d),left=Math.round((new Date(2027,0,8)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5),w=weak().length,b=D.b,bk=D.d+'-'+(NF(D.d)-1),sc=DG.filter((x,i)=>D.star[i+'-'+(NF(i)-1)]);
   app.innerHTML=`${top()}<h1>${NAME}</h1><p class="s" style="margin:4px 0 12px">${DAYS&&left>0?`本当のラスボス「実力テスト」まで あと${left}日`:SUB}</p>${stat()}
   ${D.bonus?`<p class="gold" style="margin-bottom:10px">よく休んだ！ 次の${D.bonus}問は経験値2倍</p>`:''}${late()?'<p class="gold" style="margin-bottom:10px">もう夜おそい。つづきは残っているので、今日は宿屋で休もう。</p>':''}
-  ${b?`<button class="go" data-a="cont">つづきから：${b.name}と戦う（残り${b.q.length}問）</button>`:!open(D.d)?`<p class="win gold">${DG[g.from].n}のボスをたおすと、扉が開く。強い敵がいる。</p>`:n<NF(D.d)?`<button class="go" data-r="${n}">${n+1}階へ：${n===NF(D.d)-1?'ボスに いどむ':g.r[n][0]}</button>`:`<p class="win gold">${g.n}を制覇した！ ボスには何度でもいどめる。</p>`}
+  ${b?`<button class="go" data-a="cont">つづきから：${b.name}（残り${b.q.length}問）</button>`:!open(D.d)?`<p class="win gold">${DG[g.from].n}のボスをたおすと、扉が開く。強い敵がいる。</p>`:n<NF(D.d)?`<button class="go" data-r="${n}">${n+1}階へ：${n===NF(D.d)-1?'ボスに いどむ':g.r[n][0]}</button>`:D.star[bk]?`<p class="win gold">★ ${g.n}を制覇した！ この範囲は8割以上できている。</p>`:`<button class="go" data-r="${NF(D.d)-1}">ボスに再挑戦して ★ をとる</button>`}
   <button data-a="train" style="width:100%;margin-top:8px" ${Object.keys(D.m).length||w?'':'disabled'}>修行の間${w?`（まだたおせていない問題 ${w}）経験値3倍`:'（覚えた問題の復習）'}</button>
-  <div class="tabs">${DG.map((x,i)=>`<button data-d="${i}" aria-pressed="${D.d===i}">${x.n} ${open(i)?at(i)+'/'+NF(i):'（とじている）'}</button>`).join('')}</div>
-  <div class="tower">${g.r.map((r,i)=>`<button class="fl ${i<n?'done':i===n&&open(D.d)?'on':''}" data-r="${i}" ${i>n||!open(D.d)?'disabled':''}><span>${i===n&&open(D.d)?px(12):''}</span><div>${i+1}階 ${r[0]}<br><span class="s">${i<n?r[1]+' クリア':i===n&&open(D.d)?r[1]+'がいる':'？？？'}</span></div><span class="en ${i>n||!open(D.d)?'dk':''}">${px(r[2],g.b)}</span></button>`).join('')}</div>`}
+  <div class="tabs">${DG.map((x,i)=>`<button data-d="${i}" aria-pressed="${D.d===i}">${x.n} ${open(i)?(D.star[i+'-'+(NF(i)-1)]?'★':at(i)+'/'+NF(i)):'（とじている）'}</button>`).join('')}</div>
+  <div class="tower">${g.r.map((r,i)=>`<button class="fl ${i<n?'done':i===n&&open(D.d)?'on':''}" data-r="${i}" ${i>n||!open(D.d)?'disabled':''}><span>${i===n&&open(D.d)?px(12):''}</span><div>${i+1}階 ${r[0]}<br><span class="s">${i<n?r[1]+' クリア'+(D.star[D.d+'-'+i]?' ★':''):i===n&&open(D.d)?r[1]+'がいる':'？？？'}</span></div><span class="en ${i>n||!open(D.d)?'dk':''}">${px(r[2],g.b)}</span></button>`).join('')}</div>${sc.length?`<details><summary>手に入れた巻物（${sc.length}）</summary>${sc.map(x=>`<p><b class="gold">${x.n}</b><br>${x.c}</p>`).join('')}</details>`:''}<p class="s" style="margin-top:12px">ボスは10問中8問以上、一回で正解するとたおせる。★はその証。</p>`}
 
-function begin(name,sp,ids,key,boss){D.b={name,sp,key,boss,q:ids,n:ids.length,h:1+(lvl(D.xp).l/5|0),k:1+(lvl(D.xp).l/6|0),g:0,miss:[],hd:/^(強い|真・)/.test(name)?1:0};load();save();V='fight';draw()}
+function begin(name,sp,ids,key,boss){D.b={name,sp,key,boss,q:ids,n:ids.length,h:1+(lvl(D.xp).l/5|0),k:1+(lvl(D.xp).l/6|0),g:0,miss:[],r2:1,hd:/^(強い|真・)/.test(name)?1:0};load();save();V='fight';draw()}
 function load(){const b=D.b,c=b.q[0];b.ans=null;b.cut=null;b.put=[];b.v=['',''];b.op=!c||typed(c)?[]:c[0]==='o'?shuf(Q[c].map((_,i)=>i)):shuf(qs(c).slice(1,4))}
 function room(i){const[f,n,s,l]=DG[D.d].r[i],o=DG[D.d].o;
   if(l)return begin(n,s,shuf(l),D.d+'-'+i,0);
-  const ids=shuf(pool(D.d)).sort((a,b)=>isBad(b)-isBad(a)||(D.m[a]||0)-(D.m[b]||0)).slice(0,10);begin(n,s,o?[...shuf(ids),o]:shuf(ids),D.d+'-'+i,1)}
-function train(){const w=shuf(weak()),r=shuf(Object.keys(D.m).filter(k=>k[0]!=='v'&&qs(k)&&!w.includes(k))).sort((a,b)=>D.m[a]-D.m[b]);begin('かげぼうし',2+(Math.random()*7|0),[...w,...r].slice(0,8),'',0)}
+  const ids=shuf(pool(D.d)).slice(0,10);begin(n,s,o?[...shuf(ids),o]:shuf(ids),D.d+'-'+i,1)}
+function train(){const lost=(D.lost?.ids||[]).filter(qs),ret=D.lost?.f,w=shuf(weak()).filter(k=>!lost.includes(k)),r=shuf(Object.keys(D.m).filter(k=>k[0]!=='v'&&qs(k)&&!w.includes(k))).sort((a,b)=>D.m[a]-D.m[b]);D.lost=null;begin('かげぼうし',2+(Math.random()*7|0),lost.length?lost:[...w,...r].slice(0,8),'',0);D.b.ret=lost.length?ret:null;save()}
 
 function fight(){const b=D.b,c=b.q[0],a=b.ans,l=lvl(D.xp).l,ord=c[0]==='o',ty=typed(c),q=ord?null:qs(c);let o;const ansT=ty?q[1].join(' - '):q?.[1],f=q&&(q[5]||(/図の/.test(q[0])?UF[un(c)]:''));
   if(ord)o=`<div class="op">${b.put.map((i,k)=>`<button class="${a?(a.ok?'r':''):''}" data-off="${k}" ${a?'disabled':''}>${k+1}. ${Q[c][i][0]}</button>`).join('')}${b.op.filter(i=>!b.put.includes(i)).map(i=>`<button data-put="${i}">　 ${Q[c][i][0]}</button>`).join('')}${a?'':`<button class="go" data-a="ord" ${b.put.length<Q[c].length?'disabled':''}>とどめの一撃！</button>`}</div>`;
-  else if(ty)o=a?`<div class="win two">${[0,1].map(k=>`<div><small>${['過去形','過去分詞'][k]}</small><p class="${a.v[k]?'ok':'ng'} en">${q[1][k]}</p>${a.v[k]?'':`<s class="s">${esc(b.v[k])||'空らん'}</s>`}</div>`).join('')}</div>`:`<form id="f" class="two">${[0,1].map(k=>`<label>${['過去形','過去分詞'][k]}<input id="i${k}" value="${esc(b.v[k])}" placeholder="${b.cut!=null?q[1][k][0]+'…':''}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label>`).join('')}<button class="go">こうげき！</button></form>`;
+  else if(ty)o=a?`<div class="two">${[0,1].map(k=>`<div><small>${['過去形','過去分詞'][k]}</small><p class="${a.v[k]?'ok':'ng'} en">${q[1][k]}</p>${a.v[k]?'':`<s class="s">${esc(b.v[k])||'空らん'}</s>`}</div>`).join('')}</div>`:`<form id="f" class="two">${[0,1].map(k=>`<label>${['過去形','過去分詞'][k]}<input id="i${k}" value="${esc(b.v[k])}" placeholder="${b.cut!=null?q[1][k][0]+'…':''}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label>`).join('')}<button class="go">こうげき！</button></form>`;
   else o=`<div class="op">${b.op.map((t,i)=>`<button data-o="${i}" class="${a?(t===q[1]?'r':i===a.i?'x':''):''}" ${a||b.cut===i?'disabled':''}>${t}</button>`).join('')}</div>`;
-  app.innerHTML=`${top()}${stat()}<div class="arena ${b.boss?'b':''} ${a?.ok?'hit':''}"><div class="nm"><span>${b.name}</span><div class="bar"><i style="width:${(b.q.length-(a?.ok?1:0))/b.n*100}%"></i></div></div><div class="e">${px(b.sp,b.hd)}</div></div>
-  <div class="win q ${a&&!a.ok?'ouch':''}">${f?`<div class="fig">${FIG[f]}</div>`:''}<p class="t">${ord?'最後の問題！ 古い順に押そう。':q[0]}</p>${a?`<div class="msg" role="status"><p class="${a.ok?'ok':'ng'}">${a.t}</p>${a.ok?'':`<p>答え：<b>${ord?Q[c].map(x=>x[1]+' '+x[0]).join('<br>'):ansT}</b></p>`}${!ord&&q[4]?`<p class="s">${q[4]}</p>`:''}</div><button class="go" id="nx" data-a="next">${D.hp<=0?'いったん退却':'つぎへ'}</button>`:''}</div>${o}
-  ${a?'':`<div class="sk"><button data-a="heal" ${l<2||!b.h||D.hp>=max()?'disabled':''}>${l<2?'Lv2で「回復」を習得':`回復（あと${b.h}回）`}</button><button data-a="cut" ${l<4||!b.k||ord||b.cut!=null?'disabled':''}>${l<4?'Lv4で「見破る」を習得':`見破る：${ty?'頭文字を見る':'1つ消す'}（あと${b.k}回）`}</button></div><button data-a="home" style="width:100%;margin-top:8px">セーブして塔の外へ</button>`}`;
-  $(a?'nx':'i0')?.focus({preventScroll:true})}
+  const v=lvl(D.xp),miss=b.miss.filter(x=>x[0]!=='o').length,out=b.boss?miss>=LIFE:D.hp<=0;
+  app.innerHTML=`<div class="hud ${a?.ok?'hit':''}"><div class="e">${px(b.sp,b.hd)}</div><div><p><span>${b.name}</span><span>残り${b.q.length-(a?.ok?1:0)}問</span></p><div class="bar en1"><i style="width:${(b.q.length-(a?.ok?1:0))/b.n*100}%"></i></div>
+  <p style="margin-top:4px"><span>Lv ${v.l}</span>${b.boss?`<span aria-label="残りライフ ${LIFE-miss}"><span class="life">${'♥'.repeat(Math.max(0,LIFE-miss))}${'♡'.repeat(Math.min(LIFE,miss))}</span></span>`:`<span>HP ${D.hp} / ${max()}</span>`}</p><div class="bar x"><i style="width:${v.x/v.n*100}%"></i></div></div></div>
+  <div class="card ${a&&!a.ok?'ouch':''}">${f?`<div class="fig">${FIG[f]}</div>`:''}<p class="t">${ord?'最後の問題！ 古い順に押そう。':q[0]}</p>${o}${a?`<div class="msg" role="status"><p class="${a.ok?'ok':'ng'}">${a.t}</p>${a.ok?'':`<p>答え：<b>${ord?Q[c].map(x=>x[1]+' '+x[0]).join('<br>'):ansT}</b></p>`}${!ord&&q[4]?`<p class="s">${q[4]}</p>`:''}</div><button class="go" id="nx" data-a="next">${out?'いったん退却':'つぎへ'}</button>`:''}</div>
+  ${a?'':`${b.boss?'<p class="s" style="margin-top:10px">ボスには技が効かない。3問間違えると退却。</p>':`<div class="sk"><button data-a="heal" ${l<2||!b.h||D.hp>=max()?'disabled':''}>${l<2?'Lv2で「回復」を習得':`回復（あと${b.h}回）`}</button><button data-a="cut" ${l<4||!b.k||ord||b.cut!=null?'disabled':''}>${l<4?'Lv4で「見破る」を習得':`見破る：${ty?'頭文字を見る':'1つ消す'}（あと${b.k}回）`}</button></div>`}<div class="sk"><button data-a="home">セーブして外へ</button><button data-a="snd" aria-pressed="${!!D.snd}">音 ${D.snd?'あり':'なし'}</button></div>`}`;
+  if(a){const e=$('nx');e.focus({preventScroll:true});e.scrollIntoView({block:'nearest'})}else $('i0')?.focus({preventScroll:true})}
 function hit(ok,i){const b=D.b,c=b.q[0],ord=c[0]==='o',l=lvl(D.xp).l;let t;
   if(ok){const w=!ord&&isBad(c),again=b.miss.includes(c),m=D.m[c]||0;let x=ord?40:again?5:w?30:m>1?3:m?8:b.hd?20:10;
     if(D.bonus&&!ord){x*=2;D.bonus--}D.xp+=x;b.g+=x;t=`${w&&!again?'会心の一撃！ 苦手をたおした！':'命中！'} ${(8+l*3)*(w&&!again?2:1)}のダメージ。経験値 +${x}`;
     if(!ord&&!again){D.m[c]=m+1;note(c,true)}
     const l2=lvl(D.xp).l;if(l2>l){D.hp=max();t+=`<br><span class="gold">レベルアップ！ Lv ${l2} になった。HPが全回復した。${l2===2?'「回復」を覚えた！':l2===4?'「見破る」を覚えた！':''}</span>`;beep(523,659,784,1047)}else beep(660,880)}
-  else{const h=(b.boss?7:4+D.d%2)+(b.hd?3:0);D.hp=Math.max(0,D.hp-h);t=`${b.name}の反撃！ ${h}のダメージを受けた。`;if(!b.miss.includes(c))b.miss.push(c);if(!ord)note(c,false);beep(180,120)}
+  else{const h=4+D.d%2+(b.hd?3:0),nw=!b.miss.includes(c);if(nw)b.miss.push(c);if(!b.boss)D.hp=Math.max(0,D.hp-h);t=!b.boss?`${b.name}の反撃！ ${h}のダメージを受けた。`:ord||!nw?`${b.name}にかわされた！`:`${b.name}の反撃！ ライフを1つ失った。`;if(!ord)note(c,false);beep(180,120)}
   b.ans={ok,i,t,v:typed(c)?[0,1].map(k=>norm(b.v[k])===qs(c)[1][k]):null};save();draw()}
 function next(){const b=D.b,c=b.q.shift();if(!b.ans.ok)b.q.splice(Math.min(b.q[b.q.length-1]?.[0]==='o'?b.q.length-1:b.q.length,3),0,c);
+  if(b.boss&&b.miss.filter(x=>x[0]!=='o').length>=LIFE){const ids=b.miss.filter(x=>x[0]!=='o');W={...b,ids};D.lost={ids,f:+b.key.split('-')[1]};D.b=null;D.hp=max();save();V='lose';return draw()}
   if(D.hp<=0){D.hp=max();load();save();V='lose';return draw()}
-  if(!b.q.length){const first=b.key&&!D.clear[b.key],l=lvl(D.xp).l;if(first){D.clear[b.key]=1;D.xp+=b.boss?60:20;b.g+=b.boss?60:20}
-    const up=lvl(D.xp).l>l;D.hp=up?max():Math.min(max(),D.hp+(max()/2|0));W={...b,up};D.b=null;V='won';beep(523,659,784)}else load();save();draw()}
+  if(!b.q.length){const first=b.key&&!D.clear[b.key],l=lvl(D.xp).l;if(b.boss){W={fs:!D.star[b.key]};D.star[b.key]=1;D.lost=null}else W={};if(first){D.clear[b.key]=1;D.xp+=b.boss?60:20;b.g+=b.boss?60:20}
+    const up=lvl(D.xp).l>l;D.hp=up?max():Math.min(max(),D.hp+(max()/2|0));W={...b,up,fs:W.fs};D.b=null;V='won';beep(523,659,784)}else load();save();draw()}
 function won(){const v=lvl(D.xp),n=at(D.d),g=DG[D.d],r=g.r[n];
-  app.innerHTML=`${top()}${stat()}<div class="win"><h2>${W.name}を たおした！</h2><p class="gold">経験値 合計 +${W.g}</p>${W.up?`<p class="lv">レベルアップ！ Lv ${v.l}</p>`:''}<p>${W.miss.length?`てこずった問題：${W.miss.length}問。修行の間でたおすと経験値3倍。`:'一度も間違えずに勝った！'}</p></div>
-  ${W.key&&r?`<div class="nx"><span>${px(r[2],g.b)}</span><p>${n+1}階の扉が少し開いている……<br>${n===NF(D.d)-1?'<span class="ng">ボスの気配がする！</span>':'何かがこちらを見ている。'}</p></div><p style="text-align:center;margin-bottom:10px">あと <span class="gold">${v.n-v.x}</span> で Lv ${v.l+1}</p>${late()?'':`<button class="go" data-r="${n}">${n+1}階へ進む</button>`}`:W.key&&W.boss?`<p class="win gold" style="margin-top:12px">${g.n}を制覇した！ ${!DG.some(x=>x.from===D.d)?'ここで覚えたことは、もうきみの力になっている。':`どこかで、${DG.find(x=>x.from===D.d).n}の扉が開く音がした……`}</p>${!DG.some(x=>x.from===D.d)?'':`<button class="go" style="margin-top:10px" data-d="${DG.findIndex(x=>x.from===D.d)}">裏塔を見に行く</button>`}`:''}
+  app.innerHTML=`${top()}${stat()}<div class="win"><h2>${W.name}を たおした！${W.boss?' ★':''}</h2><p class="gold">経験値 合計 +${W.g}</p>${W.up?`<p class="lv">レベルアップ！ Lv ${v.l}</p>`:''}<p>${W.miss.length?`てこずった問題：${W.miss.length}問。修行の間でたおすと経験値3倍。`:'一度も間違えずに勝った！'}</p></div>
+  ${W.boss?`<div class="win chest">${CH}<p><span class="gold">宝箱から巻物${W.fs?'を手に入れた！':'（もう一度読もう）'}</span><br>${g.c}</p></div>`:''}${W.ret!=null?`<button class="go" style="margin-top:12px" data-r="${W.ret}">もう一度ボスにいどむ</button>`:''}
+  ${W.key&&r?`<div class="nx"><span>${px(r[2],g.b)}</span><p>${n+1}階の扉が少し開いている……<br>${n===NF(D.d)-1?'<span class="ng">ボスの気配がする！ 10問中8問の正解が必要だ。</span>':'何かがこちらを見ている。'}</p></div><p style="text-align:center;margin-bottom:10px">あと <span class="gold">${v.n-v.x}</span> で Lv ${v.l+1}</p>${late()?'':`<button class="go" data-r="${n}">${n+1}階へ進む</button>`}`:W.key&&W.boss?`<p class="win gold" style="margin-top:12px">${g.n}を制覇した！ ${!DG.some(x=>x.from===D.d)?'ここで覚えたことは、もうきみの力になっている。':`どこかで、${DG.find(x=>x.from===D.d).n}の扉が開く音がした……`}</p>${!DG.some(x=>x.from===D.d)?'':`<button class="go" style="margin-top:10px" data-d="${DG.findIndex(x=>x.from===D.d)}">裏塔を見に行く</button>`}`:''}
   <button data-a="home" style="width:100%;margin-top:8px">${late()?'もう夜おそい。宿屋で休む':'セーブして休む'}</button><p class="s" style="margin-top:8px">日をあけて来ると、最初の5問は経験値2倍になる。</p>`}
-function lose(){app.innerHTML=`${top()}${stat()}<div class="win"><h2>いったん退却した</h2><p>休んでHPが全回復した。${D.b.name}へのダメージと経験値は、そのまま残っている。</p></div><button class="go" style="margin-top:12px" data-a="cont">もう一度いどむ（残り${D.b.q.length}問）</button><button data-a="home" style="width:100%;margin-top:8px">セーブして塔の外へ</button>`}
+function lose(){if(!D.b){const n=W.ids.length;app.innerHTML=`${top()}<div class="win"><h2>${W.name}は強かった！</h2><p>いったん退却した。もらった経験値は残っている。次の${n}問が弱点だ。</p></div><div class="card" style="border-top:3px solid var(--edge);border-radius:10px;margin-top:12px">${W.ids.map(c=>{const q=qs(c);return`<p style="margin-bottom:10px">${q[0]}<br><b class="ok">${typed(c)?q[1].join(' - '):q[1]}</b></p>`}).join('')}</div><button class="go" style="margin-top:12px" data-a="train">この${n}問を修行して、再挑戦</button><button data-a="home" style="width:100%;margin-top:8px">セーブして休む</button>`;return}
+  app.innerHTML=`${top()}${stat()}<div class="win"><h2>いったん退却した</h2><p>休んでHPが全回復した。${D.b.name}へのダメージと経験値は、そのまま残っている。</p></div><button class="go" style="margin-top:12px" data-a="cont">もう一度いどむ（残り${D.b.q.length}問）</button><button data-a="home" style="width:100%;margin-top:8px">セーブして塔の外へ</button>`}
 function draw(){({home,fight,won,lose})[V]()}
 const A={snd(){D.snd=D.snd?0:1;save();draw();beep(660)},cont(){V='fight';draw()},train,home(){V='home';draw()},next,heal(){D.b.h--;D.hp=Math.min(max(),D.hp+(max()*.6|0));beep(440,660);save();draw()},cut(){const b=D.b,q=qs(b.q[0]);b.k--;b.cut=typed(b.q[0])?1:shuf([0,1,2].filter(i=>b.op[i]!==q[1]))[0];save();draw()},ord(){hit(D.b.put.every((x,k)=>x===k))}};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,v0=V;
@@ -1308,6 +1317,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 document.addEventListener('input',e=>{if(/^i[01]$/.test(e.target.id))D.b.v[e.target.id[1]]=e.target.value});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.id==='i0'){e.preventDefault();$('i1').focus()}});
 document.addEventListener('submit',e=>{e.preventDefault();const b=D.b;hit([0,1].every(k=>norm(b.v[k])===qs(b.q[0])[1][k]))});
+if(D.b?.boss&&!D.b.r2)D.b=null;
 if(D.b&&D.b.q.some(c=>c[0]!=='o'&&!qs(c)))D.b=null;
 if(D.b?.ans&&D.hp<=0)next();else draw();
 }
